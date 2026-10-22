@@ -3,6 +3,12 @@
 This project owns the verification story for the CLIFF specification in the
 sibling `cliff` repository.
 
+## Branches and pull requests
+
+Development integrates on `dev`; `main` is release-only. Create work branches from `dev` and
+target `dev` with pull requests. Release pull requests merge `dev` into `main` with a merge
+commit; tags are created on `main`. See [docs/version-control.md](docs/version-control.md).
+
 ## What we need
 
 1. **Conformance fixtures** — one directory per question, under
