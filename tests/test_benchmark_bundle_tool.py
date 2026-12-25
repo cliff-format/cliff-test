@@ -5,7 +5,7 @@ Two tools turn a run directory into the evidence a reader is handed:
 * `tools/audit_report.mjs` computes `computed-metrics.json`, `report.audited.md` and
   `investor-data.md` — the bundle's `computed/` payload, and a second implementation
   of statistics (`wilson()`) that the Python side guards in
-  `tests/clarion/test_stats.py`;
+  `tests/benchmark/test_stats.py`;
 * `tools/package_benchmark.py` assembles `benchmark/<bundle>/` and writes the README
   whose "Reproduce" table names the exact commands a reader is told to follow.
 
@@ -30,7 +30,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGER = ROOT / "tools" / "package_benchmark.py"
 AUDITOR = ROOT / "tools" / "audit_report.mjs"
-SANDBOX = Path(__file__).resolve().parent / "clarion" / "_bundle_sandbox"
+SANDBOX = Path(__file__).resolve().parent / "benchmark" / "_bundle_sandbox"
 
 #: A run id in the shape the runner mints: name, timestamp, short hash.
 RUN_ID = "clarion-deepseek-flash-20260922T031500+0000-ab12cd"
@@ -40,7 +40,7 @@ RUN_ID = "clarion-deepseek-flash-20260922T031500+0000-ab12cd"
 #: already shipped a documented command for a flag that no longer existed
 #: (`--spec-mode cheatsheet`), so the strings are checked rather than trusted.
 REPRODUCE = {
-    "python -m clarion pipeline": "clarion.cli",
+    "python -m benchmark pipeline": "benchmark.cli",
     "node tools/audit_report.mjs": "tools/audit_report.mjs",
     "python tools/package_benchmark.py": "tools/package_benchmark.py",
     "python tools/compare_readings.py": "tools/compare_readings.py",
@@ -156,7 +156,7 @@ def test_the_reproduce_commands_in_the_bundle_readme_exist() -> None:
         if target.startswith("tools/"):
             assert (ROOT / target).is_file(), f"{command!r} names a file that does not exist"
         else:
-            from clarion.cli import build_parser
+            from benchmark.cli import build_parser
 
             assert build_parser() is not None, target
 
@@ -176,6 +176,14 @@ def test_the_audit_tool_derives_the_run_it_audits() -> None:
     assert "path.basename(path.resolve(runDir))" in source, (
         "the audited run's id is no longer derived from its directory"
     )
+
+
+@pytest.mark.parametrize("name", ["acceptance", "policy", "external-v1", "cli.py", "../tools"])
+def test_bundles_cannot_overwrite_source_or_audits(name: str) -> None:
+    packager = _load(PACKAGER, "package_benchmark")
+    with pytest.raises(ValueError):
+        packager._bundle_dir(name)
+    assert packager._bundle_dir("new-run") == ROOT / "benchmark" / "new-run"
 
 
 def _committed_bundle() -> Path | None:

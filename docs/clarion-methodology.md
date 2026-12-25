@@ -74,7 +74,7 @@ is worth: same model, same content, same instructions, one variable.
 ## 4. Token accounting (D1, D2)
 
 Every prompt is built from labelled components and every component is measured
-separately. The full set is the one `clarion/prompts/assembly.py` advertises:
+separately. The full set is the one `benchmark/prompts/assembly.py` advertises:
 
     system.role, task.rules, format.notes, spec.digest, spec.reference,
     policy.terminology, glossary.workflow, context.hint, glossary,
@@ -189,7 +189,7 @@ obeyed scores no better than a format that never carried it.
 
 Glossary adherence counts, for every glossary term that actually occurs in a
 source segment, whether the canonical rendering appears in the translation.
-The de-jargon policy (`clarion/policy/dejargon.zh-CN.json`) is editable project
+The de-jargon policy (`benchmark/policy/dejargon.zh-CN.json`) is editable project
 data with a confidence level per rule; only medium and high confidence rules
 are enforced by default, and the whole policy is also emitted as a prompt
 fragment so the model is told the rule before being measured against it.
@@ -327,7 +327,7 @@ answer no reading can save. With the field table and the task verbs prepended to
 edit prompt, none of them appeared in any edit of any kind. That is the largest single
 effect of the prompt round and it cost one paragraph; the exchange rate is
 [clarion-prompt-design.md](clarion-prompt-design.md)'s subject, and the fact table it
-produced is `KEYS_BY_SCOPE` / `CLIFF_TASK_RULES` in `clarion/prompts/`.
+produced is `KEYS_BY_SCOPE` / `CLIFF_TASK_RULES` in `benchmark/prompts/`.
 
 The cost side of the same trade, measured on the final run: CLIFF's `format
 instructions` component is **46 800 tokens per arm** (16 documents), of which the
@@ -413,7 +413,7 @@ table says which.
     D7 number published before the fix is a 0.0 number**, including the rows labelled
     as the deployment settings. That is fixed (the temperature is now a parameter,
     forwarded from the configuration, guarded by
-    `tests/clarion/test_edit_request.py`), and the final run's D7 table is the first
+    `tests/benchmark/test_edit_request.py`), and the final run's D7 table is the first
     one measured at the shipped temperature on the shipped prompt. Numbers recorded
     at 0.0 and at 1.3 are **not comparable**, and a report must say which one produced
     its figures.
@@ -580,7 +580,7 @@ run, because every format is measured in both arms.
 ## 12.2 Publishing an imported corpus
 
 The harness is MIT; imported text is not ours to relicense. Three mechanisms,
-all machine-checked by `clarion corpus license-check`:
+all machine-checked by `python -m benchmark corpus license-check`:
 
 1. **Tier routing.** Permissive output (MIT, Apache-2.0, CC-BY, CC0) joins
    `datasets/clarion-core/`; file-level copyleft goes to `datasets/mpl-2.0/`;
@@ -598,7 +598,7 @@ all machine-checked by `clarion corpus license-check`:
 ## 12.3 The one-command run
 
 ```bash
-python -m clarion pipeline --config configs/deepseek-flash.json
+python -m benchmark pipeline --config configs/deepseek-flash.json
 ```
 
 Eight stages, each recorded in the run summary with its duration and outcome:

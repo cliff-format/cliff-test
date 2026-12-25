@@ -31,7 +31,7 @@ Where a number appears without one of those three behind it, it is a defect.
 
 ## What was measured
 
-`python -m clarion tokens` prices CLIFF's `format instructions` component at
+`python -m benchmark tokens` prices CLIFF's `format instructions` component at
 **46 800 tokens per arm** (16 documents) under the shipped configuration, against a
 document payload of 24 322 (plain) and 47 499 (context): the instructions cost
 about twice the plain document they describe. Under the `digest` style, 16 838 of
@@ -42,9 +42,9 @@ rules extracted from the specification repository, and `spec` is what the shippe
 configuration selects (`configs/deepseek-flash.json`).
 
 The replacements are selected with `prompt_style`. `examples`
-(`clarion/prompts/cliff_prompt_v2.py`) states only what a tolerant reader cannot
+(`benchmark/prompts/cliff_prompt_v2.py`) states only what a tolerant reader cannot
 repair and teaches the rest with two conforming documents; `spec`
-(`clarion/prompts/cliff_rules.py`) sends the specification's own rules, extracted
+(`benchmark/prompts/cliff_rules.py`) sends the specification's own rules, extracted
 from the specification repository at prompt-build time. Every number below is
 measured, not estimated: `python tools/prompt_cost.py` assembles all three styles
 through the same `build_translation_prompt` the run uses and prints these rows, and
@@ -79,7 +79,7 @@ before the file.
 The quoting rule — the last of the example-driven CLIFF task rules, *each text value
 as one quoted string, with its final punctuation inside the quotes and the closing
 quote last on the line* — is **68 of the 202 tokens** that block costs. Both are
-`o200k_base` counts of `clarion.prompts.cliff_prompt_v2.CLIFF_TASK_RULES` and of its
+`o200k_base` counts of `benchmark.prompts.cliff_prompt_v2.CLIFF_TASK_RULES` and of its
 fifth rule; `python tools/prompt_cost.py` prices the block itself as `task.rules` in
 the table above. The rule is in the prompt because an unquoted value is the one shape
 error no reading repairs (Appendix C.5), and it is the only rule in that block that
@@ -104,7 +104,7 @@ rule**. Everything else is motivation, worked examples, comparisons with other
 formats, migration notes and design discussion — material a model reproducing a
 file cannot use.
 
-`prompt_style: spec` (`clarion/prompts/cliff_rules.py`) sends the rules and nothing
+`prompt_style: spec` (`benchmark/prompts/cliff_rules.py`) sends the rules and nothing
 else, and it is the style the shipped configuration selects. Most of it is read
 **out of the specification repository at prompt-build time**, which is the part that
 matters: there is no hand-kept restatement of those parts to go stale. It carries
@@ -166,7 +166,7 @@ table. The ceiling below is the other half of the pair, and it is deliberately l
 it guards against a doubling, and the exact figures are the ones this document
 publishes.
 
-`tests/clarion/test_spec_digest.py` holds the block's other properties: the field
+`tests/benchmark/test_spec_digest.py` holds the block's other properties: the field
 tables are compared against the key sets the parser actually accepts, the closed
 vocabularies against the implementation's, every section of the specification that
 states a rule must appear in `SECTION_COVERAGE` with a reason (so a compression pass
@@ -319,7 +319,7 @@ What ships is the de-cued block, the marker rule stated positively in three posi
 file), and a `CLIFF_ANSWER_REMINDER` rewritten so that it states what a marker *is*
 rather than naming the shape it must not take. The repetition is a deliberate
 exception to this project's "say each thing once" rule, recorded in
-`clarion/prompts/templates.py`, held by
+`benchmark/prompts/templates.py`, held by
 `test_the_single_line_marker_rule_is_injected_repeatedly_and_in_prime_position`, and
 the reminder's wording is held by
 `test_the_answer_boundary_is_stated_in_the_shared_rules`.
@@ -360,7 +360,7 @@ the deliverable had already been stated by the sentence before it; it named two
 failure shapes, and a named failure shape is a thing a model can produce; and it
 addressed three of the ten formats' shared blocks, so every format paid for it.
 
-`tests/clarion/test_tools.py::test_no_prompt_block_fences_the_working_method` now
+`tests/benchmark/test_tools.py::test_no_prompt_block_fences_the_working_method` now
 holds the rule, and it names the phrases an edit would add back rather than
 guessing at mood:
 
@@ -430,7 +430,7 @@ would pay twice for something the reader already handles. So the prompt states
 **key names and their scope, and the closed vocabularies**, and nothing else; the
 examples carry spacing, quoting, brackets and layout.
 
-`tests/clarion/test_prompt_v2.py` checks every stated fact against
+`tests/benchmark/test_prompt_v2.py` checks every stated fact against
 `cliff_format` (key sets, vocabularies, required fields), asserts that the
 examples validate strictly with zero repairs, and asserts the *absence* of the
 repairable rules — an edit that helpfully adds "tags are never quoted" back would
@@ -554,7 +554,7 @@ Two consequences worth separating:
 
 The defect is fixed by making the temperature a parameter of `run_robustness` and
 forwarding `provider.temperature` from `run_robustness_matrix`, with
-`tests/clarion/test_edit_request.py` as the guard: it fails with `{0.0} == {1.3}` if
+`tests/benchmark/test_edit_request.py` as the guard: it fails with `{0.0} == {1.3}` if
 the forward is dropped, so the two cannot drift apart again. The final run is the
 first D7 measurement at the shipped temperature on the shipped prompt.
 
@@ -602,7 +602,7 @@ end were the evidence, and `CLIFF_TASK_RULES` rule 5 is the rule it bought — *
 text value is one quoted string, with its final punctuation inside the quotes and the
 closing quote last on the line; inside a list, each item is a quoted string.* It says
 nothing about tags or brackets, because those are repairs the reader already performs
-(C.2.3, C.2.1) and `tests/clarion/test_prompt_v2.py` deliberately forbids re-adding
+(C.2.3, C.2.1) and `tests/benchmark/test_prompt_v2.py` deliberately forbids re-adding
 them. An earlier version of the rule ended with a half-sentence naming the failure ("an
 unquoted text value is the one shape error nothing downstream can repair"); it was
 dropped for the reason this document keeps returning to — the prompt's job is to say

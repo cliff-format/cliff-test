@@ -1,10 +1,12 @@
-# 外部语料离线实测 1.1
+# External corpus audit 1.1
 
-共 28,437 条，规范化后有 27,883 种原文。4,560 个包中，4,558 个通过全部适用检查。本轮模型调用为 0。结果只描述当前版本的转换器和校验器。
+**4,558 of 4,560 packets passed** every applicable check across ten formats. The audit covered 28,437 records and 27,883 distinct normalized source texts. The offline audit made 0 model calls.
 
-[数据版本与复现方法](../../docs/external-zh.md) · [分项结果](summary.json)
+[Data and reproduction](../../docs/external-data.md) · [Failure analysis](../../docs/external-failures.md) · [Detailed results](summary.json)
 
-| 来源 | 原文 | 参考粒度 | 记录 | 去重原文 | 包 | 可回填 |
+## Coverage
+
+| Dataset | Source | Reference level | Records | Unique sources | Packets | Paired |
 |---|---|---|---:|---:|---:|---:|
 | PoetMT | zh-CN | poem | 772 | 772 | 772 | 772 |
 | CCPM | zh-CN | source | 2,720 | 2,708 | 136 | 0 |
@@ -17,16 +19,17 @@
 | BMELD | en-US | turn | 2,601 | 2,392 | 274 | 2,601 |
 | Wesnoth | en-US | message | 5,319 | 5,306 | 323 | 5,319 |
 
-可回填的 21,079 条中有 18,637 条文本对译，其余为术语。source 仅有原文，sense 仅有特定义项的译法。原文去重按各行统计，汇总另做跨来源去重。回填成功不代表译文准确。
+Of 21,079 paired records, 18,637 have text translations and the rest have terminology references. The source category has no target. The sense category has suggested translations for a specific meaning only. Unique counts are per dataset. The overall count also removes cross-dataset duplicates.
 
-另有 144 条古诗句可以在 94 首整诗中找到。同一作品的片段和全文应共同分组。诗歌英译中有 67 条含中文注释标记，待复核。
+144 verse extracts also appear in 94 complete poems. Keep related extracts and poems together. 67 English poetry references contain Chinese annotation markers and need review.
 
-## 各阶段通过包数 / 实测包数
+## Packets passed / tested
 
-所有包都检查原文。只有原文通过的包才做编辑。对有译文的包独立回填。末列按包合并各阶段失败。
-Fluent 另用官方解析器及运行库核对文本，Android 另用 libxml2 核对 XML 和文本。
+Every packet goes through source recovery. Only successful inputs proceed to editing. The reference check independently tests files populated with existing translations. It measures how well each format preserves the text. The last column counts each failed packet once per format.
 
-| 格式 | 原文 | 编辑 | 回填 | 失败包 |
+Independent checks compare Fluent output with the official parser and runtime and Android XML text with libxml2.
+
+| Format | Source | Edit | Reference | Failed packets |
 |---|---:|---:|---:|---:|
 | cliff | 4,558/4,560 | 4,558/4,558 | 2,719/2,721 | 2 |
 | xliff-2.1 | 4,560/4,560 | 4,560/4,560 | 2,721/2,721 | 0 |
@@ -39,18 +42,17 @@ Fluent 另用官方解析器及运行库核对文本，Android 另用 libxml2 �
 | android | 4,560/4,560 | 4,560/4,560 | 2,721/2,721 | 0 |
 | ios | 4,560/4,560 | 4,560/4,560 | 2,721/2,721 | 0 |
 
-另查 CLIFF 原生上下文的完整往返与再次序列化，2 包失败。检查命令加上 --require-clean 时，任何失败都会返回非零。
+The separate CLIFF round trip with native context and reserialization failed on 2 packets. Use `--require-clean` to return a nonzero exit code on any loss.
 
-## Luna Low 用量情景
+## GPT-5.6 Luna Low
 
-每包十种格式、两种上下文、各一次。按题材等额选包，不根据成功与否筛选。
-全量按各来源实际大小计数。以下总量均以 token 为单位，调用次数除外。
+These are usage estimates for one repeat of ten formats and two context conditions. Samples take equal numbers of packets from each domain regardless of outcome. The full scenario uses every packet.
 
-| 每类包数 | 记录 | 调用次数 | 本地提示词 | 估计 CLI 输入 | 按旧小样中位数估计输出 |
+| Packets per domain | Records | Calls | Prompt tokens | Estimated input tokens | Estimated output tokens |
 |---|---:|---:|---:|---:|---:|
 | 1 | 108 | 200 | 276,260 | 1,965,860 | 151,400 |
 | 5 | 518 | 1,000 | 875,812 | 9,323,812 | 757,000 |
 | 20 | 2,053 | 4,000 | 2,838,854 | 36,630,854 | 3,028,000 |
 | all | 28,437 | 91,200 | 45,152,972 | 815,610,572 | 69,038,400 |
 
-按上次 39 次无传输错误的调用校准，每次输入附加 8,448，输出中位数 757。篇幅、推理和缓存会改变实际用量。三次重复将表中用量乘三。这些数字不能换算为订阅费用或剩余额度。
+The 39 pilot calls without transport errors had median input overhead of 8,448 tokens and median output of 757 tokens per call. Text length, reasoning and caching affect actual usage. Three repeats triple the projected calls and token totals. These estimates do not establish a price or remaining quota.

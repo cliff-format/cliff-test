@@ -1342,7 +1342,7 @@ def multi_document_issues(text: str) -> list[Issue]:
     root = str(Path(__file__).resolve().parents[1])
     if root not in sys.path:
         sys.path.insert(0, root)
-    from clarion.formats.parse import split_cliff_documents
+    from benchmark.formats.parse import split_cliff_documents
 
     issues: list[Issue] = []
     parts = split_cliff_documents(text)
@@ -1381,7 +1381,7 @@ def split_count(text: str) -> list[str]:
     try:
         import cliff_format  # noqa: F401, PLC0415
 
-        from clarion.formats.parse import split_cliff_documents
+        from benchmark.formats.parse import split_cliff_documents
     except ModuleNotFoundError:  # pragma: no cover - reported by the checker
         return []
     return split_cliff_documents(text)

@@ -152,4 +152,4 @@ def test_the_unregenerable_artefacts_are_still_present() -> None:
     assert (ROOT / "tests" / "edit-robustness" / "report.md").is_file()
     assert (QUALITY / "quality-report.md").is_file()
     assert (QUALITY / "translator-output.cliff").is_file()
-    assert importlib.util.find_spec("clarion") is not None
+    assert importlib.util.find_spec("benchmark") is not None

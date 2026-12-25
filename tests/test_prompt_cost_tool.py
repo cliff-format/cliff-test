@@ -126,8 +126,8 @@ def test_the_published_decomposition_is_the_measured_one() -> None:
     A ceiling is not a guard for a number that is published: `TOKEN_CEILING` has
     16 % of slack, which is how the block drifted from 2 834 to 2 925 unnoticed.
     """
-    from clarion.metrics.tokens import get_tokenizer
-    from clarion.prompts import cliff_rules
+    from benchmark.metrics.tokens import get_tokenizer
+    from benchmark.prompts import cliff_rules
 
     tokenizer = get_tokenizer(json.loads(CONFIG.read_text(encoding="utf-8"))["tokenizer"])
     parts = cliff_rules.block_decomposition(tokenizer)

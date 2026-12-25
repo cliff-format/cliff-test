@@ -8,19 +8,19 @@ test:
 	python -m pytest
 
 plan:
-	python -m clarion accept plan
+	python -m benchmark accept plan
 
 verify:
-	python -m clarion accept verify --run benchmark/luna-low-2026-12-25
+	python -m benchmark accept verify --run benchmark/luna-low-2026-12-25
 
 quality:
 	python tests/quality/check_constraints.py
 
 robustness:
-	python -m clarion accept check
+	python -m benchmark accept check
 
 selfcheck:
-	python -m clarion selfcheck
+	python -m benchmark selfcheck
 
 bench:
 	python tools/token_benchmark.py --check

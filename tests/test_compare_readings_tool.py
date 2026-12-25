@@ -34,7 +34,7 @@ def test_the_tool_exists_and_parses() -> None:
 
 
 def test_archive_and_current_parser_disagree_on_exactly_one_answer() -> None:
-    from clarion.formats.validity import check_validity
+    from benchmark.formats.validity import check_validity
 
     changes = []
     for row in _records(RECORDED):
@@ -53,7 +53,7 @@ def test_archive_and_current_parser_disagree_on_exactly_one_answer() -> None:
 
 def test_current_readings_of_archived_answers() -> None:
     """Recompute the table from the stored answers and compare with the document."""
-    from clarion.formats.validity import check_validity
+    from benchmark.formats.validity import check_validity
 
     run = RECORDED
     answers = [

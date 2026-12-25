@@ -25,7 +25,7 @@ The parts that can go stale are the ones the machine reads: the closed vocabular
 come out of `cliff/references`, the field tables out of the specification's own
 markdown, the grammar and the semantic constraints out of the ABNF — so a key added
 to the specification appears in the prompt on the next build, and
-`tests/clarion/test_spec_digest.py` fails if the prompt and the reference
+`tests/benchmark/test_spec_digest.py` fails if the prompt and the reference
 implementation disagree. The paragraphs the module writes itself are named in
 `cliff_rules.WRITTEN_HERE`, so a reviewer knows which ones to read by hand.
 
@@ -42,7 +42,7 @@ specification text.
 CLIFF has a glossary variant; a project only benefits from it if the file
 exists. When a document arrives without terminology, mine one:
 
-    python -m clarion glossary bootstrap datasets/clarion-core/game/game-shard.zh-CN.cliff \
+    python -m benchmark glossary bootstrap datasets/clarion-core/game/game-shard.zh-CN.cliff \
         --out datasets/clarion-core/game/glossary.zh-CN.cliff --propose --attach
 
 What it does:
@@ -65,7 +65,7 @@ diffed and reviewed like any other translation asset.
 
 Some renderings dominate training data and read badly to a normal reader:
 `default` as 缺省, `robust` as 鲁棒, `token` as 词元, `resolution` as 解析度.
-The policy file `clarion/policy/dejargon.zh-CN.json` records the discouraged
+The policy file `benchmark/policy/dejargon.zh-CN.json` records the discouraged
 rendering, the accepted ones, a confidence level and a note. It is used twice:
 
 - as a **prompt fragment**, so the model is told before it is measured;
@@ -88,7 +88,7 @@ model saw while translating one file can influence another, and nothing it learn
 about one format helps it with the next — which is what makes a format-to-format
 comparison a comparison. The dataclass default is the looser `per-file`, one
 session per corpus file; `shared` is one session for the whole run.
-`tests/clarion/test_cli.py` asserts that the shipped configuration's choice reaches
+`tests/benchmark/test_cli.py` asserts that the shipped configuration's choice reaches
 the wire.
 
 The only state shared between files is the glossary - which is the point: shared
@@ -139,8 +139,8 @@ endpoint, `isolation: per-task`), one CLIFF cell is:
 Every block is a labelled component of `PromptBudget`, so any of them can be
 subtracted from a measured prompt to price the difference without a second model
 call — that is how the specification block, the glossary workflow and the format
-notes are costed in a report. The blocks live in `clarion/prompts/`; editing them is
-the supported way to tune the prompt, and `tests/clarion/test_spec_digest.py` and
-`tests/clarion/test_tools.py` hold the rules they have to obey: state things
+notes are costed in a report. The blocks live in `benchmark/prompts/`; editing them is
+the supported way to tune the prompt, and `tests/benchmark/test_spec_digest.py` and
+`tests/benchmark/test_tools.py` hold the rules they have to obey: state things
 affirmatively, constrain only what the specification requires and the deliverable
 needs, and never let a CLIFF-only statement reach the other nine formats.

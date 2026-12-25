@@ -11,13 +11,13 @@ from collections import Counter
 from dataclasses import replace
 from pathlib import Path
 
-from clarion.acceptance.external import measure, resource
-from clarion.acceptance.external_data import CACHE, Row, load, packets
-from clarion.acceptance.external_report import PUBLISHED, STAGES
-from clarion.acceptance.protocol import read
-from clarion.formats.registry import DEFAULT_FORMATS
-from clarion.formats.render import render
-from clarion.paths import ensure_cliff_format
+from benchmark.acceptance.external import measure, resource
+from benchmark.acceptance.external_data import CACHE, Row, load, packets
+from benchmark.acceptance.external_report import PUBLISHED, STAGES
+from benchmark.acceptance.protocol import read
+from benchmark.formats.registry import DEFAULT_FORMATS
+from benchmark.formats.render import render
+from benchmark.paths import ensure_cliff_format
 from tools.cliff_validator import Document
 
 ORIGINAL = PUBLISHED.parent / "external-v1"

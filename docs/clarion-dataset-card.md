@@ -53,7 +53,7 @@ member's reference; all of them fail, so ignoring the deciding field
 necessarily costs at least one rule.
 
 543 machine-checkable rules are attached, and **every reference translation
-passes every rule attached to it**. `clarion corpus validate` enforces that,
+passes every rule attached to it**. `python -m benchmark corpus validate` enforces that,
 and also rejects a pair identifier that leaks the distinction, a context line
 that contains the answer, and a rule that can never fail.
 
@@ -73,8 +73,8 @@ two classical novels, whose paragraph alignment was checked) and `false` for the
 rule passes against its own reference, but no qualified human reviewer has signed
 the authored ones off. Quality claims published from this corpus must say so.
 
-    python -m clarion corpus stats
-    python -m clarion corpus validate
+    python -m benchmark corpus stats
+    python -m benchmark corpus validate
 
 ## Known limitations
 

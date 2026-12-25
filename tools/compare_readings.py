@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         run = candidates[-1]
 
-    from clarion.formats.validity import check_validity
+    from benchmark.formats.validity import check_validity
 
     rows = [
         json.loads(line)

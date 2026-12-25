@@ -84,10 +84,10 @@ model and are labeled as such. All recorded numbers below are updated by
 | C5.14 | **1.1** — one optional trailing `,` / `;` per line is standard, meaningless, never re-emitted, and a second one is a syntax error | `tests/fixtures/valid/valid-terminators.zh-CN.cliff`, `tests/fixtures/invalid/double-terminator.zh-CN.cliff` |
 | C5.15 | **1.1** — a layout/header mismatch is a warning by default and an error under `--check-layout`, so the mode is explicit | `tests/fixtures/layout/` (both modes) |
 | C5.16 | **1.1** — style deviations are warnings, never errors, and `--style` reports them | `tests/fixtures/style/` |
-| C5.17 | **1.1** — tolerant parsing repairs the seven documented deviations, reports every repair, and refuses the forbidden ones in Appendix C.5 | `tests/fixtures/tolerant/` (both the repairable files and the three that must stay refused: `unrepairable.zh-CN.cliff`, `quoted-unknown-key.zh-CN.cliff` and `closing-tag.zh-CN.cliff`, which C.2.5 keeps out because markup is not an identifier); `tests/clarion/test_read_modes.py` pins each fixture's repair count **by category**, so a change in the repair set has to be deliberate |
+| C5.17 | **1.1** — tolerant parsing repairs the seven documented deviations, reports every repair, and refuses the forbidden ones in Appendix C.5 | `tests/fixtures/tolerant/` (both the repairable files and the three that must stay refused: `unrepairable.zh-CN.cliff`, `quoted-unknown-key.zh-CN.cliff` and `closing-tag.zh-CN.cliff`, which C.2.5 keeps out because markup is not an identifier); `tests/benchmark/test_read_modes.py` pins each fixture's repair count **by category**, so a change in the repair set has to be deliberate |
 | C5.18 | **1.1** — a tolerant parse serializes back into a strictly valid document, and serialization is a fixed point | `cliff-python/tests/test_tolerant_parser.py`, `tests/run_all.py --tolerant` |
-| C5.19 | **1.1** — an answer may hold more than one CLIFF document (a translation plus the glossary the terminology workflow produced); each is validated on its own and either version line splits | `tools/cliff_validator.py --multi-document`, `tests/fixtures/tolerant/two-documents.txt`, `tests/clarion/test_read_modes.py`, `tests/test_validator_tool.py` |
-| C5.20 | **1.1** — the reading in effect is observable on every row, and the two readings disagree only as documented | `read_mode`/`repairs` on every translation, robustness and fidelity record; `tests/clarion/test_read_modes.py` |
+| C5.19 | **1.1** — an answer may hold more than one CLIFF document (a translation plus the glossary the terminology workflow produced); each is validated on its own and either version line splits | `tools/cliff_validator.py --multi-document`, `tests/fixtures/tolerant/two-documents.txt`, `tests/benchmark/test_read_modes.py`, `tests/test_validator_tool.py` |
+| C5.20 | **1.1** — the reading in effect is observable on every row, and the two readings disagree only as documented | `read_mode`/`repairs` on every translation, robustness and fidelity record; `tests/benchmark/test_read_modes.py` |
 
 ## C6 — CLARION: format-versus-format measurement
 
@@ -97,18 +97,18 @@ project might ship", using one corpus and one generation path. Protocol:
 
 | # | Criterion | How it is produced | Model needed |
 | --- | --- | --- | --- |
-| C6.1 | Token cost of every format, plain arm | `python -m clarion tokens` | no |
+| C6.1 | Token cost of every format, plain arm | `python -m benchmark tokens` | no |
 | C6.2 | Token cost of every format carrying the same context | same command, context arm | no |
 | C6.3 | Token cost with and without the CLIFF specification block | component subtraction inside the same run | no |
-| C6.4 | Translation quality per format and arm (chrF++/BLEU/TER, coverage, validity) | `python -m clarion translate` | yes |
+| C6.4 | Translation quality per format and arm (chrF++/BLEU/TER, coverage, validity) | `python -m benchmark translate` | yes |
 | C6.5 | Instruction-following per format and arm (rule engine over the gold manifests) | same run | yes |
 | C6.6 | Terminology adherence and de-jargon cleanliness | same run | yes |
 | C6.7 | Latency and output tokens per format and arm | same run | yes |
-| C6.8 | Format validity and intent success after model edits, every format | `python -m clarion robustness` | yes (deterministic replay available) |
-| C6.9 | Round-trip context fidelity per format | `python -m clarion fidelity` | no |
-| C6.10 | Harness self-verification: a perfect answer scores perfectly, a damaged answer is detected, degenerate controls stay below a real answer, deterministic edits keep every format valid | `python -m clarion selfcheck` | no |
+| C6.8 | Format validity and intent success after model edits, every format | `python -m benchmark robustness` | yes (deterministic replay available) |
+| C6.9 | Round-trip context fidelity per format | `python -m benchmark fidelity` | no |
+| C6.10 | Harness self-verification: a perfect answer scores perfectly, a damaged answer is detected, degenerate controls stay below a real answer, deterministic edits keep every format valid | `python -m benchmark selfcheck` | no |
 | C6.11 | **1.1** — the same answers scored under both readings, so a report names the one behind its numbers: how many CLIFF answers a tolerant read salvages, and at what repair cost | `python tools/compare_readings.py <run-dir>`; `read_mode`/`repairs` on every translation, robustness and fidelity record | yes |
-| C6.12 | **Modification correctness of a single-pass rewrite**: `valid %`, `ids kept %`, `coverage %`, `source kept %`, `repairs/answer`, and the extra / missing / drifted / untranslated identifier counts, per format and arm | the `D3/D4 - structural integrity of the rewrite` table of `python -m clarion pipeline --config configs/deepseek-flash.json --skip fetch` (`clarion/report.py` `structure_report`) | yes |
+| C6.12 | **Modification correctness of a single-pass rewrite**: `valid %`, `ids kept %`, `coverage %`, `source kept %`, `repairs/answer`, and the extra / missing / drifted / untranslated identifier counts, per format and arm | the `D3/D4 - structural integrity of the rewrite` table of `python -m benchmark pipeline --config configs/deepseek-flash.json --skip fetch` (`benchmark/report.py` `structure_report`) | yes |
 | C6.13 | **measured at the shipped settings** (`reasoning: low`, temperature 1.3, `prompt_style: spec`, all ten formats, tolerant reading) | **CLIFF bare 91.7% valid / 91.7% ids kept / 91.7% coverage; context 91.7% / 91.7% / 91.7%** — above csv's bare arm (89.6%) and xliff-2.1's context arm (79.2%); CLIFF's checker is the official validator and the strictest of the ten, so the column is comparable within a row, not across formats | the final run in [CHANGELOG.md](../CHANGELOG.md) |
 
 ### C6.12 is the modification-correctness number; C4 and C6.8 are not
@@ -137,30 +137,30 @@ reported, each stating which question it answers.
 
 Recorded in this revision (every one of these is the command's own output):
 
-- `python -m clarion corpus validate` — **16 files, 392 entries, 0 problems**.
-- `python -m clarion corpus stats` — CLARION-Core **0.3.0**, six strata, 18
+- `python -m benchmark corpus validate` — **16 files, 392 entries, 0 problems**.
+- `python -m benchmark corpus stats` — CLARION-Core **0.3.0**, six strata, 18
   `.cliff` files in the tree (16 standard documents plus two `variant: glossary`
   term files); 118 of 392 items `human_verified` (the imported corpora); the
   authored items are CC0 and still await sign-off.
-- `python -m clarion tokens` — CLARION-Core document payload, `o200k_base`:
+- `python -m benchmark tokens` — CLARION-Core document payload, `o200k_base`:
   CLIFF **24 322** tokens in the plain arm and **47 499** in the context arm,
   against 20 647–41 228 (plain) and 52 753–140 693 (context) for the other nine
   formats. The command also prices each prompt and its components; CLIFF's prompt
   is the most expensive in the plain arm because it carries the 2 925-token
   specification block on every call.
-- `python -m clarion selfcheck` — **SELF-CHECK PASS**, including the strict and
+- `python -m benchmark selfcheck` — **SELF-CHECK PASS**, including the strict and
   tolerant readings differing exactly as Appendix C documents, and a repaired
   document serializing into one the strict grammar accepts.
 - `python -m pytest` — **512 passed, 2 xfailed**; `python tests/run_all.py` and
   `python tests/run_all.py --quality --robustness` — **ALL PASS** (100/100
   edit-robustness edits valid, 48/48 quality constraints); `python
   tools/token_benchmark.py --check` — every tracked generated artefact matches
-  what the tool renders; `ruff check .` clean; `python -m clarion secret-scan` —
+  what the tool renders; `ruff check .` clean; `python -m benchmark secret-scan` —
   0 findings.
 
 ### The recorded run
 
-`python -m clarion pipeline --config configs/deepseek-flash.json --skip fetch`,
+`python -m benchmark pipeline --config configs/deepseek-flash.json --skip fetch`,
 model `deepseek-flash`, **reasoning `low`**, temperature **1.3**,
 `prompt_style: spec`, `read_mode: tolerant`, 3 repeats per cell, corpus
 **CLARION-Core 0.3.0** (16 documents, 392 entries), revision `b81d3e6`, prompt

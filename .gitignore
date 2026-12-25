@@ -1,5 +1,8 @@
 __pycache__/
 .venv/
+*.egg-info/
+/build/
+/dist/
 *.pyc
 .pytest_cache/
 .pytest-tmp/
@@ -7,19 +10,18 @@ __pycache__/
 .ruff_cache/
 tests/edit-robustness/edits/
 
-# CLARION run artefacts: evidence, reports and fetch caches are reproducible
-# outputs, not sources.
+# Keep run artifacts and third-party data local.
 results/
 .clarion-cache/
-tests/clarion/_fixture_corpus/
-tests/clarion/_import_sandbox/
-tests/clarion/_edit_temperature_runs/
-tests/clarion/_secrets_sandbox/
-tests/clarion/_pipeline_sandbox/
-tests/clarion/_cli_run_sandbox/
-tests/clarion/_bundle_sandbox/
-# Secrets: never commit. The loader also looks outside every repository, in
-# ../.clarion-secrets/, which is the recommended location.
+tests/benchmark/_fixture_corpus/
+tests/benchmark/_import_sandbox/
+tests/benchmark/_edit_temperature_runs/
+tests/benchmark/_secrets_sandbox/
+tests/benchmark/_pipeline_sandbox/
+tests/benchmark/_cli_run_sandbox/
+tests/benchmark/_bundle_sandbox/
+
+# Store local credentials outside the checkout.
 .secrets/
 *.key
 .env

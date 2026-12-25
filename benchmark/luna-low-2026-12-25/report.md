@@ -1,14 +1,14 @@
-# CLARION 2 | pilot translation results
+# CLIFF Test Suite · Pilot translation results
 
-Requested gpt-5.6-luna at low effort through codex-cli 0.180.0-alpha.5.1 with ChatGPT login. The CLI does not attest a backend snapshot.
+## GPT-5.6 Luna Low
 
 **35/40 usable deliveries** across 2 documents. Attempts with transport errors — 1. Failed resource checks — 5. These counts can overlap.
 
-Local o200k_base prompts total 36,016 tokens. CLI input 373,908 includes 245,616 cached tokens. Output 30,501 includes 2,576 reasoning tokens. Session overhead and cache usage prevent conversion to a subscription charge.
+Local o200k_base prompts total 36,016 tokens. Reported input of 373,908 tokens includes 245,616 cached tokens. Output 30,501 includes 2,576 reasoning tokens.
 
 ## Scope
 
-Each cell averages document scores over all scheduled attempts. Failures score zero. File-only chrF++ ignores transport errors when a complete resource survives. The rule column counts satisfied checks over all declared checks. A dash indicates no checks. Prompt tokens are local. Input and output are CLI totals. Median wall time includes process startup and contention.
+Each cell averages document scores over all scheduled attempts. Failures score zero. File-only chrF++ ignores transport errors when a complete resource survives. The rule column counts satisfied checks over all declared checks. A dash indicates no checks. Input totals include session overhead. Median wall time includes process startup and contention.
 
 SacreBLEU chrF++ signature `nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1`. Only the primary reference is scored. Overlap and automated rules do not measure human preference.
 

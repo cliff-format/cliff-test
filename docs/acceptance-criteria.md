@@ -1,18 +1,24 @@
-# CLIFF acceptance criteria · CLARION 2
+# CLIFF Test Suite acceptance criteria
 
-Use [the frozen design](acceptance-plan.md) and the [published pilot](../benchmark/luna-low-2026-12-25/report.md)
-together. A green release check means the implementation passed the defined controls
-and the committed evidence replays. It does not establish translation superiority,
-production readiness of every foreign resource or freedom from defects.
+Use the [experiment design](acceptance-plan.md) and [pilot report](../benchmark/luna-low-2026-12-25/report.md)
+to interpret the results. Passing the release checks shows that the tested
+implementation satisfies the specified controls and reproduces the recorded
+evidence. It doesn't establish which format delivers better translations.
 
 ## Release decision
 
-Run `python tools/check.py` from the checkout. Each of the ten stages in
+Follow the [setup instructions](../README.md#reproduce-the-checks), then run
+`python tools/check.py`. The runner verifies both cached token tables before
+starting the offline checks. Each of the ten stages in
 [the runner](../tools/check.py) must return zero. This includes the credential
 scan, lint, corpus version, corpus validation and licensing checks, legacy controls,
 strict acceptance checks, pipeline self-check, regression tests and published replay.
-The gate requires the sibling examples and corpus. Failed, unavailable and incomplete
+The checks require the sibling repositories and core corpus. Failed, unavailable and incomplete
 checks block release. A malformed experiment packet blocks reporting.
+
+The [external audit](external-data.md) runs separately. A matching replay can
+reproduce a failed packet. Use `--require-clean` to require zero failures. The
+[current audit](../benchmark/external-v1.1/report.md) still fails that requirement.
 
 | Control | Required evidence | Failure condition |
 |---|---|---|
@@ -54,11 +60,11 @@ successful retry. The pilot has 40 slots. The full profile has 960.
   strings and alternatives, except a string already present in its own source.
   These checks cannot detect paraphrases or prove absence of training overlap.
 * The common instructions and dialect-specific placement instructions are
-  [versioned](../clarion/acceptance/protocol.py). No CLIFF-only spec or repair
+  [versioned](../benchmark/acceptance/protocol.py). No CLIFF-only spec or repair
   service is available. Monolingual resources keep values in place. Some exporters
   retain a duplicate source in comments and some flatten groups. The comparison
   concerns these explicit dialects and exporters.
-* [Delivery](../clarion/acceptance/scoring.py) rejects fences, extra documents,
+* [Delivery](../benchmark/acceptance/scoring.py) rejects fences, extra documents,
   duplicate keys, changed identifiers, missing or blank targets, source drift,
   wrong columns and unrequested structural edits. It renders the recovered
   targets into a clean template and compares the understood shape. JSON and
@@ -74,10 +80,10 @@ successful retry. The pilot has 40 slots. The full profile has 960.
   source and target payloads on the relevant translation controls and lossless
   semantic CLIFF round trips. Metadata loss in a peer remains visible.
 * The local count uses the entire user prompt and the named `o200k_base` table.
-  No heuristic fallback is accepted. CLI usage includes session overhead.
+  No heuristic fallback is accepted. Reported input includes session overhead.
   Report cached input and reasoning output as subsets. Missing counters are
-  unknown. There is no inferred currency price or subscription balance.
-  Elapsed time includes startup, transport and any CLI-internal recovery.
+  unknown. Token counts alone cannot establish a price.
+  Elapsed time includes startup, transport and recovery.
 
 ## Translation measurement
 
@@ -98,7 +104,7 @@ untranslated names and incorrect but lexically similar answers all need review.
 
 For the primary contrasts subtract each peer from CLIFF at matched document and
 repeat identifiers. Average repeats within a document. Use equal document weights
-and separate directions and arms. [The analysis](../clarion/acceptance/analysis.py)
+and separate directions and arms. [The analysis](../benchmark/acceptance/analysis.py)
 uses 10,000 seeded document bootstrap samples for marginal 95% percentile intervals,
 inspired by [Koehn 2004](https://aclanthology.org/W04-3250/). Enumerate all sign
 flips for the two-sided paired test of exchangeability. Holm correction covers
@@ -129,15 +135,12 @@ experiment denominator. No human evaluation has been completed for this pilot.
 
 ## Run recovery
 
-Only `accept collect` within this protocol contacts the model. Use
-[Codex non-interactive mode](https://developers.openai.com/codex/noninteractive/)
-with the ChatGPT login and [GPT-5.6 Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna)
-at low effort. The collector starts ephemeral, read-only sessions outside the
+Only `accept collect` within this protocol contacts GPT-5.6 Luna Low.
+The collector starts ephemeral, read-only sessions outside the
 checkout, disables shell tools, memory reads, web search, plugins and subagents,
-and rejects unexpected tool items. Model and effort are requested settings.
-CLI event types and usage do not independently attest the server snapshot.
+and rejects unexpected tool items.
 
-A slot is reserved before dispatch. Rerunning with the same plan, CLI version and
+A slot is reserved before dispatch. Rerunning with the same plan, collector version and
 directory skips recorded slots, including failures. `--limit N` bounds new
 dispatches. `--jobs N` permits 1–4 concurrent sessions. The required `--calls`
 value is the exact plan size. A batch without usage pauses collection. An
@@ -159,9 +162,9 @@ commit and checksums before distributing evidence.
   `9f77111a067b9f1714c3e35376aa2d4cf14ab84f`. It still reports version 0.2.1.
   The pilot profile retains its original verbatim ICU patterns for replay.
   The external 1.1 audit and full profile encode literal content explicitly.
-- [Recorded CLI and task manifest](../benchmark/luna-low-2026-12-25/plan.json)
+- [Task manifest](../benchmark/luna-low-2026-12-25/plan.json)
   and [raw attempt checksums](../benchmark/luna-low-2026-12-25/checksums.json).
 - The previous [historical criteria](acceptance-v1.md) and [DeepSeek bundle](../BENCHMARK.md)
   use a different protocol. With the current parser one archived Godot answer
   repeats a target-language tag. The old context reading was 44/48 with 13 repairs.
-  Current replay gives 43/48 and 12 repairs. The archived files remain unchanged.
+  Current replay gives 43/48 and 12 repairs. The archived responses and scores remain unchanged.
