@@ -8,7 +8,7 @@ from pathlib import Path
 
 def add_commands(parser: argparse.ArgumentParser) -> None:
     commands = parser.add_subparsers(dest="action", required=True)
-    commands.add_parser("check", help="offline release gate")
+    commands.add_parser("check", help="offline conformance, editing and comparison checks")
     for name in ("plan", "collect"):
         command = commands.add_parser(name)
         command.add_argument("--profile", choices=("pilot", "full"), default="pilot")
@@ -16,8 +16,12 @@ def add_commands(parser: argparse.ArgumentParser) -> None:
             command.add_argument("--run", type=Path, required=True)
             command.add_argument("--calls", type=int, required=True, help="exact plan size")
             command.add_argument("--limit", type=int, help="stop after this many new slots")
+            command.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
     for name in ("report", "verify"):
         commands.add_parser(name).add_argument("--run", type=Path, required=True)
+    blind = commands.add_parser("blind", help="prepare an anonymous bilingual review packet")
+    blind.add_argument("--run", type=Path, required=True)
+    blind.add_argument("--out", type=Path, required=True)
     parser.set_defaults(func=run)
 
 
@@ -41,7 +45,11 @@ def run(args: argparse.Namespace) -> int:
         if args.action == "collect":
             from .transport import collect
 
-            return collect(args.run, args.profile, args.calls, args.limit)
+            return collect(args.run, args.profile, args.calls, args.limit, args.jobs)
+        if args.action == "blind":
+            from .review import export
+
+            return export(args.run, args.out)
         from .report import report
 
         return report(args.run, verify=args.action == "verify")

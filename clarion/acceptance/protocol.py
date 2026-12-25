@@ -142,6 +142,8 @@ def prompt(f: CorpusFile, fmt: str, arm: str) -> tuple[str, str]:
 
 
 def plan(profile: str) -> tuple[dict, dict[str, str], dict[str, CorpusFile]]:
+    if profile not in {"pilot", "full"}:
+        raise ValueError("unknown profile")
     config = read(CONFIG)
     if (
         config["protocol"] != "clarion/2"

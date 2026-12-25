@@ -3,14 +3,17 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import shutil
 import subprocess
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ..paths import CLIFF_TEST_ROOT
 from .protocol import EFFORT, MODEL, digest, encode, plan, read, write
 
 ARGS = [
@@ -121,11 +124,20 @@ def login() -> tuple[str, str]:
     return executable, cli
 
 
-def collect(root: Path, profile: str, calls: int, limit: int | None = None) -> int:
-    manifest, prompts, _ = plan(profile)
+def collect(root: Path, profile: str, calls: int, limit: int | None = None, jobs: int = 1) -> int:
+    manifest, prompts, docs = plan(profile)
     tasks = manifest["tasks"]
     if calls != len(tasks) or (limit is not None and limit < 1):
         raise ValueError(f"expected --calls {len(tasks)} for this entire {profile} plan")
+    if jobs not in range(1, 5):
+        raise ValueError("use 1 to 4 concurrent sessions")
+    if root.resolve().is_relative_to((CLIFF_TEST_ROOT / "benchmark").resolve()):
+        raise ValueError("archived runs are read-only for collection")
+    from .gate import comparison, edits, fixtures
+
+    fixtures()
+    edits()
+    comparison(docs)
     executable, cli = login()
     setup = {"manifest": manifest, "cli": cli, "args": ARGS}
     if not root.exists():
@@ -135,30 +147,46 @@ def collect(root: Path, profile: str, calls: int, limit: int | None = None) -> i
     if read(root / "plan.json") != setup:
         raise ValueError("plan, CLI or dependency changed since collection began")
     binding = digest(encode(setup))
-    count = 0
+    pending = []
+    failed = False
     for i, task in enumerate(tasks, 1):
         key = task["key"]
         path = root / "cells" / f"{key}.json"
         if path.exists():
-            checked(path, binding, key, prompts[key])
+            prior = checked(path, binding, key, prompts[key])
+            failed |= bool(prior["error"])
             continue
-        if count == limit:
-            break
+        pending.append((i, key, path))
+
+    def dispatch(slot: tuple[int, str, Path]) -> dict:
+        i, key, path = slot
         # Reserve the slot before sending. A crash leaves a visible, unusable slot.
         with path.open("x", encoding="utf-8", newline="\n") as stream:
             result = invoke(executable, prompts[key])
-            record = {"plan_hash": binding, "key": key, "prompt": prompts[key], **result}
+            record = {
+                "plan_hash": binding,
+                "key": key,
+                "prompt": prompts[key],
+                "jobs": jobs,
+                **result,
+            }
             stream.write(encode({"record": record, "sha256": digest(encode(record))}) + "\n")
-        count += 1
         print(
             f"{i}/{len(tasks)} {key} {result['error'] or 'received'} "
             f"{result['elapsed_ms']} ms {result['usage']}",
             flush=True,
         )
-        if result["error"]:
-            print(f"CLI event types: {result['events']}. Paused. This slot cannot be retried.")
-            return 1
-    return 0
+        return result
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for offset in range(0, len(pending[:limit]), jobs):
+            batch = pending[:limit][offset : offset + jobs]
+            results = list(pool.map(dispatch, batch))
+            failed |= any(result["error"] for result in results)
+            if all(not result["usage"] for result in results):
+                print("Paused after a batch without usage. No slot will be retried.")
+                return 1
+    return int(failed)
 
 
 def checked(path: Path, binding: str, key: str, prompt: str) -> dict:
@@ -171,6 +199,35 @@ def checked(path: Path, binding: str, key: str, prompt: str) -> dict:
         or row["sha256"] != digest(encode(record))
     ):
         raise ValueError(f"evidence mismatch: {key}")
+    elapsed = record["elapsed_ms"]
+    if (
+        type(elapsed) not in (float, int)
+        or not math.isfinite(elapsed)
+        or elapsed < 0
+        or record.get("jobs", 1) not in range(1, 5)
+        or not isinstance(record["answer"], str)
+        or not isinstance(record["usage"], dict)
+        or not isinstance(record["events"], list)
+    ):
+        raise ValueError(f"malformed event record: {key}")
+    datetime.fromisoformat(record["started"])
+    if record["error"] is None:
+        event_types = record["events"]
+        if (
+            record["returncode"] != 0
+            or not record["answer"].strip()
+            or event_types.count("turn.completed") != 1
+            or "agent_message" not in event_types
+            or set(event_types)
+            - {"thread.started", "turn.started", "agent_message", "reasoning", "turn.completed"}
+            or any(
+                type(record["usage"].get(k)) is not int or record["usage"][k] < 0
+                for k in ("input_tokens", "output_tokens")
+            )
+        ):
+            raise ValueError(f"inconsistent success record: {key}")
+    elif not isinstance(record["error"], str) or not record["error"]:
+        raise ValueError(f"malformed failure record: {key}")
     return record
 
 
