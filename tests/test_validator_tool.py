@@ -38,6 +38,13 @@ def _issues(validator, text: str) -> list:
     return validator.multi_document_issues(text)
 
 
+@pytest.mark.parametrize("text", ['"32"', "'bad'", "²", "０", "0", "-2"])
+def test_width_rejects_non_integer_tokens(validator, text):
+    value, issue = validator.parse_scalar(text, "max-width")
+    assert value is None and issue
+    assert validator.parse_scalar("32", "max-width") == (32, None)
+
+
 TWO_DOCUMENTS = (
     "CLIFF 1.0\nnamespace: demo\nclan: settings\n"
     "source-language: en-US\ntarget-language: zh-CN\n\n"

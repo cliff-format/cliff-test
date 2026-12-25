@@ -1,6 +1,11 @@
-# CLIFF Benchmark — measured evidence (CLARION, 2026-09-21)
+# Historical CLARION 1 benchmark · 2026-09-21
 
-> **This is the benchmark of the shipped protocol.** `deepseek-flash`, reasoning
+For current results, see the [Luna pilot](benchmark/luna-low-2026-12-25/report.md)
+and [protocol 2](docs/acceptance-criteria.md). The following report describes
+the archived pipeline. Its former context reading of 44/48 is 43/48 with the
+current parser because one answer repeats `target-language`.
+
+> **Historical configuration.** `deepseek-flash`, reasoning
 > **low**, temperature 1.3, the compressed CLIFF specification as the prompt
 > (`prompt_style: spec`), answers read back **tolerantly** per CLIFF 1.1 Appendix C —
 > which is what `configs/deepseek-flash.json` selects, so the numbers here describe
@@ -70,7 +75,7 @@ subtracted in the last column — the asymmetry is considered, never hidden. It 
 specification: 2 925 tokens per cell, against 16 838 for the full specification text, and it is what
 `prompt_style: spec` sends. In plain form a bare key/value JSON file is cheaper than CLIFF by 15 %: that
 is the cost of the mandatory type/status fields, i.e. the minimum context CLIFF cannot go below — by
-design. The command behind this table is `python -m clarion tokens`.
+design. The command behind this table is `python -m benchmark tokens`.
 
 ## 3. Token cost — same context payload carried (context form)
 
@@ -127,7 +132,7 @@ convention — every failure scored as zero — is what `report.audited.md` and 
 `computed/investor-data.md` publish, and it differs in exactly those four cells: csv context 41.8, ios
 50.3 bare / 52.5 context, po context 53.5. The generated report called this column
 `chrF++ (all, failures=0)`, which the numbers never were; the label is corrected in
-`clarion/report.py` and here.
+`benchmark/report.py` and here.
 
 ## 5. Quality — same context payload carried (context form)
 
@@ -383,13 +388,13 @@ with the same design:
 
 ```
 # run (costs API tokens): 960 translations + 60 edit chains + 160 fidelity conversions
-python -m clarion pipeline --config configs/deepseek-flash.json --skip fetch
+python -m benchmark pipeline --config configs/deepseek-flash.json --skip fetch
 # audit + unified computed metrics + review sheet
 node tools/audit_report.mjs results/<run-dir>
 # the two readings on the same answers
 python tools/compare_readings.py results/<run-dir>
 # token cost, no model calls
-python -m clarion tokens
+python -m benchmark tokens
 # package the public bundle
 python tools/package_benchmark.py results/<run-dir>
 # optional: the reference-free QE column (needs unbabel-comet), then re-run the audit

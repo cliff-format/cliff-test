@@ -81,7 +81,7 @@ evidence is kept as-is; the computed review data is the program output of
 
 | Step | Command |
 | --- | --- |
-| run the benchmark | `python -m clarion pipeline --config configs/deepseek-flash.json --skip fetch` |
+| run the benchmark | `python -m benchmark pipeline --config configs/deepseek-flash.json --skip fetch` |
 | audit + computed metrics | `node tools/audit_report.mjs <run-dir>` |
 | pack this bundle | `python tools/package_benchmark.py <run-dir>` |
 | two readings (CLIFF) | `python tools/compare_readings.py <run-dir>` |
@@ -144,6 +144,19 @@ def _readme(run_dir: Path, run_id: str, bundle: str) -> str:
     )
 
 
+def _bundle_dir(name: str) -> Path:
+    """Keep generated bundles separate from the Python package and the frozen audits."""
+    if not name or name in {".", ".."} or "/" in name or "\\" in name or Path(name).drive:
+        raise ValueError(f"Expected a single bundle directory name, got {name!r}")
+    root = ROOT / "benchmark"
+    out = root / name
+    if out.resolve().parent != root.resolve() or (
+        out.exists() and not (out / "raw" / "records.jsonl").is_file()
+    ):
+        raise ValueError(f"Refusing to write a run bundle into {out}")
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dir", help="the run directory to pack, e.g. results/<run-id>")
@@ -156,7 +169,10 @@ def main(argv: list[str] | None = None) -> int:
     run_id = run_dir.resolve().name
     bundle = args.name or _bundle_name(run_id)
 
-    out = ROOT / "benchmark" / bundle
+    try:
+        out = _bundle_dir(bundle)
+    except ValueError as exc:
+        parser.error(str(exc))
     raw = out / "raw"
     comp = out / "computed"
     raw.mkdir(parents=True, exist_ok=True)

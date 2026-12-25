@@ -40,14 +40,14 @@ STYLES = ("digest", "examples", "spec")
 
 def build_bundles(file_id: str, arm: str, config_path: Path):
     """Assemble both prompt styles for one cell, through the run's own call path."""
-    from clarion.config import load_config
-    from clarion.corpus.store import load_corpus
-    from clarion.formats.arms import Arm
-    from clarion.formats.render import render_document
-    from clarion.metrics.terminology import load_policy
-    from clarion.metrics.tokens import get_tokenizer
-    from clarion.prompts.assembly import build_translation_prompt
-    from clarion.runner import _blank
+    from benchmark.config import load_config
+    from benchmark.corpus.store import load_corpus
+    from benchmark.formats.arms import Arm
+    from benchmark.formats.render import render_document
+    from benchmark.metrics.terminology import load_policy
+    from benchmark.metrics.tokens import get_tokenizer
+    from benchmark.prompts.assembly import build_translation_prompt
+    from benchmark.runner import _blank
 
     config = load_config(config_path)
     corpus = load_corpus(config.corpus)
@@ -153,9 +153,9 @@ def pilot_table(arm: str, config_path: Path, styles: tuple[str, ...]) -> int:
 
 def decomposition_table(config_path: Path) -> int:
     """The compressed block, part by part, as the design document publishes it."""
-    from clarion.config import load_config
-    from clarion.metrics.tokens import get_tokenizer
-    from clarion.prompts import cliff_rules
+    from benchmark.config import load_config
+    from benchmark.metrics.tokens import get_tokenizer
+    from benchmark.prompts import cliff_rules
 
     config = load_config(config_path)
     tokenizer = get_tokenizer(config.tokenizer)
