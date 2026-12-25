@@ -134,7 +134,7 @@ def evaluate_structure(
     answers: dict[str, tuple[str, str]] = {}
     for group in outcome.document.groups:
         for entry in group.entries:
-            value = entry.target if entry.target is not None else entry.source
+            value = entry.target if bilingual or entry.target is not None else entry.source
             answers[entry.id] = (_normalize(entry.source), value or "")
     report.returned_entries = len(answers)
 

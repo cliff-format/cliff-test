@@ -97,20 +97,21 @@ def test_the_check_writes_nothing(monkeypatch, capsys) -> None:
     ids=["report", "fixture"],
 )
 def test_the_check_fails_and_names_the_file_when_one_is_perturbed(
-    path: Path, label: str, capsys
+    path: Path, label: str, capsys, monkeypatch
 ) -> None:
-    """Perturb one tracked file, watch the check name it, then put it back."""
-    original = path.read_text(encoding="utf-8")
-    try:
-        path.write_text(original + "perturbed\n", encoding="utf-8")
+    """Inject drift at read time so a test never writes to a user's fixtures."""
+    original = Path.read_text
+
+    def perturbed(self, *args, **kwargs):
+        text = original(self, *args, **kwargs)
+        return text + "perturbed\n" if self == path else text
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "read_text", perturbed)
         assert _benchmark().check() == 1, f"a perturbed {label} did not fail the check"
         output = capsys.readouterr().out
         assert path.relative_to(ROOT).as_posix() in output, output
         assert "tracked:" in output and "rendered:" in output, output
-        # And the check must report, not repair: the perturbation is still on disk.
-        assert path.read_text(encoding="utf-8").endswith("perturbed\n")
-    finally:
-        path.write_text(original, encoding="utf-8")
     assert _benchmark().check() == 0, "the tree did not come back clean after the perturbation"
 
 

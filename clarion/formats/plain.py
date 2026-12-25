@@ -65,6 +65,10 @@ def entry_metadata(group: Group, entry: Entry, *, include_source: bool) -> dict[
 
 def _description(meta: dict[str, str]) -> str:
     """Render metadata as a single human-readable description string."""
+    if meta.get("context", "").startswith(META_PREFIX) or any(
+        " | cliff:" in value for value in meta.values()
+    ):
+        return "cliff:json:" + json.dumps(meta, ensure_ascii=False, sort_keys=True)
     context = meta.get("context", "")
     parts = [f"{META_PREFIX}{key}: {value}" for key, value in meta.items() if key != "context"]
     joined = " | ".join(parts)
@@ -75,9 +79,15 @@ def _description(meta: dict[str, str]) -> str:
 
 def _parse_description(text: str) -> dict[str, str]:
     """Recover the metadata dictionary from a description string."""
+    if text.startswith("cliff:json:"):
+        data = json.loads(text.removeprefix("cliff:json:"))
+        if not isinstance(data, dict) or any(not isinstance(v, str) for v in data.values()):
+            raise ValueError("invalid description metadata")
+        return data
     meta: dict[str, str] = {}
     context_parts: list[str] = []
-    for chunk in text.split("|"):
+    # A bare pipe joins list elements. Only a tagged separator starts a new field.
+    for chunk in re.split(r" \| (?=cliff:)", text):
         piece = chunk.strip()
         if not piece:
             continue

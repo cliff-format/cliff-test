@@ -8,9 +8,7 @@ both its single-valued and its multi-valued form.
 
 Why multi-valued matters: a codec that joins a list with the same character it
 uses between fields cannot round-trip two elements, and no single-element value can
-ever reveal that. The json-plain cases below are exactly that defect, pinned with a
-strict xfail so that fixing the codec turns the marker into an XPASS failure
-instead of silently passing.
+ever reveal that.
 """
 
 from __future__ import annotations
@@ -37,32 +35,8 @@ PROBES: dict[str, dict[str, object]] = {
     "status": {"status": "reviewed"},
 }
 
-#: Known losses, with the reason the xfail exists. `strict=True` on the marker
-#: means a fix makes this suite fail until the entry is deleted.
-KNOWN_LOSSES: dict[tuple[str, str], str] = {
-    ("json-plain", "list-two"): (
-        "plain.py joins a list value with '|' and also separates its fields with '|', so "
-        "every element after the first is read back as context; the codec is "
-        "clarion/formats/plain.py (_description / _parse_description), and "
-        "docs/clarion-prompt-design.md records the measurement"
-    ),
-    ("json-plain", "emotion-two"): (
-        "the same '|' collision: 'serious|urgent' is split into a one-item list plus "
-        "a context fragment"
-    ),
-}
-
 CASES = [
-    pytest.param(
-        format_id,
-        label,
-        marks=(
-            pytest.mark.xfail(strict=True, reason=KNOWN_LOSSES[(format_id, label)])
-            if (format_id, label) in KNOWN_LOSSES
-            else ()
-        ),
-        id=f"{format_id}-{label}",
-    )
+    pytest.param(format_id, label, id=f"{format_id}-{label}")
     for format_id in DEFAULT_FORMATS
     for label in sorted(PROBES)
 ]
