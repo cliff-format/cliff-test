@@ -11,7 +11,7 @@
 | Format | CLIFF 1.1, validated by cliff-python. The documents are deliberately not cliff-python's canonical output: the authors order fields the way a translator reads them, keep long header values as adjacent-string continuation lines, and keep the licence attribution block at the top of imported files. Every file is strictly valid and needs zero tolerant repairs. |
 | Licence | per item: CC0-1.0 for authored text, public domain for the classical literature, MIT and Apache-2.0 for the imported corpora |
 | Human verified | partially: the 118 imported items carry `human_verified: true`; the authored items are marked `human_verified: false` until a reviewer signs them off |
-| Contamination control | 274 entries are original text written for this benchmark and were never published before |
+| Contamination control | 274 items were authored for this benchmark. The corpus is public. Exposure during model training cannot be ruled out. |
 
 ## Composition
 
@@ -53,7 +53,7 @@ member's reference; all of them fail, so ignoring the deciding field
 necessarily costs at least one rule.
 
 543 machine-checkable rules are attached, and **every reference translation
-passes every rule attached to it**. `clarion corpus validate` enforces that,
+passes every rule attached to it**. `python -m benchmark corpus validate` enforces that,
 and also rejects a pair identifier that leaks the distinction, a context line
 that contains the answer, and a rule that can never fail.
 
@@ -73,8 +73,8 @@ two classical novels, whose paragraph alignment was checked) and `false` for the
 rule passes against its own reference, but no qualified human reviewer has signed
 the authored ones off. Quality claims published from this corpus must say so.
 
-    python -m clarion corpus stats
-    python -m clarion corpus validate
+    python -m benchmark corpus stats
+    python -m benchmark corpus validate
 
 ## Known limitations
 

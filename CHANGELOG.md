@@ -2,6 +2,30 @@
 
 cliff-test is versioned with CLIFF 1.1.0. See the Git history for the complete record of changes.
 
+## Unreleased
+
+- Move the test suite and its tests to `benchmark/` and `tests/benchmark/`.
+  Run `python -m benchmark` from the repository root. Remove the previous
+  console script and module entry point. Published experiment paths stay the same.
+- Prepare both token tables with `python -m benchmark accept cache`. Check
+  their digests before offline validation. Keep new experiment outputs out of
+  the package and published data directories.
+
+- [Replay the external audit](benchmark/external-v1.1/report.md) with independent
+  Fluent runtime and XML checks. Record the causes of all 706 initial failures.
+  The original two CLIFF rejections remain visible on the unchanged corpus.
+
+- Add a reproducible [external audit](benchmark/external-v1/report.md) of ten
+  corpora, with local-only data, failure counts and Luna Low usage scenarios.
+- Reject quoted, non-ASCII and nonpositive width tokens in the reference validator.
+- Separate CLIFF conformance and replay from exploratory translation comparisons.
+  See the [CLIFF Test Suite acceptance criteria](docs/acceptance-criteria.md) and the
+  [GPT-5.6 Luna Low pilot](benchmark/luna-low-2026-12-25/report.md).
+- Check individual refusals, full semantic edit transitions and ten exporter dialects.
+  Correct multi-valued JSON metadata and stop counting absent bilingual targets.
+- Replay the archived DeepSeek evidence from Git. The current parser rejects
+  a repeated target language that one historical answer contained.
+
 ## 1.1.0 — 2026
 
 The suite follows CLIFF 1.1, which is a pure relaxation of 1.0: every 1.0
@@ -10,7 +34,7 @@ fixture still passes, and the checks below answer the 1.1 questions.
 ### Recorded
 
 **The final measurement: the shipped protocol, ten formats, one pass.**
-`python -m clarion pipeline --config configs/deepseek-flash.json --skip fetch`,
+`python -m benchmark pipeline --config configs/deepseek-flash.json --skip fetch`,
 model `deepseek-flash`, **reasoning `low`**, temperature 1.3, `prompt_style: spec`,
 `read_mode: tolerant`, 3 repeats, corpus CLARION-Core 0.3.0 (16 documents, 392
 entries), revision `b81d3e6`, prompt fingerprint `6ef59ba44d454294`. Run
@@ -86,28 +110,28 @@ survives of them is this list, and every number above is from the run named in i
 - **Two tools were wrong and are fixed**, both of which had published numbers: the
   edited `prompt_block_delta.py` compared a template's source against a live
   rendered value and invented a 107-token difference in a block that had not grown,
-  and `clarion.metrics.stats.fisher_exact` summed the observed table's probability
+  and `benchmark.metrics.stats.fisher_exact` summed the observed table's probability
   once per table, reporting 0.0129 where the answer is 0.0026. Both are held by
   tests now.
 
 **Recorded this revision, in the harness's own words.**
 
-- `python -m clarion corpus validate` — **16 files, 392 entries, 0 problems**.
-- `python -m clarion corpus stats` — CLARION-Core **0.3.0**, six strata, 18
+- `python -m benchmark corpus validate` — **16 files, 392 entries, 0 problems**.
+- `python -m benchmark corpus stats` — CLARION-Core **0.3.0**, six strata, 18
   `.cliff` files in the tree (16 standard documents plus two `variant: glossary`
   term files); 118 of 392 items `human_verified` (the imported corpora); the
   authored items are CC0 and still await sign-off.
-- `python -m clarion tokens` — CLARION-Core document payload, `o200k_base`:
+- `python -m benchmark tokens` — CLARION-Core document payload, `o200k_base`:
   CLIFF **24 322** tokens in the plain arm and **47 499** in the context arm,
   against 20 647–41 228 (plain) and 52 753–140 693 (context) for the other nine
   formats. The command also prices each prompt and its components.
-- `python -m clarion selfcheck` — **SELF-CHECK PASS**, including the strict and
+- `python -m benchmark selfcheck` — **SELF-CHECK PASS**, including the strict and
   tolerant readings differing exactly as Appendix C documents, and a repaired
   document serializing into one the strict grammar accepts.
 - `python -m pytest` — **512 passed, 2 xfailed**; `python tests/run_all.py` and
   `python tests/run_all.py --quality --robustness` — **ALL PASS** (100/100 edits);
   `python tools/token_benchmark.py --check` — every tracked artefact matches what
-  the tool renders; `ruff check .` clean; `python -m clarion secret-scan` — 0
+  the tool renders; `ruff check .` clean; `python -m benchmark secret-scan` — 0
   findings.
 
 ### Changed
@@ -121,7 +145,7 @@ survives of them is this list, and every number above is from the run named in i
   for the same reason in the other direction — a configuration that names no style
   used to get `digest`, the 21 393-token legacy prompt, which is the one style that
   still sends the full specification text and with it the markup vocabulary removed
-  from the other two. `tests/clarion/test_cli.py` asserts the shipped style, the
+  from the other two. `tests/benchmark/test_cli.py` asserts the shipped style, the
   shipped reasoning tier and the temperature that reaches the wire, so a silent
   revert to the old protocol fails the suite rather than the paid run.
 - **The prompt now states what the specification requires and what we need back,
@@ -173,14 +197,14 @@ survives of them is this list, and every number above is from the run named in i
     `examples` **2 417**, `spec` **4 142**, against a 16 838-token reference-specification
     block for the `digest` style.
   - The rule is held by
-    `tests/clarion/test_tools.py::test_no_prompt_block_fences_the_working_method`,
+    `tests/benchmark/test_tools.py::test_no_prompt_block_fences_the_working_method`,
     which names the phrases an edit would add back,
     `test_the_two_rule_lists_in_one_message_have_different_headings` (the
     duplication test compares paragraphs longer than 40 characters and cannot see
-    a repeated two-word heading), and `tests/clarion/test_prompt_v2.py`, which
+    a repeated two-word heading), and `tests/benchmark/test_prompt_v2.py`, which
     holds the CLIFF blocks to the repairable/unrepairable boundary in both
     directions.
-  - Two assertions in `tests/clarion/test_cli.py` and `tests/clarion/test_tools.py`
+  - Two assertions in `tests/benchmark/test_cli.py` and `tests/benchmark/test_tools.py`
     pinned the literal heading **FIELD NAMES AND THEIR SCOPE** and went stale when
     the facts block was retitled. Both now read the marker from
     `cliff_prompt_v2.CLIFF_FACTS`, so a retitle cannot leave an assertion pointing
@@ -230,7 +254,7 @@ survives of them is this list, and every number above is from the run named in i
   - New fixture `tests/fixtures/tolerant/closing-tag.zh-CN.cliff`, listed in
     `UNREPAIRABLE`: refused in both readings, strict reporting `invalid entry id
     '/terms'` and tolerant reporting that the line is neither a field, a section nor
-    an entry marker. `tests/clarion/test_read_modes.py` asserts both halves — refused,
+    an entry marker. `tests/benchmark/test_read_modes.py` asserts both halves — refused,
     and **no entry produced**. `cliff-python` gained three tests covering the same
     boundary plus the two cases that must keep working (`<  resolution  >` still
     normalizes; an empty marker still takes C.3's fallback name).
@@ -326,7 +350,7 @@ survives of them is this list, and every number above is from the run named in i
   from the specification repository.** The format's own text is 16 803 tokens, of
   which only **2 492 tokens are lines that state a rule** (`MUST` / `SHOULD` / `MAY`
   / `REQUIRED`); the rest is motivation, examples, comparisons and migration notes.
-  `clarion/prompts/cliff_rules.py` builds a **2 925-token** prompt block out of the
+  `benchmark/prompts/cliff_rules.py` builds a **2 925-token** prompt block out of the
   parts that state rules and nothing else, and
   `python tools/prompt_cost.py --decomposition` prints the decomposition: the title
   (17), the marker rule stated
@@ -347,7 +371,7 @@ survives of them is this list, and every number above is from the run named in i
     the module and listed in `cliff_rules.WRITTEN_HERE` with the section each carries.
     An earlier version of the module claimed *nothing* in the block was hand-written,
     which is the kind of claim that stops a reader reviewing the paragraphs that need
-    it. `tests/clarion/test_spec_digest.py` holds both halves: the extracted key
+    it. `tests/benchmark/test_spec_digest.py` holds both halves: the extracted key
     tables are compared against the key sets the parser accepts
     (`HEADER_KEYS`/`ENTRY_KEYS`), the inherited set against section 9, the
     vocabularies against the implementation, `SECTION_COVERAGE` must account for every
@@ -399,11 +423,11 @@ survives of them is this list, and every number above is from the run named in i
   refused** — the repair removes the quotes and then checks the word against the
   legal keys of its scope, so the relaxation is what lets the line reach the key
   check, not what lets it pass. `tests/run_all.py` lists the second file in
-  `UNREPAIRABLE`, `tests/clarion/test_read_modes.py` pins the repair count by
+  `UNREPAIRABLE`, `tests/benchmark/test_read_modes.py` pins the repair count by
   category, and the boundary is recorded in `docs/clarion-methodology.md`
   (§9.1) and in the prompt-design fact table: because the relaxation cannot
   legalize a word, the prompt still spends no token on it, and
-  `tests/clarion/test_prompt_v2.py` now rejects the phrasings a helpful edit
+  `tests/benchmark/test_prompt_v2.py` now rejects the phrasings a helpful edit
   would add back ("quote a key", "unquoted key", "keys are bare").
 - **`CLIFF_TASK_RULES` rule 5: the quoting rule the prompt was missing.** The
   design table has always listed "an unquoted string" as unrepairable and therefore
@@ -412,11 +436,11 @@ survives of them is this list, and every number above is from the run named in i
   states the unrepairable fact and nothing else — a text value is one quoted string
   with its final punctuation inside, and the same holds inside a list — so it says
   nothing about tags or brackets, which a tolerant read repairs (C.2.3, C.2.1).
-  `tests/clarion/test_prompt_v2.py` now guards both directions: the fact is present,
+  `tests/benchmark/test_prompt_v2.py` now guards both directions: the fact is present,
   the repairable phrasings are absent. It is priced with everything else in the table
   `docs/clarion-prompt-design.md` publishes.
 - **The modification-correctness table the benchmark quotes**:
-  `clarion/report.py` gained `structure_report`, rendered between D4 and latency.
+  `benchmark/report.py` gained `structure_report`, rendered between D4 and latency.
   Per format and arm it prints `valid %`, `ids kept %`, `coverage %`,
   `source kept %`, `repairs/answer` and the counts of extra, missing, drifted and
   untranslated identifiers — the question the quality tables do not answer: did a
@@ -426,12 +450,12 @@ survives of them is this list, and every number above is from the run named in i
   discrimination that justifies the table: an answer that is a **valid** CLIFF file
   while having dropped three of four entries must read as 100 % valid and 25 %
   coverage, in those columns and no others.
-- **`tests/clarion/test_secrets.py`** (8 tests): `clarion/secrets.py` is the only
+- **`tests/benchmark/test_secrets.py`** (8 tests): `benchmark/secrets.py` is the only
   module that reads an API key and the only one that claims a tree is clean, and it
   had no test. The suite pins the lookup order, the absent-key return,
   `install_key`, and that `scan_tree` catches each credential shape it advertises
   while skipping the places a key is supposed to live.
-- **`tests/clarion/test_roundtrip_fields.py`** (70 cases): every format must read
+- **`tests/benchmark/test_roundtrip_fields.py`** (70 cases): every format must read
   back each field it wrote, in both its single-valued and multi-valued form.
   `roundtrip_fidelity` answers this in aggregate and the corpus hides the failure —
   it holds far too few entries with a multi-valued list for the loss of a second
@@ -446,11 +470,11 @@ survives of them is this list, and every number above is from the run named in i
   check, the specification's own `check_examples.py` against that checkout, the corpus
   guard, `ruff check .`, `pytest`, the offline self-check, the credential scan, and
   the two on-request batteries. `make check` runs the same steps in the same order.
-- **`testpaths` is `tests/`, not `tests/clarion/`.** A bare `pytest` collected 245
+- **`testpaths` is `tests/`, not `tests/benchmark/`.** A bare `pytest` collected 245
   tests and silently never collected `tests/test_validator_tool.py` or
   `tests/test_edit_robustness.py` — eleven tests that existed and did not run. It
   collects the whole tree now (**512 passed, 2 xfailed** at this revision).
-- **`tests/clarion/test_judge.py`** (13 tests): the optional MQM judge is disabled
+- **`tests/benchmark/test_judge.py`** (13 tests): the optional MQM judge is disabled
   by default, so nothing in a default run exercised it. The suite pins the parts
   that fail silently — JSON wrapped in prose must still be read, a missing object is
   an error rather than a score of zero (a zero would look like a bad translation),
@@ -463,7 +487,7 @@ survives of them is this list, and every number above is from the run named in i
   C4 (100 sequential edits) and C6.8 (twelve sequential edits) are *not* that
   number: they measure whether a file survives being edited repeatedly, which
   production never asks for, so the two must not be quoted for each other.
-- **`tests/clarion/test_gutenberg.py`** (12 tests): the last module no test
+- **`tests/benchmark/test_gutenberg.py`** (12 tests): the last module no test
   touched. `download` needs the network and is not exercised; everything downstream
   is pure text work and is, which matters because the licence header is cut at a
   marker pair — an error there shifts every aligned paragraph in the corpus. The
@@ -476,28 +500,28 @@ survives of them is this list, and every number above is from the run named in i
   `split_chapters` then takes the `chapter N` fallback title, and the heading text
   is lost as a title. The corpus already carries that form in its context strings,
   and the paragraphs (what alignment consumes) are unaffected.
-- **`tests/clarion/test_cli.py`, `test_openai_compat.py`, `test_pipeline_module.py`** —
+- **`tests/benchmark/test_cli.py`, `test_openai_compat.py`, `test_pipeline_module.py`** —
   three modules a quarter of the harness by size that no test imported, found by
-  `tools/coverage_audit.py`, which reports **55 of 55** modules under `clarion/`
+  `tools/coverage_audit.py`, which reports **55 of 55** modules under `benchmark/`
   reachable from the suite (the count moves with every new module;
-  `tests/clarion/test_coverage_audit.py` reads this claim and asserts the
+  `tests/benchmark/test_coverage_audit.py` reads this claim and asserts the
   reachability property behind it rather than the pair):
-  - `tests/clarion/test_cli.py` — the command surface: every top-level command
+  - `tests/benchmark/test_cli.py` — the command surface: every top-level command
     answers `--help`, the command list is compared against a written-down set so
     adding one is deliberate, and `corpus validate`, `corpus stats`, `secret-scan`
     and `selfcheck` run end to end offline, which also exercises the corpus lint and
     the credential scan behind them.
-  - `tests/clarion/test_openai_compat.py` — what goes on the wire: the temperature
+  - `tests/benchmark/test_openai_compat.py` — what goes on the wire: the temperature
     the request carries, `extra_body` precedence, the per-vendor reasoning switch,
     the endpoint and header, usage and finish reason, and the retry policy in both
     directions (429 retried, 401 not). `httpx.Client` is scripted, so no socket is
     opened. It found the retry defect fixed above.
-  - `tests/clarion/test_pipeline_module.py` — the orchestrator: a run reaches its
+  - `tests/benchmark/test_pipeline_module.py` — the orchestrator: a run reaches its
     report and summary, a skipped stage does not run, a failing stage reaches the
     exit code instead of only the log, and the report is still written when a stage
     fails.
 - **`ruff check .` passes over the whole repository.** The lint gate had only ever
-  been run over `clarion` and `tests/clarion`, because the rest of the tree carried
+  been run over `clarion` and `tests/benchmark`, because the rest of the tree carried
   148 findings — 26 in `tools/` and ~90 in the edit-robustness task table. The code
   findings are fixed (an unused variable, an unused import, `.format` in an
   f-string context, two f-strings with no placeholders, `zip()` without `strict`,
@@ -549,14 +573,14 @@ survives of them is this list, and every number above is from the run named in i
 - **`tools/corpus_version.py`**: the corpus version-line guard and migration,
   with a semantic fingerprint that makes "only the version line changed" a
   checkable claim.
-- **Tests**: `tests/clarion/test_read_modes.py` (the two readings, per-category
+- **Tests**: `tests/benchmark/test_read_modes.py` (the two readings, per-category
   repair counts, Appendix C.5 refusals, document splitting, comment lines that
-  mention a version), `tests/clarion/test_corpus_1_1.py` (the corpus's declared
+  mention a version), `tests/benchmark/test_corpus_1_1.py` (the corpus's declared
   version, strict validity, zero repairs, provenance digests, gold agreement),
   `tests/test_validator_tool.py` (the validation modes, including the
   multi-document contract), and a prompt-parity test in
-  `tests/clarion/test_tools.py`.
-- **`tests/clarion/test_edit_request.py`**: the temperature contract for the edit
+  `tests/benchmark/test_tools.py`.
+- **`tests/benchmark/test_edit_request.py`**: the temperature contract for the edit
   dimension — the request carries the value it is given (0.0 / 0.7 / 1.3), the
   matrix forwards `provider.temperature`, and the CLIFF field table is present
   under `examples` and absent under `digest`.
@@ -565,7 +589,7 @@ survives of them is this list, and every number above is from the run named in i
   directory's `config.json`. A record that carries the configuration alone cannot
   show a divergence between the two, which is exactly how D7 spent its whole
   history sending 0.0 while its `config.json` said 1.3.
-- **A CLIFF intent assertion in `clarion/selfcheck.py`**: the deterministic
+- **A CLIFF intent assertion in `benchmark/selfcheck.py`**: the deterministic
   reference application must not merely keep the file valid, it must apply the
   edit (100 % on both arms). The validity-only check could not see the silent
   failure shape this dimension exists to detect — a legal file whose instruction
@@ -627,7 +651,7 @@ survives of them is this list, and every number above is from the run named in i
   - The compressed block is **2 925 tokens** against the 16 803-token specification
     text, and the design document carries the decomposition and the ablation table.
 - **The Fisher exact test in the prompt-analysis scripts was wrong, and three
-  published p-values were corrected.** `clarion.metrics.stats` had bootstrap,
+  published p-values were corrected.** `benchmark.metrics.stats` had bootstrap,
   permutation, McNemar and Wilson but no Fisher test, so the two working-copy
   analysis scripts carried their own - and its combinatorial helper ignored the
   table it was asked for, returning the *observed* table's probability for every
@@ -636,16 +660,16 @@ survives of them is this list, and every number above is from the run named in i
   condition) it reported **0.0129** where the exact answer is **0.0026**, and it could
   never report anything below that product - so it could
   only ever *understate* a difference, never invent one.
-  - `fisher_exact` now lives in `clarion/metrics/stats.py`, next to the other
+  - `fisher_exact` now lives in `benchmark/metrics/stats.py`, next to the other
     exact tests, is enumerated over `fractions.Fraction` probabilities (exact, no
-    approximation, no overflow), and is tested in `tests/clarion/test_stats.py`
+    approximation, no overflow), and is tested in `tests/benchmark/test_stats.py`
     against hand-computed tables **and** against the shape of the defect: the test
     asserts both the corrected value and that it is not the observed probability
     times the table count.
   - Corrected in place: `docs/clarion-prompt-design.md` (the invented-key
     comparison, 0.0129 → **0.0026**; and the prompt pilot's per-file claim, which
     quotes the worst file's corrected value, **0.7319**, pinned in
-    `tests/clarion/test_stats.py`, instead of a saturated "1.000 throughout"),
+    `tests/benchmark/test_stats.py`, instead of a saturated "1.000 throughout"),
     `docs/clarion-methodology.md` and `docs/acceptance-criteria.md` (0.0129 →
     0.0026). Every affected conclusion survives and one gets stronger: the
     corrected p is smaller than the published one, so a "no difference" claim that
@@ -675,7 +699,7 @@ survives of them is this list, and every number above is from the run named in i
   401 or a 400 — a rejection that cannot change — was resent `max_retries` times,
   paying for the same refusal three times and delaying the failure. Only 5xx and
   429 are transient now; any other 4xx returns on its first attempt with the status
-  and body in `error`. Found by `tests/clarion/test_openai_compat.py`, which was
+  and body in `error`. Found by `tests/benchmark/test_openai_compat.py`, which was
   written to assert the retry policy the docstring already promised.
 - **`scan_tree` had no way to tell generated test scratch from a real leak.** The
   suite that tests the scanner writes credential-shaped strings on purpose, so a
@@ -697,7 +721,7 @@ survives of them is this list, and every number above is from the run named in i
   prompt differed), but no claim about D7 at the shipped decoder settings was ever
   supported by those runs, and that measurement is now made by the final run at the
   head of this file. The temperature is a parameter of `run_robustness`, forwarded
-  from the configuration, and `tests/clarion/test_edit_request.py` fails with
+  from the configuration, and `tests/benchmark/test_edit_request.py` fails with
   `{0.0} == {1.3}` if the forward is dropped. Related corrections recorded in
   [docs/clarion-prompt-design.md](docs/clarion-prompt-design.md): the D7 pilot
   table's "temperature 1.3" heading, the "re-run at the shipped settings" section,
@@ -713,11 +737,11 @@ survives of them is this list, and every number above is from the run named in i
   Attributing the sum per operation charged early operations for deviations
   introduced later. `.tools/d7_audit.py` now prints both figures and warns if the
   counts are not monotone within a cell.
-- **`clarion/experiments/robustness.py` annotated `answer_dir` with `Path`
+- **`benchmark/experiments/robustness.py` annotated `answer_dir` with `Path`
   without importing it.** It survived only because
   `from __future__ import annotations` defers evaluation; ruff's F821 reports it
   now that the annotated name is resolved.
-- **`tests/clarion/test_prompt_v2.py`** had its first-party import in the
+- **`tests/benchmark/test_prompt_v2.py`** had its first-party import in the
   third-party block, so `ruff check` failed on the file that guards the prompt.
 
 - **`split_cliff_documents` only recognised `CLIFF 1.0`.** An answer holding a
@@ -744,7 +768,7 @@ survives of them is this list, and every number above is from the run named in i
 - Stale corpus figures in the README, the acceptance criteria and the
   methodology (6 files / 111 entries from version 0.1.0) replaced with the
   measured 16 files / 392 entries of 0.3.0. The token table the README cites is
-  printed by `python -m clarion tokens` rather than linked, because `results/` is
+  printed by `python -m benchmark tokens` rather than linked, because `results/` is
   gitignored and a link into it is a dead link in every fresh clone.
 
 ### Moved

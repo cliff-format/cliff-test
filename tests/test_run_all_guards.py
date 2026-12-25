@@ -160,9 +160,8 @@ def test_existing_edits_are_used_without_regenerating(monkeypatch) -> None:
         return 0, ""
 
     monkeypatch.setattr(run_all, "run", fake_run)
-    edits = Path(__file__).resolve().parent / "edit-robustness" / "edits"
-    if not any(edits.rglob("*.cliff")):
-        pytest.skip("the generated edits are not on disk in this checkout")
+    # This guard only needs a nonempty tree. The acceptance gate replays the edits.
+    edits = Path(__file__).resolve().parent / "fixtures" / "valid"
     assert run_all.ensure_edits(edits) is True
     assert calls == [], "generation ran although the edits were already there"
 

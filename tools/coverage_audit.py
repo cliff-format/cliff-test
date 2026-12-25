@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Which CLARION modules can no test reach, directly or through an import?
+"""Which BENCHMARK modules can no test reach, directly or through an import?
 
 `coverage.py` is not a dependency of this suite, so this answers the weaker but
 still decidable question: following the import graph from every test module, which
-modules of `clarion/` are never reached?
+modules of `benchmark/` are never reached?
 
-Substring matching is not good enough for this - `from clarion.prompts import
-cliff_prompt_v2` does not contain the string `clarion.prompts.cliff_prompt_v2`, so a
+Substring matching is not good enough for this - `from benchmark.prompts import
+cliff_prompt_v2` does not contain the string `benchmark.prompts.cliff_prompt_v2`, so a
 text search reports phantom gaps and a gap finder that invents gaps gets ignored.
 This parses every module with `ast` and resolves relative imports, then walks the
 graph, so a module re-exported through a package `__init__` counts as reached.
 
-A module nothing reaches is not automatically a defect: `clarion.cli`,
-`clarion.pipeline` and `clarion.selfcheck` are entry points that are *run* rather
+A module nothing reaches is not automatically a defect: `benchmark.cli`,
+`benchmark.pipeline` and `benchmark.selfcheck` are entry points that are *run* rather
 than imported, and the report says so instead of calling them untested.
 
 Usage:
@@ -28,16 +28,16 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CLARION = ROOT / "clarion"
+BENCHMARK = ROOT / "benchmark"
 TESTS = ROOT / "tests"
 
 #: Modules that are meant to be executed rather than imported by a test. CI runs
 #: all three, so "no test imports it" is not the same as "nothing checks it".
-ENTRY_POINTS = ("clarion.cli", "clarion.pipeline", "clarion.selfcheck")
+ENTRY_POINTS = ("benchmark.cli", "benchmark.pipeline", "benchmark.selfcheck")
 
 
 def _module_name(path: Path) -> str:
-    """`clarion/metrics/judge.py` -> `clarion.metrics.judge`."""
+    """`benchmark/metrics/judge.py` -> `benchmark.metrics.judge`."""
     parts = list(path.relative_to(ROOT).with_suffix("").parts)
     if parts[-1] == "__init__":
         parts.pop()
@@ -52,7 +52,7 @@ def _package_of(path: Path, name: str) -> str:
 
 
 def _imports_of(path: Path, name: str) -> set[str]:
-    """Every clarion module this file imports, including inside functions."""
+    """Every benchmark module this file imports, including inside functions."""
     try:
         tree = ast.parse(path.read_text(encoding="utf-8"))
     except SyntaxError:  # pragma: no cover - a broken file is a different failure
@@ -61,7 +61,7 @@ def _imports_of(path: Path, name: str) -> set[str]:
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                if alias.name.startswith("clarion"):
+                if alias.name.startswith("benchmark"):
                     found.add(alias.name)
         elif isinstance(node, ast.ImportFrom):
             base = node.module or ""
@@ -70,7 +70,7 @@ def _imports_of(path: Path, name: str) -> set[str]:
                 for _ in range(node.level - 1):
                     package = package.rsplit(".", 1)[0] if "." in package else ""
                 base = f"{package}.{base}" if base else package
-            if not base.startswith("clarion"):
+            if not base.startswith("benchmark"):
                 continue
             found.add(base)
             found.update(f"{base}.{alias.name}" for alias in node.names)
@@ -84,7 +84,7 @@ def main(argv: list[str] | None = None) -> int:
 
     graph: dict[str, set[str]] = {}
     sizes: dict[str, int] = {}
-    for path in sorted(CLARION.rglob("*.py")):
+    for path in sorted(BENCHMARK.rglob("*.py")):
         if "__pycache__" in str(path):
             continue
         name = _module_name(path)
@@ -120,7 +120,7 @@ def main(argv: list[str] | None = None) -> int:
         key=lambda name: -sizes[name],
     )
 
-    print(f"{len(sizes)} modules under clarion/, {len(covered)} reachable from the test suite")
+    print(f"{len(sizes)} modules under benchmark/, {len(covered)} reachable from the test suite")
     print(f"entry points, run rather than imported by a test: {', '.join(sorted(entry))}")
     print(f"\nunreachable modules over {args.min} bytes:")
     if not gaps:

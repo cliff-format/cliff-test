@@ -1,0 +1,53 @@
+{
+  "before": 706,
+  "by_format": {
+    "android/double-hyphen": 31,
+    "android/trailing-hyphen": 10,
+    "cliff/unmatched-close": 2,
+    "fluent/edge-space": 359,
+    "fluent/multiline": 318
+  },
+  "combinations": {
+    "android": 29,
+    "android+fluent": 12,
+    "cliff+fluent": 2,
+    "fluent": 663
+  },
+  "diagnostic_only": [
+    {
+      "brace_byte_offset": 5,
+      "csv_line": 1556,
+      "duplicates_pair_after_probe": true,
+      "field_lines": {
+        "context": 90,
+        "control": 88,
+        "input": 75
+      },
+      "hypothesis_span": "}",
+      "key": "167-13",
+      "packet": "screen-04126",
+      "probe_failures": 0,
+      "probe_formats": 10,
+      "raw_line_sha256": "5caa1d3d549ca528216f62a51404129fa04404d2fafefc6828d4c64c3e714d04",
+      "serial": 1638
+    },
+    {
+      "brace_byte_offset": 47,
+      "csv_line": 2262,
+      "duplicates_pair_after_probe": false,
+      "field_lines": {
+        "context": 30,
+        "control": 28,
+        "input": 25
+      },
+      "hypothesis_span": "H3CF1F3&\\blur3}",
+      "key": "243-3",
+      "packet": "screen-04202",
+      "probe_failures": 0,
+      "probe_formats": 10,
+      "raw_line_sha256": "2e03cd410ad0738aacb8a23d9f1d8d319130bfbf4faf7e77cc6cf2b3d715c3eb",
+      "serial": 2412
+    }
+  ],
+  "resolved": 704
+}

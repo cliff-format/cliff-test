@@ -257,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
         ok = False
 
     print("== token benchmark ==")
-    rc, out = run([sys.executable, str(ROOT / "tools/token_benchmark.py")])
+    rc, out = run([sys.executable, str(ROOT / "tools/token_benchmark.py"), "--check"])
     print(out)
     ok &= rc == 0
 
@@ -279,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
             print(out)
             valid = out.count(": VALID")
             print(f"valid edits: {valid}/{len(files)}")
-            ok &= bool(files) and valid == len(files)
+            ok &= rc == 0 and valid == len(files) == 100
 
     print("ALL PASS" if ok else "FAILURES PRESENT")
     return 0 if ok else 1

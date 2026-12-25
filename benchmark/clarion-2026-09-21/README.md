@@ -45,7 +45,7 @@ evidence is kept as-is; the computed review data is the program output of
 
 | Step | Command |
 | --- | --- |
-| run the benchmark | `python -m clarion pipeline --config configs/deepseek-flash.json --skip fetch` |
+| run the benchmark | `python -m benchmark pipeline --config configs/deepseek-flash.json --skip fetch` |
 | audit + computed metrics | `node tools/audit_report.mjs <run-dir>` |
 | pack this bundle | `python tools/package_benchmark.py <run-dir>` |
 | two readings (CLIFF) | `python tools/compare_readings.py <run-dir>` |

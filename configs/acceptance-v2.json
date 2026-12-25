@@ -1,0 +1,10 @@
+{
+  "protocol": "clarion/2",
+  "model": "gpt-5.6-luna",
+  "effort": "low",
+  "formats": ["cliff", "xliff-2.1", "po", "fluent", "json-cliff", "json-plain", "yaml-cliff", "csv", "android", "ios"],
+  "arms": ["bare", "context"],
+  "seed": 20261225,
+  "pilot": {"documents": ["ui-console", "lit-classical"], "repeats": 1},
+  "full": {"documents": "all", "repeats": 3}
+}
