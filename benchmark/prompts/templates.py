@@ -44,14 +44,8 @@ its source text. Return the same file with every value replaced by its
 {target_language} translation, keeping every key unchanged."""
 
 FORMAT_NOTES = {
-    "cliff": """This file is CLIFF 1.1, a line-oriented localization format.
-Each entry starts with a line of the form <entry-id>. Fields are flat
-key: value lines that belong to the entry above them. Write the translation as
-the target field of each entry and set status: translated.
-Every string is quoted, and a double quote INSIDE a string must stay escaped as
-\\" exactly as it appears in the file you received. Copy context, source and
-every other field through unchanged, escaping included - dropping one backslash
-invalidates the whole file.""",
+    "cliff": """CLIFF 1.2 uses plain text, mf1 or mf2 for both source and target.
+Preserve inherited format and all other metadata. Fill the target and set status to translated.""",
     "xliff-2.1": """This file is XLIFF 2.1. Each translation unit is a unit element with a
 segment containing source and target. Add or fill the target element of every
 segment and set state to translated.""",
@@ -139,7 +133,7 @@ rendering it records is the one used in the translated file.
 
 One CLIFF document, after the translated file:
 
-CLIFF 1.1
+CLIFF 1.2
 namespace: <same namespace>
 clan: <clan>-terms
 source-language: <same>
@@ -178,3 +172,13 @@ Report every error you find as a JSON object with these fields:
 Return ONLY a JSON object of the form:
 {{"errors": [ ... ], "comment": "one sentence overall"}}
 An empty error list means a flawless translation."""
+
+CLIFF_12 = """Edit the CLIFF 1.2 document in place. Preserve its version, namespace, clan,
+section paths, IDs, field order and unrelated fields. The full path identifies each
+entry. Keep repeated local names in different groups separate.
+Write target as a quoted string after source. Escape embedded quotes and backslashes.
+Set status to translated. Keep existing explicitly empty values distinct from missing fields.
+The effective format applies to source and target. It defaults to plain, where braces
+are literal. Preserve variables and selectors in mf1 and mf2. Never infer a dialect
+from punctuation. Preserve inherited format, context, type, emotion and max-width.
+A double colon with a value replaces inherited data. An empty double colon clears it."""

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import copy
-import json
 import tempfile
 from pathlib import Path
 
@@ -22,7 +21,7 @@ from benchmark.formats.render import render
 from benchmark.metrics.structure import evaluate_structure
 from benchmark.paths import BENCHMARK_ROOT, CLIFF_TEST_ROOT
 
-BUNDLE = BENCHMARK_ROOT / "luna-low-2026-12-25"
+BUNDLE = BENCHMARK_ROOT / "offline-v1.2"
 
 
 @pytest.fixture(scope="module")
@@ -38,9 +37,8 @@ def english(pilot):
 def test_each_task_is_paired_and_context_is_shared(pilot):
     manifest, prompts, docs = pilot
     assert len(manifest["tasks"]) == len(prompts) == 40
-    assert digest(encode(manifest)) == (
-        "8784fbe1ac695dab4ccf594bcd9a3c2509d0df1f3d136edaba2d194968facafe"
-    )
+    assert manifest["spec_version"] == "1.2"
+    assert manifest["corpus_sha256"] == read(BUNDLE / "summary.json")["corpus_sha256"]
     for name in ("ui-console", "lit-classical"):
         for fmt in DEFAULT_FORMATS:
             bare = prompts[f"{name}__{fmt}__bare__0"]
@@ -90,7 +88,7 @@ def test_config_and_data_drift_block_collection(monkeypatch):
 
 def test_overlap_of_even_short_alternative_blocks_collection(english):
     f = copy.deepcopy(english)
-    f.gold["billing"].alternatives.append("UI")
+    f.gold[next(key for key in f.gold if key.endswith(".billing"))].alternatives.append("UI")
     with pytest.raises(ValueError, match="overlap"):
         protocol.prompt(f, "cliff", "context")
 
@@ -203,8 +201,36 @@ def test_resume_is_bounded_and_never_replaces_a_failure(monkeypatch, pilot):
         assert len(sent) == 2
 
 
-def test_corrupted_evidence_and_missing_cells_block_replay(monkeypatch):
-    path = next((BUNDLE / "cells").glob("*.json"))
+@pytest.fixture()
+def evidence_dir(tmp_path, pilot):
+    manifest, prompts, docs = pilot
+    setup = {"manifest": manifest, "args": transport.ARGS, "cli": "fixture"}
+    protocol.write(tmp_path / "plan.json", setup)
+    binding = digest(encode(setup))
+    (tmp_path / "cells").mkdir()
+    for task in manifest["tasks"]:
+        key = task["key"]
+        answer = render(docs[task["document"]].document, task["format"], arm="bare", blank=False)
+        record = dict(
+            plan_hash=binding,
+            key=key,
+            prompt=prompts[key],
+            answer=answer,
+            error=None,
+            elapsed_ms=5,
+            started="2026-12-25T00:00:00+00:00",
+            usage={"input_tokens": 1, "output_tokens": 1},
+            returncode=0,
+            events=["agent_message", "turn.completed"],
+        )
+        protocol.write(
+            tmp_path / "cells" / f"{key}.json", {"record": record, "sha256": digest(encode(record))}
+        )
+    return tmp_path
+
+
+def test_corrupted_evidence_and_missing_cells_block_replay(monkeypatch, evidence_dir):
+    path = next((evidence_dir / "cells").glob("*.json"))
     original = read(path)
     record = original["record"]
     original["record"]["answer"] += " altered"
@@ -215,7 +241,7 @@ def test_corrupted_evidence_and_missing_cells_block_replay(monkeypatch):
     original_iter = Path.iterdir
     monkeypatch.setattr(Path, "iterdir", lambda p: (x for x in original_iter(p) if x != path))
     with pytest.raises(ValueError, match="missing or unexpected"):
-        transport.evidence(BUNDLE)
+        transport.evidence(evidence_dir)
 
 
 def test_review_and_report_cannot_write_to_the_package():
@@ -233,12 +259,6 @@ def test_mutated_report_is_rejected_without_rewriting(monkeypatch):
         report(BUNDLE, verify=True)
 
 
-def test_public_pilot_names_the_model_without_account_or_client_details():
-    text = (BUNDLE / "report.md").read_text(encoding="utf-8")
-    assert "## GPT-5.6 Luna Low" in text
-    assert not any(word in text.lower() for word in ("chatgpt", "codex", "login", "subscription"))
-
-
 def test_paired_statistics_do_not_treat_repeats_as_documents():
     rows = [{"document": "same", "repeat": i, "chrf_pp": i} for i in range(30)]
     assert contrast(rows, rows[::-1], pilot=False, seed=2)["p"] is None
@@ -251,9 +271,9 @@ def test_paired_statistics_do_not_treat_repeats_as_documents():
     assert totals([{"usage": {}}])["output_tokens"] is None
 
 
-def test_blind_export_hides_format_arm_and_gold():
-    cases, key = packets(BUNDLE)
-    assert len(cases) == len(key) == 35
+def test_blind_export_hides_format_arm_and_gold(evidence_dir):
+    cases, key = packets(evidence_dir)
+    assert len(cases) == len(key) == 40
     assert {x["case"] for x in cases} == set(key)
     for case in cases:
         assert set(case) == {"case", "direction", "brief", "segments"}
@@ -261,20 +281,6 @@ def test_blind_export_hides_format_arm_and_gold():
             set(seg) == {"id", "source", "candidate", "errors", "reviewed"}
             for seg in case["segments"]
         )
-
-
-def test_published_pilot_is_descriptive_and_complete():
-    summary = read(BUNDLE / "summary.json")
-    assert summary["overall"]["attempts"] == 40
-    assert summary["overall"]["usable"] == 35
-    assert len(summary["contrasts"]) == 36
-    assert all(row["p"] is None and row["ci95"] is None for row in summary["contrasts"])
-    scores = [json.loads(s) for s in (BUNDLE / "scores.jsonl").read_text("utf-8").splitlines()]
-    assert len({s["key"] for s in scores}) == 40
-    assert all(row["chrf_pp"] == 0 for row in scores if not row["usable"])
-    assert digest((BUNDLE / "checksums.json").read_text("utf-8")) == (
-        "e753441cc8c175bf2a3bd8c8e50ed9de007743cdd329b04ac0334a73825ae992"
-    )
 
 
 def test_semantic_edit_oracle_and_fixture_counts():

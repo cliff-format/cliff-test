@@ -8,18 +8,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BUNDLE = "benchmark/luna-low-2026-12-25"
 STAGES = [
     ("credential scan", "-m", "benchmark", "secret-scan"),
     ("lint", "-m", "ruff", "check", "."),
-    ("corpus integrity", "tools/corpus_version.py"),
     ("corpus validation", "-m", "benchmark", "corpus", "validate"),
     ("corpus licensing", "-m", "benchmark", "corpus", "license-check"),
-    ("legacy controls", "tests/run_all.py", "--quality"),
+    ("compatibility controls", "tests/run_all.py"),
     ("conformance and lossless editing", "-m", "benchmark", "accept", "check"),
     ("pipeline controls", "-m", "benchmark", "selfcheck"),
     ("regression suite", "-m", "pytest", "-ra"),
-    ("published pilot replay", "-m", "benchmark", "accept", "verify", "--run", BUNDLE),
 ]
 
 

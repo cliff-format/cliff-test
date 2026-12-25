@@ -10,30 +10,42 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.1.0.md"><img alt="CLIFF 1.1" src="https://img.shields.io/badge/CLIFF-1.1-2ea043"></a>
+  <a href="https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.2.0.md"><img alt="CLIFF 1.2" src="https://img.shields.io/badge/CLIFF-1.2-2ea043"></a>
   <a href="pyproject.toml"><img alt="Python 3.11 or later" src="https://img.shields.io/badge/Python-3.11%2B-3776AB"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2ea043"></a>
 </p>
 
 ---
 
-**CLIFF Test Suite** checks CLIFF 1.1 conformance, lossless round trips, and
+**CLIFF Test Suite** checks CLIFF 1.0, 1.1 and 1.2 conformance, lossless round trips, and
 edits. It compares ten localization formats using the same English and Chinese
 texts. The reports separate file integrity from translation quality, token
 usage, and latency.
 
 | Question | Evidence |
 | --- | --- |
+| How does 1.2 compare on size, retention and SDK behavior? | [Full offline results](benchmark/offline-v1.2/report.md) · [JSON](benchmark/offline-v1.2/summary.json) · [Core CSV](benchmark/offline-v1.2/core.csv) |
 | Which failures block acceptance? | [Acceptance criteria](docs/acceptance-criteria.md) |
-| How well do the formats preserve real text? | [External audit](benchmark/external-v1.1/report.md) and [failure analysis](docs/external-failures.md) |
-| How did the translation pilot perform? | [Pilot results](benchmark/luna-low-2026-12-25/report.md) and [experiment record](docs/acceptance-plan.md) |
+| How well do the formats preserve real text? | [External audit](benchmark/external-v1.2/report.md) |
+
+## CLIFF 1.2 conformance
+
+Run `python -m pytest tests/test_cliff12.py` with the matching `cliff-python`
+checkout beside this repository or installed in the environment. The
+[versioned vectors](tests/conformance/1.2) provide independent expectations
+for document validity, canonical UTF-8, duplicate positions, format inheritance
+and message checks. The standalone validator delegates 1.2 checks to the SDK.
+Set `ICU4J_JAR` to a local ICU4J 78.1 JAR and put a JDK 17 or newer on `PATH`
+to include the independent MF1 parser and en-US style compilation probe.
+Run `node tools/check_sdk12.mjs` after building the sibling JS packages to
+compare the SDK fixtures and exercise the compiled runtime. See the
+[observations and verification scope](docs/cliff-1.2-conformance.md).
 
 ## Reproduce the checks
 
-Use Python 3.11 or later and Node.js. Keep the `cliff`, `cliff-python`, and
-`cliff-test` checkouts in the same parent directory. For an exact replay, use
-the [recorded revisions](docs/acceptance-criteria.md#replay-environment),
-including [cliff-python at `9f77111`](https://github.com/cliff-format/cliff-python/tree/9f77111a067b9f1714c3e35376aa2d4cf14ab84f).
+Use Python 3.11 or later and Node.js. Keep the CLIFF 1.2 checkouts of
+`cliff`, `cliff-python` and `cliff-test` in the same parent directory.
+The full SDK check also needs `cliff-js` and `cliff-dotnet`. Use version branches for older benchmarks.
 
 1. Open the `cliff-test` directory and activate a fresh Python virtual environment.
    A previously installed parser takes precedence over the sibling checkout.
@@ -41,18 +53,18 @@ including [cliff-python at `9f77111`](https://github.com/cliff-format/cliff-pyth
    This step requires network access on a new machine.
 
    ```sh
-   python -m pip install -e ".[dev]"
+   python -m pip install -e ".[dev,external]"
    python -m benchmark accept cache
    ```
 
-3. Run all ten release checks offline.
+3. Run the release checks offline.
 
    ```sh
    python tools/check.py
    ```
 
 The command exits with a nonzero status if any stage fails. A successful run
-checks the published results against the recorded inputs. It makes no model
+checks the 1.2 corpus, validators and offline controls. It makes no model
 calls. The full external audit runs separately.
 
 ### Run individual checks
@@ -63,74 +75,50 @@ the repository root. The following operations work offline after setup.
 | Task | Command |
 | --- | --- |
 | Check conformance, round trips, and edits | `python -m benchmark accept check` |
-| Recompute the pilot and verify its checksums | `python -m benchmark accept verify --run benchmark/luna-low-2026-12-25` |
 | Estimate the pilot budget | `python -m benchmark accept plan` |
 | Estimate the full budget | `python -m benchmark accept plan --profile full` |
-| Prepare an independent review packet | `python -m benchmark accept blind --run benchmark/luna-low-2026-12-25 --out results/reviewer-a` |
 
 ## Verify the external audit
 
-The audit covers 28,437 records from ten sources. **4,558 of 4,560 packets**
-passed all applicable checks across all ten formats. CLIFF 1.1 rejected two
-packets with unmatched closing braces. The [failure analysis](docs/external-failures.md)
-accounts for all 706 failed packets in the [first audit](benchmark/external-v1/report.md).
+The [CLIFF 1.2 audit](benchmark/external-v1.2/report.md) covers 28,437 records
+from ten sources. All 4,560 packets passed all applicable checks across ten
+formats. The audit preserves literal braces as plain text.
 
-1. Review the [data sources and terms of use](docs/external-data.md).
-2. Download and verify the public inputs.
+Review the [data sources and terms](docs/external-data.md). Run
+`python -m benchmark accept external fetch` once to prepare the cache.
+Build the sibling JavaScript packages with `pnpm build` in `cliff-js`.
+Build the .NET runner with the .NET 10 SDK or later and the net10.0
+targeting pack. Prepare the dependencies before working offline.
 
-   ```sh
-   python -m benchmark accept external fetch
-   ```
-
-3. Recompute the audit offline and compare it with the published results.
-
-   ```sh
-   python -m benchmark accept external verify
-   ```
-
-Verification succeeds when the results match, including the two known failures.
-Add `--require-clean` to require zero failures. This stricter check currently
-returns exit code 1. Use a new `--out` directory for each additional run.
-
-The audit measures text preservation and estimates usage. It doesn't translate
-the external corpus or measure translation quality on it.
-
-## GPT-5.6 Luna Low
-
-The pilot used one English user interface document and one Chinese literary
-document. Each format received the same items twice, once with a shared brief
-and once without it. **35 of 40 attempts** met the delivery requirements.
-All four CLIFF attempts passed the structural checks. Four CSV files contained
-extra columns, and one Fluent response changed source comments. One of the
-CSV attempts also recorded a transport error.
-
-Each direction has only one document. The results don't support a format ranking
-or an estimate of human translation accuracy. See the [pilot report](benchmark/luna-low-2026-12-25/report.md)
-for scores, failures, usage, and a separate offline comparison of all 392
-entries in the [core corpus](docs/clarion-dataset-card.md).
-
-### Run a new pilot
-
-**The collection command sends up to 40 model requests.** Review the plan and
-budget before starting. Use a new directory for each experiment.
+From `cliff-test`, use fresh output paths for each run.
 
 ```sh
-python -m benchmark accept collect --run results/my-pilot --calls 40
-python -m benchmark accept report --run results/my-pilot
-python -m benchmark accept verify --run results/my-pilot
+dotnet build tools/sdk12/Runner.csproj -c Release -p:NuGetAudit=false
+node tools/check_sdk12.mjs
+python -m benchmark accept external verify --out results/external --require-clean
+python -m benchmark accept sdk --out results/sdk
+python -m benchmark accept offline --external results/external --sdk results/sdk --out results/core --verify
 ```
 
-If collection stops, check the [recovery instructions](docs/acceptance-criteria.md#run-recovery).
-Resuming fills only unattempted slots. A complete report includes failed
-attempts. The full 960-call profile requires separate approval.
+The final command checks external evidence and the SDK log, runs both versions
+on every core document and compares `summary.json` and `core.csv` with the
+[published data](benchmark/offline-v1.2/). Omit `--verify` to generate a
+new local comparison. Keep the external rows and references local.
 
-## Historical results
+## Optional translation experiments
 
-[Protocol 1](docs/acceptance-v1.md), the [DeepSeek study](BENCHMARK.md), and
-the [16-unit token fixture](tests/benchmark/README.md) remain available for
-replay. Their prompts, scoring rules, and denominators differ from protocol 2.
-The original corpus license file is part of the frozen evidence. Use the
-current commands above in place of the historical module name in that file.
+Run `python -m benchmark accept plan` to inspect the 40-request pilot or
+add `--profile full` to inspect the 960-request plan. Neither plan sends
+requests. Only `accept collect` contacts a model. Use a fresh directory
+under `results/` for each experiment. See [acceptance criteria](docs/acceptance-criteria.md).
+
+## Version branches
+
+`main` contains the current corpus, methodology and evidence. For earlier
+versions check out [v1.1](https://github.com/cliff-format/cliff-test/tree/v1.1)
+or [v1.0](https://github.com/cliff-format/cliff-test/tree/v1.0) together with
+the matching `cliff` and `cliff-python` branches. Older document fixtures
+on `main` test backward compatibility only.
 
 ## Contribute
 

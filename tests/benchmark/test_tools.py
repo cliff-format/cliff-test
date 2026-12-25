@@ -14,9 +14,7 @@ from benchmark.tools.glossary import (
 )
 
 
-def test_no_paragraph_of_the_composed_prompt_is_stated_twice(
-    corpus_root, sample_document
-) -> None:
+def test_no_paragraph_of_the_composed_prompt_is_stated_twice(corpus_root, sample_document) -> None:
     """A composed prompt is read by a model, and a repetition reads as emphasis.
 
     The deliverable statement used to be both prefixed to the terminology block and
@@ -71,13 +69,13 @@ def test_spec_digest_lists_the_closed_vocabularies() -> None:
     sheet = build_grammar_plus()
     # The digest injects the *current* specification; the 1.0 files stay as the
     # frozen definition but are not what a prompt should teach.
-    assert "CLIFF 1.1" in sheet
+    assert "CLIFF 1.2" in sheet
     assert "accessibility-cue" in sheet
     assert "nostalgic" in sheet
     assert "initial, translated, reviewed, final" in sheet
     # 1.1's relaxed identifier rule reaches the model, not the 1.0 one.
     assert "lowercase kebab-case and" not in sheet
-    assert "case-sensitive" in sheet
+    assert "replace-op" in sheet
 
 
 def test_prompt_components_are_measured_separately(sample_document) -> None:
@@ -189,9 +187,7 @@ def test_d1_d2_price_the_prompt_the_translation_arms_actually_send(
     finally:
         runner_module.build_provider = original  # type: ignore[assignment]
 
-    matrix_row = next(
-        row for row in rows if row["format"] == "cliff" and row["arm"] == "context"
-    )
+    matrix_row = next(row for row in rows if row["format"] == "cliff" and row["arm"] == "context")
     assert matrix_row["prompt_tokens"] == result.prompt_tokens, (
         "the token matrix and the translation run price different prompts "
         f"({matrix_row['prompt_tokens']} vs {result.prompt_tokens})"
@@ -242,9 +238,7 @@ def test_merge_never_overwrites_locked_terms(sample_glossary) -> None:
             if entry.source == "Default":
                 entry.target = "缺省"
     merged, report = merge_glossary(sample_glossary, mined)
-    kept = {
-        entry.source: entry.target for group in merged.groups for entry in group.entries
-    }
+    kept = {entry.source: entry.target for group in merged.groups for entry in group.entries}
     assert kept["Default"] == "默认"
     assert report.conflicts
 

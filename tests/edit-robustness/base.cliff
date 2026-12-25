@@ -1,4 +1,4 @@
-CLIFF 1.1
+CLIFF 1.2
 namespace: demo
 clan: settings
 source-language: en-US
@@ -60,6 +60,7 @@ target: "你叫什么名字？"
 status: translated
 
 <icu-count>
+format: mf1
 source: "{count, plural, =0 {No items} one {# item} other {# items}}"
 target: "{count, plural, =0 {没有物品} other {# 件物品}}"
 status: reviewed

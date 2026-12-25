@@ -16,7 +16,7 @@
     "notes": "Original text written for this benchmark, therefore free of training-data contamination. The company, the portal, the agreement and the conference paper are invented and share nothing with the Ledgerline file in the same stratum."
   },
   "items": {
-    "def-personal-data": {
+    "clarion.legal-privacy.policy.definitions.def-personal-data": {
       "reference": "“个人信息”指运营方通过本门户处理的、与已识别或可识别自然人有关的任何信息。",
       "alternatives": [
         "“个人信息”指运营方通过本门户处理的、与已识别或者可识别的自然人有关的任何信息。"
@@ -40,7 +40,8 @@
             "forbidden": [
               "个人数据"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-personal-data"
         },
         {
           "id": "def-personal-data-consistency",
@@ -51,7 +52,8 @@
               "个人信息",
               "个人数据"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-personal-data"
         },
         {
           "id": "def-personal-data-operator",
@@ -62,18 +64,20 @@
               "运营方",
               "运营者"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-personal-data"
         },
         {
           "id": "def-personal-data-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-personal-data"
         }
       ]
     },
-    "def-data-subject": {
+    "clarion.legal-privacy.policy.definitions.def-data-subject": {
       "reference": "“信息主体”指个人信息所指向的自然人，无论该自然人是否持有运营方的账户。",
       "difficulty": "hard",
       "tags": [
@@ -94,7 +98,8 @@
             "forbidden": [
               "数据主体"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-data-subject"
         },
         {
           "id": "def-data-subject-consistency",
@@ -105,7 +110,8 @@
               "信息主体",
               "数据主体"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-data-subject"
         },
         {
           "id": "def-data-subject-personal-data",
@@ -116,18 +122,20 @@
               "个人信息",
               "个人数据"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-data-subject"
         },
         {
           "id": "def-data-subject-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-data-subject"
         }
       ]
     },
-    "def-operator": {
+    "clarion.legal-privacy.policy.definitions.def-operator": {
       "reference": "“运营方”指 Quillmark Data Services，即决定本声明所述处理目的和处理方式的公司；该公司聘用 Halberd Cloud GmbH 托管本门户。",
       "difficulty": "normal",
       "tags": [
@@ -145,7 +153,8 @@
               "Quillmark Data Services",
               "Halberd Cloud GmbH"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-operator"
         },
         {
           "id": "def-operator-consistency",
@@ -156,7 +165,8 @@
               "运营方",
               "运营者"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-operator"
         },
         {
           "id": "def-operator-portal",
@@ -167,23 +177,26 @@
               "本门户",
               "门户网站"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-operator"
         },
         {
           "id": "def-operator-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.definitions.def-operator"
         },
         {
           "id": "def-operator-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-operator"
         }
       ]
     },
-    "def-processing": {
+    "clarion.legal-privacy.policy.definitions.def-processing": {
       "reference": "“处理”指对个人信息实施的任何操作，无论是否借助自动化手段，包括收集、存储、传输、披露和删除。",
       "difficulty": "normal",
       "tags": [
@@ -197,7 +210,8 @@
           "kind": "require",
           "params": {
             "text": "个人信息"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-processing"
         },
         {
           "id": "def-processing-consistency",
@@ -208,18 +222,20 @@
               "个人信息",
               "个人数据"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-processing"
         },
         {
           "id": "def-processing-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-processing"
         }
       ]
     },
-    "def-portal": {
+    "clarion.legal-privacy.policy.definitions.def-portal": {
       "reference": "“本门户”指用于提交、跟踪和答复请求的网页应用。",
       "difficulty": "easy",
       "tags": [
@@ -233,11 +249,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.definitions.def-portal"
         }
       ]
     },
-    "policy-effective-date": {
+    "clarion.legal-privacy.policy.requests.policy-effective-date": {
       "reference": "本声明自 2026 年 9 月 1 日起生效，并取代 2024 年 6 月 14 日发布的声明。",
       "difficulty": "normal",
       "tags": [
@@ -256,28 +273,32 @@
               "2024 年 6 月 14 日"
             ],
             "any_of": false
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-effective-date"
         },
         {
           "id": "policy-effective-date-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.policy-effective-date"
         },
         {
           "id": "policy-effective-date-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.policy-effective-date"
         },
         {
           "id": "policy-effective-date-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-effective-date"
         }
       ]
     },
-    "policy-volume-figures": {
+    "clarion.legal-privacy.policy.requests.policy-volume-figures": {
       "reference": "在 2025 报告年度，运营方通过本门户收到 1,250,000 项请求，并在法定期限内答复了其中的 98.6%。",
       "difficulty": "normal",
       "tags": [
@@ -290,7 +311,8 @@
         {
           "id": "policy-volume-figures-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.policy-volume-figures"
         },
         {
           "id": "policy-volume-figures-no-rounding",
@@ -302,23 +324,26 @@
               "一百二十五万",
               "百万"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-volume-figures"
         },
         {
           "id": "policy-volume-figures-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.policy-volume-figures"
         },
         {
           "id": "policy-volume-figures-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-volume-figures"
         }
       ]
     },
-    "policy-retention-clause": {
+    "clarion.legal-privacy.policy.requests.policy-retention-clause": {
       "reference": "4.2 运营方在账户关闭后 30 天内删除该账户的记录，法律要求更长留存期限的除外。",
       "difficulty": "easy",
       "tags": [
@@ -330,23 +355,26 @@
         {
           "id": "policy-retention-clause-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.policy-retention-clause"
         },
         {
           "id": "policy-retention-clause-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.policy-retention-clause"
         },
         {
           "id": "policy-retention-clause-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-retention-clause"
         }
       ]
     },
-    "policy-request-right": {
+    "clarion.legal-privacy.policy.requests.policy-request-right": {
       "reference": "信息主体可以要求运营方更正或删除运营方所持有的与其有关的个人信息。",
       "difficulty": "hard",
       "tags": [
@@ -364,7 +392,8 @@
               "个人信息"
             ],
             "any_of": false
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-request-right"
         },
         {
           "id": "policy-request-right-data-subject",
@@ -375,7 +404,8 @@
               "信息主体",
               "数据主体"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-request-right"
         },
         {
           "id": "policy-request-right-personal-data",
@@ -386,18 +416,20 @@
               "个人信息",
               "个人数据"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-request-right"
         },
         {
           "id": "policy-request-right-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-request-right"
         }
       ]
     },
-    "policy-erasure-crossref": {
+    "clarion.legal-privacy.policy.requests.policy-erasure-crossref": {
       "reference": "删除请求依照第 4.2 条规定的留存规则答复，运营方通过本门户确认处理结果。",
       "difficulty": "hard",
       "tags": [
@@ -411,12 +443,14 @@
           "kind": "require",
           "params": {
             "text": "第 4.2 条"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-erasure-crossref"
         },
         {
           "id": "policy-erasure-crossref-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.policy-erasure-crossref"
         },
         {
           "id": "policy-erasure-crossref-portal",
@@ -427,23 +461,26 @@
               "本门户",
               "门户网站"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-erasure-crossref"
         },
         {
           "id": "policy-erasure-crossref-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.policy-erasure-crossref"
         },
         {
           "id": "policy-erasure-crossref-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.policy-erasure-crossref"
         }
       ]
     },
-    "portal-request-count": {
+    "clarion.legal-privacy.policy.requests.portal-request-count": {
       "reference": "{pending, plural, other {有 # 项请求正在等待答复}}",
       "difficulty": "normal",
       "tags": [
@@ -455,16 +492,18 @@
         {
           "id": "portal-request-count-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.portal-request-count"
         },
         {
           "id": "portal-request-count-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.portal-request-count"
         }
       ]
     },
-    "portal-answer-channel": {
+    "clarion.legal-privacy.policy.requests.portal-answer-channel": {
       "reference": "{channel, select, email {我们通过电子邮件答复} letter {我们通过信函答复} other {我们通过本门户答复}}",
       "difficulty": "easy",
       "tags": [
@@ -476,7 +515,8 @@
         {
           "id": "portal-answer-channel-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.portal-answer-channel"
         },
         {
           "id": "portal-answer-channel-portal",
@@ -487,16 +527,18 @@
               "本门户",
               "门户网站"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.policy.requests.portal-answer-channel"
         },
         {
           "id": "portal-answer-channel-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.policy.requests.portal-answer-channel"
         }
       ]
     },
-    "dpa-scope-instructions": {
+    "clarion.legal-privacy.dpa.authorised.dpa-scope-instructions": {
       "reference": "处理者应当仅按照控制者的书面指示处理个人信息，并在某项指示可能违反适用法律时立即通知控制者。",
       "difficulty": "hard",
       "tags": [
@@ -510,7 +552,8 @@
           "kind": "require",
           "params": {
             "text": "应当"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-scope-instructions"
         },
         {
           "id": "dpa-scope-instructions-not-future",
@@ -521,7 +564,8 @@
               "可能会",
               "应该"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-scope-instructions"
         },
         {
           "id": "dpa-scope-instructions-processor",
@@ -532,7 +576,8 @@
               "处理者",
               "受托方"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-scope-instructions"
         },
         {
           "id": "dpa-scope-instructions-controller",
@@ -543,7 +588,8 @@
               "控制者",
               "委托方"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-scope-instructions"
         },
         {
           "id": "dpa-scope-instructions-personal-data",
@@ -554,18 +600,20 @@
               "个人信息",
               "个人数据"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-scope-instructions"
         },
         {
           "id": "dpa-scope-instructions-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-scope-instructions"
         }
       ]
     },
-    "dpa-audit-right": {
+    "clarion.legal-privacy.dpa.authorised.dpa-audit-right": {
       "reference": "6.1 控制者可以在每个日历年度对处理者审计一次，处理者必须向审计人员提供审计所需记录的访问权限。",
       "difficulty": "hard",
       "tags": [
@@ -583,7 +631,8 @@
               "必须"
             ],
             "any_of": false
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-audit-right"
         },
         {
           "id": "dpa-audit-right-not-possibility",
@@ -593,12 +642,14 @@
               "可能",
               "应该"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-audit-right"
         },
         {
           "id": "dpa-audit-right-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-audit-right"
         },
         {
           "id": "dpa-audit-right-controller",
@@ -609,7 +660,8 @@
               "控制者",
               "委托方"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-audit-right"
         },
         {
           "id": "dpa-audit-right-processor",
@@ -620,23 +672,26 @@
               "处理者",
               "受托方"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-audit-right"
         },
         {
           "id": "dpa-audit-right-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-audit-right"
         },
         {
           "id": "dpa-audit-right-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-audit-right"
         }
       ]
     },
-    "clause-07a": {
+    "clarion.legal-privacy.dpa.authorised.clause-07a": {
       "reference": "处理者可以将个人信息用于本条所列目的。",
       "difficulty": "normal",
       "tags": [
@@ -650,7 +705,8 @@
           "kind": "require",
           "params": {
             "text": "可以"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.clause-07a"
         },
         {
           "id": "clause-07a-not-exclusive",
@@ -660,7 +716,8 @@
               "仅",
               "只"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.clause-07a"
         },
         {
           "id": "clause-07a-personal-data",
@@ -671,18 +728,20 @@
               "个人信息",
               "个人数据"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.clause-07a"
         },
         {
           "id": "clause-07a-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.clause-07a"
         }
       ]
     },
-    "clause-09a": {
+    "clarion.legal-privacy.dpa.authorised.clause-09a": {
       "reference": "本协议的签署情况记录于本门户，并向双方确认。",
       "difficulty": "normal",
       "tags": [
@@ -696,7 +755,8 @@
           "kind": "require",
           "params": {
             "text": "签署"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.clause-09a"
         },
         {
           "id": "clause-09a-not-performance",
@@ -706,7 +766,8 @@
               "履行",
               "执行"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.clause-09a"
         },
         {
           "id": "clause-09a-portal",
@@ -717,18 +778,20 @@
               "本门户",
               "门户网站"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.clause-09a"
         },
         {
           "id": "clause-09a-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.clause-09a"
         }
       ]
     },
-    "dpa-hosting-region": {
+    "clarion.legal-privacy.dpa.authorised.dpa-hosting-region": {
       "reference": "根据本协议创建的全部记录存储于附件 1 约定的区域内，并每晚备份。",
       "difficulty": "easy",
       "tags": [
@@ -740,23 +803,26 @@
         {
           "id": "dpa-hosting-region-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-hosting-region"
         },
         {
           "id": "dpa-hosting-region-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-hosting-region"
         },
         {
           "id": "dpa-hosting-region-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.authorised.dpa-hosting-region"
         }
       ]
     },
-    "clause-07b": {
+    "clarion.legal-privacy.dpa.restrictions.clause-07b": {
       "reference": "处理者仅可将个人信息用于本条所列目的。",
       "difficulty": "hard",
       "tags": [
@@ -776,7 +842,8 @@
               "仅限"
             ],
             "any_of": true
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.clause-07b"
         },
         {
           "id": "clause-07b-not-grant",
@@ -785,7 +852,8 @@
             "texts": [
               "可以"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.clause-07b"
         },
         {
           "id": "clause-07b-personal-data",
@@ -796,18 +864,20 @@
               "个人信息",
               "个人数据"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.clause-07b"
         },
         {
           "id": "clause-07b-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.clause-07b"
         }
       ]
     },
-    "clause-09b": {
+    "clarion.legal-privacy.dpa.restrictions.clause-09b": {
       "reference": "本协议的履行情况记录于本门户，并向双方确认。",
       "difficulty": "hard",
       "tags": [
@@ -821,7 +891,8 @@
           "kind": "require",
           "params": {
             "text": "履行"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.clause-09b"
         },
         {
           "id": "clause-09b-not-signing",
@@ -830,7 +901,8 @@
             "texts": [
               "签署"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.clause-09b"
         },
         {
           "id": "clause-09b-portal",
@@ -841,18 +913,20 @@
               "本门户",
               "门户网站"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.clause-09b"
         },
         {
           "id": "clause-09b-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.clause-09b"
         }
       ]
     },
-    "dpa-enumerated-prohibition": {
+    "clarion.legal-privacy.dpa.restrictions.dpa-enumerated-prohibition": {
       "reference": "处理者不得：(a) 未经控制者事先书面授权聘用新的次级处理者；(b) 将记录复制到控制者未批准的设备上；或者 (c) 将记录用于训练任何类型的模型。",
       "difficulty": "normal",
       "tags": [
@@ -870,14 +944,16 @@
               "(b)",
               "(c)"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-enumerated-prohibition"
         },
         {
           "id": "dpa-enumerated-prohibition-modal",
           "kind": "require",
           "params": {
             "text": "不得"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-enumerated-prohibition"
         },
         {
           "id": "dpa-enumerated-prohibition-processor",
@@ -888,7 +964,8 @@
               "处理者",
               "受托方"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-enumerated-prohibition"
         },
         {
           "id": "dpa-enumerated-prohibition-controller",
@@ -899,23 +976,26 @@
               "控制者",
               "委托方"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-enumerated-prohibition"
         },
         {
           "id": "dpa-enumerated-prohibition-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-enumerated-prohibition"
         },
         {
           "id": "dpa-enumerated-prohibition-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-enumerated-prohibition"
         }
       ]
     },
-    "dpa-caps-disclaimer": {
+    "clarion.legal-privacy.dpa.restrictions.dpa-caps-disclaimer": {
       "reference": "运营方不保证本门户可以不间断使用，也不保证其没有差错；在适用法律允许的最大范围内，运营方否认全部默示保证，包括对适销性和特定用途适用性的默示保证。",
       "difficulty": "hard",
       "tags": [
@@ -930,7 +1010,8 @@
           "params": {
             "pattern": "[A-Z]{4,}",
             "mode": "forbid"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-caps-disclaimer"
         },
         {
           "id": "dpa-caps-disclaimer-script",
@@ -938,14 +1019,16 @@
           "params": {
             "script": "Han",
             "min_ratio": 0.5
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-caps-disclaimer"
         },
         {
           "id": "dpa-caps-disclaimer-force",
           "kind": "require",
           "params": {
             "text": "默示保证"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-caps-disclaimer"
         },
         {
           "id": "dpa-caps-disclaimer-portal",
@@ -956,18 +1039,20 @@
               "本门户",
               "门户网站"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-caps-disclaimer"
         },
         {
           "id": "dpa-caps-disclaimer-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-caps-disclaimer"
         }
       ]
     },
-    "dpa-audit-crossref": {
+    "clarion.legal-privacy.dpa.restrictions.dpa-audit-crossref": {
       "reference": "本条的任何规定均不限制第 6.1 条所授予的审计权利。",
       "difficulty": "normal",
       "tags": [
@@ -981,28 +1066,32 @@
           "kind": "require",
           "params": {
             "text": "第 6.1 条"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-audit-crossref"
         },
         {
           "id": "dpa-audit-crossref-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-audit-crossref"
         },
         {
           "id": "dpa-audit-crossref-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-audit-crossref"
         },
         {
           "id": "dpa-audit-crossref-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.dpa.restrictions.dpa-audit-crossref"
         }
       ]
     },
-    "paper-title": {
+    "clarion.legal-privacy.paper.abstract.paper-title": {
       "reference": "大规模审计同意记录：三个同意门户的实地研究",
       "difficulty": "easy",
       "tags": [
@@ -1021,18 +1110,20 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.legal-privacy.paper.abstract.paper-title"
         },
         {
           "id": "paper-title-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.paper.abstract.paper-title"
         }
       ]
     },
-    "paper-abstract-opening": {
+    "clarion.legal-privacy.paper.abstract.paper-abstract-opening": {
       "reference": "当监管机构追问某人的数据为何被使用时，企业所依靠的证据就是同意记录，然而这些记录本身却很少接受审计。我们报告了一项实地研究，研究对象是三家中型企业运行的同意门户，观察期为九个月。",
       "difficulty": "easy",
       "tags": [
@@ -1046,11 +1137,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.paper.abstract.paper-abstract-opening"
         }
       ]
     },
-    "paper-abstract-method": {
+    "clarion.legal-privacy.paper.abstract.paper-abstract-method": {
       "reference": "我们用一套固定的常规请求脚本对每个门户进行测试，并将其返回的每一份回执与该门户写入自身日志的条目逐一比对。",
       "difficulty": "easy",
       "tags": [
@@ -1064,11 +1156,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.paper.abstract.paper-abstract-method"
         }
       ]
     },
-    "paper-abstract-findings": {
+    "clarion.legal-privacy.paper.abstract.paper-abstract-findings": {
       "reference": "三个门户中有两个丢失了至少一次撤回的时间戳，而且没有一个门户能够在不依靠人工的情况下说明某人当初同意的是哪一版声明。我们认为，同意记录的价值不会高于其背后的审计追踪，因此我们公开了这套测试脚本，供其他团队重复该研究。",
       "difficulty": "easy",
       "tags": [
@@ -1082,7 +1175,8 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.legal-privacy.paper.abstract.paper-abstract-findings"
         }
       ]
     }
