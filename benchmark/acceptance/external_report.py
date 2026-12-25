@@ -10,7 +10,6 @@ import unicodedata
 from collections import Counter, defaultdict
 from importlib.metadata import version
 from pathlib import Path
-from statistics import median
 
 from ..formats.registry import DEFAULT_FORMATS
 from ..paths import BENCHMARK_ROOT, RESULTS_ROOT, pycliff_version
@@ -19,8 +18,7 @@ from .external import execute
 from .external_data import CACHE, DOMAINS, LOCK, Row, assets
 from .protocol import ARMS, EFFORT, MODEL, digest, documents, encode, model_label, read
 
-PUBLISHED = BENCHMARK_ROOT / "external-v1.1"
-PILOT = BENCHMARK_ROOT / "luna-low-2026-12-25"
+CURRENT = BENCHMARK_ROOT / "external-v1.2"
 STAGES = ("input", "edit", "control")
 HAN = re.compile(r"[\u3400-\u9fff]")
 
@@ -90,26 +88,13 @@ def outcomes(cells: list[dict]) -> dict:
         }
     counts["failed_packets"] = sum(any(c.get(s) for s in STAGES) for c in cells)
     counts["prompt_tokens"] = {arm: sum(c[arm] for c in cells) for arm in ARMS}
+    if cells and "resource_tokens" in cells[0]:
+        counts["resource_tokens"] = sum(c["resource_tokens"] for c in cells)
+        counts["reference_tokens"] = sum(c.get("reference_tokens", 0) for c in cells)
     return counts
 
 
-def calibration() -> dict:
-    scores = (PILOT / "scores.jsonl").read_text(encoding="utf-8")
-    if digest(scores) != read(PILOT / "checksums.json")["scores.jsonl"]:
-        raise ValueError("unverified pilot calibration")
-    trials = [json.loads(s) for s in scores.splitlines()]
-    successful = [r for r in trials if not r["transport_error"]]
-    overhead = [r["usage"]["input_tokens"] - r["prompt_tokens"] for r in successful]
-    return {
-        "pilot_scores_sha256": digest(scores),
-        "n": len(successful),
-        "overhead_median": median(overhead),
-        "overhead_range": [min(overhead), max(overhead)],
-        "output_median": median(r["usage"]["output_tokens"] for r in successful),
-    }
-
-
-def budget(results: list[dict], baseline: dict) -> dict:
+def budget(results: list[dict]) -> dict:
     """Do not filter on success. Count both prompt arms for every scheduled format."""
     cells = [c for r in results for c in r["cells"].values()]
     calls = len(cells) * len(ARMS)
@@ -120,10 +105,8 @@ def budget(results: list[dict], baseline: dict) -> dict:
         "entries": sum(r["entries"] for r in results),
         "calls": calls,
         "prompt_tokens": local,
-        "projected_cli_input": local + calls * baseline["overhead_median"],
         "paired_calls": len(paired) * len(ARMS),
         "paired_rendered_tokens": sum(paired) * len(ARMS),
-        "pilot_output_scenario": calls * baseline["output_median"],
         "packet_list_sha256": digest(encode([r["id"] for r in results])),
     }
 
@@ -180,12 +163,11 @@ def summarize(rows: list[Row], excluded: dict, results: list[dict], out: Path) -
         }
         domains[domain] = details
     formats = {fmt: outcomes([r["cells"][fmt] for r in results]) for fmt in DEFAULT_FORMATS}
-    baseline = calibration()
-    budgets = {str(n): budget(sample(results, n), baseline) for n in (1, 5, 20)}
-    budgets["all"] = budget(results, baseline)
+    budgets = {str(n): budget(sample(results, n)) for n in (1, 5, 20)}
+    budgets["all"] = budget(results)
     return {
         "version": "external/1",
-        "audit_version": "1.1",
+        "audit_version": "1.2",
         "model_calls": 0,
         "totals": totals,
         "domains": domains,
@@ -216,7 +198,6 @@ def summarize(rows: list[Row], excluded: dict, results: list[dict], out: Path) -
             "model": MODEL,
             "effort": EFFORT,
             "encoding": "o200k_base",
-            "pilot": baseline,
             "per_domain": budgets,
         },
     }
@@ -224,7 +205,7 @@ def summarize(rows: list[Row], excluded: dict, results: list[dict], out: Path) -
 
 def markdown(data: dict) -> str:
     t = data["totals"]
-    version = data.get("audit_version", "1.0")
+    version = data["audit_version"]
     estimates = data["estimate"]
     lines = [
         f"# External corpus audit {version}",
@@ -234,8 +215,7 @@ def markdown(data: dict) -> str:
         f"{t['unique_sources']:,} distinct normalized source texts. "
         f"The offline audit made {data['model_calls']} model calls.",
         "",
-        "[Data and reproduction](../../docs/external-data.md) · "
-        "[Failure analysis](../../docs/external-failures.md) · [Detailed results](summary.json)",
+        "[Data and reproduction](../../docs/external-data.md) · [Detailed results](summary.json)",
         "",
         "## Coverage",
         "",
@@ -267,7 +247,7 @@ def markdown(data: dict) -> str:
         "It measures how well each format preserves the text. "
         "The last column counts each failed packet once per format.",
     ]
-    if version == "1.1":
+    if version == "1.2":
         lines += [
             "",
             "Independent checks compare Fluent output with the official parser and runtime "
@@ -282,6 +262,26 @@ def markdown(data: dict) -> str:
         f = data["formats"][fmt]
         cells = [f"{f[k]['tested'] - f[k]['failed']:,}/{f[k]['tested']:,}" for k in STAGES]
         lines.append(f"| {fmt} | " + " | ".join(cells) + f" | {f['failed_packets']:,} |")
+    if version == "1.2":
+        lines.extend(
+            [
+                "",
+                "## Token counts",
+                "",
+                "Whole-file and prompt totals use o200k_base. Both prompt arms carry "
+                "the same resource. "
+                "The context arm adds a shared brief. Reference files cover paired packets only.",
+                "",
+                "| Format | Input files | Bare prompts | Context prompts | Reference files |",
+                "|---|---:|---:|---:|---:|",
+            ]
+        )
+        for fmt in DEFAULT_FORMATS:
+            f = data["formats"][fmt]
+            lines.append(
+                f"| {fmt} | {f['resource_tokens']:,} | {f['prompt_tokens']['bare']:,} | "
+                f"{f['prompt_tokens']['context']:,} | {f['reference_tokens']:,} |"
+            )
     native = sum(data["native_cliff_failures"].values())
     lines += [
         "",
@@ -294,26 +294,13 @@ def markdown(data: dict) -> str:
         "Samples take equal numbers of packets from each domain regardless of outcome. "
         "The full scenario uses every packet.",
         "",
-        "| Packets per domain | Records | Calls | Prompt tokens | Estimated input tokens "
-        "| Estimated output tokens |",
-        "|---|---:|---:|---:|---:|---:|",
+        "| Packets per domain | Records | Calls | Prompt tokens |",
+        "|---|---:|---:|---:|",
     ]
     for n in ("1", "5", "20", "all"):
         b = estimates["per_domain"][n]
-        lines.append(
-            f"| {n} | {b['entries']:,} | {b['calls']:,} | {b['prompt_tokens']:,} | "
-            f"{b['projected_cli_input']:,} | {b['pilot_output_scenario']:,} |"
-        )
-    p = estimates["pilot"]
-    lines += [
-        "",
-        f"The {p['n']} pilot calls without transport errors had median input overhead "
-        f"of {p['overhead_median']:,} tokens and median output of {p['output_median']:,} "
-        "tokens per call. Text length, reasoning and caching affect actual usage. "
-        "Three repeats triple the projected calls and token totals. "
-        "These estimates do not establish a price or remaining quota.",
-        "",
-    ]
+        lines.append(f"| {n} | {b['entries']:,} | {b['calls']:,} | {b['prompt_tokens']:,} |")
+    lines += ["", "Counts exclude transport overhead, reasoning and model output.", ""]
     return "\n".join(lines)
 
 
@@ -325,7 +312,7 @@ def publish_local(out: Path, summary: dict, *, verify: bool) -> None:
     for name, text in files.items():
         with (out / name).open("x", encoding="utf-8", newline="\n") as stream:
             stream.write(text)
-        if verify and (PUBLISHED / name).read_text(encoding="utf-8") != text:
+        if verify and (CURRENT / name).read_text(encoding="utf-8") != text:
             raise ValueError(f"external replay mismatch in {name}")
 
 
@@ -336,7 +323,7 @@ def command(args: argparse.Namespace) -> int:
         token_tables("o200k_base", fetch=True)
         print("Verified 20 source files and o200k_base.")
         return 0
-    out = args.out or RESULTS_ROOT / f"external-v1.1-{args.operation}"
+    out = args.out or RESULTS_ROOT / f"external-v1.2-{args.operation}"
     rows, excluded, results = execute(cache, out, args.jobs)
     result = summarize(rows, excluded, results, out)
     publish_local(out, result, verify=args.operation == "verify")

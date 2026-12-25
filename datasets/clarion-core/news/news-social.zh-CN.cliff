@@ -1,4 +1,4 @@
-CLIFF 1.1
+CLIFF 1.2
 namespace: clarion
 clan: news-social
 source-language: en-US
@@ -111,6 +111,7 @@ emotion: [joyful, informal]
 context: "Post praising the mural at the tram depot. Both sentences are current slang for an outstanding piece of work; nothing is eaten in this scene."
 
 <news-09>
+format: mf1
 source: "{count, plural, one {# person} other {# people}} reposted your photo."
 target: "{count, plural, one {# 人} other {# 人}}转发了你的照片。"
 type: prompt
@@ -119,6 +120,7 @@ emotion: [mechanical, objective]
 context: "In-app notification in the activity list when a photo is reposted. The argument chooses the plural form and the number is printed where the hash sign stands."
 
 <news-10>
+format: mf1
 source: "{name} and {others, plural, one {# other} other {# others}} liked your post."
 target: "{name} 和另外 {others, plural, one {# 人} other {# 人}}赞了你的帖子。"
 type: prompt

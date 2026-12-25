@@ -13,7 +13,7 @@ Two files carry it:
 
 | File | Role |
 | --- | --- |
-| `<file-id>.<target-language>.cliff` | A specification-valid CLIFF 1.1 document. Its `target` fields are the reference translations. |
+| `<file-id>.<target-language>.cliff` | A specification-valid CLIFF 1.2 document. Its `target` fields are the reference translations. |
 | `<file-id>.gold.json` | Provenance, licence, verification state, alternative references, difficulty, tags and instruction rules. |
 
 The harness blanks every `target` before it builds a prompt, so the corpus and
@@ -51,7 +51,7 @@ The gold manifest name is the CLIFF file name up to the first dot, plus
 ## 3. CLIFF rules you must follow
 
 ```cliff
-CLIFF 1.1
+CLIFF 1.2
 namespace: clarion
 clan: ui-console
 source-language: en-US
@@ -76,14 +76,14 @@ context: "Dropdown label above the resolution list."
 
 Hard requirements:
 
-1. The version line is `CLIFF 1.1`, and it is the first non-comment, non-blank
+1. The version line is `CLIFF 1.2`, and it is the first non-comment, non-blank
    line. An imported file may keep its licence comment block above it.
 2. `namespace`, `clan`, `source-language`, `target-language` are required.
    `namespace` is `clarion`; `clan` is the file id (`ui-console`).
 3. The file name must agree with the header: `<clan>.<target-language>.cliff`.
 4. An entry starts with `<entry-id>` on its own line. There is no closing tag.
    An entry id is a *name* (5.5): `A`–`Z a–z 0–9 _ -`, never `.`, at least one
-   character, unique in the file. CLIFF 1.1 does not require kebab-case — that
+   character. The full canonical ID is unique in the file. Use this ID in gold manifests. CLIFF 1.2 does not require kebab-case — that
    is a style recommendation — but the corpus keeps one shape per file so ids
    read uniformly.
 5. Every entry needs `source`, a `type` (directly or inherited from its

@@ -1,4 +1,4 @@
-CLIFF 1.1
+CLIFF 1.2
 namespace: clarion
 clan: legal-terms
 source-language: en-US
@@ -134,6 +134,7 @@ status: final
 context: "Standard severability clause."
 
 <privacy-operator>
+format: mf1
 source: "This Service is operated by {operator}, which acts as the data controller for Service Data processed through the platform."
 target: "本服务由 {operator} 运营，其为经本平台处理的服务数据的数据控制者。"
 status: final
@@ -146,6 +147,7 @@ status: final
 context: "Purpose limitation from the privacy notice."
 
 <retention-period>
+format: mf1
 source: "Unless a longer period is required by law, Service Data is deleted {months} months after the Licensee closes its account."
 target: "除法律要求更长期限外，服务数据于被许可方关闭其账户后 {months} 个月删除。"
 status: final

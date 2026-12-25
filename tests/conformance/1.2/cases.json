@@ -1,0 +1,1568 @@
+[
+  {
+    "id": "T01",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: MF1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T02",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf3\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T03",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: auto\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T04",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: raw\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T05",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: none\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T06",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: \"mf1\"\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T07",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: 'mf2'\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T08",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: []\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T09",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: [mf1, mf2]\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T10",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: [plain]\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T11",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1 mf2\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T12",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: \nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T13",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\nformat: mf1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "field.duplicate",
+    "stage": "static"
+  },
+  {
+    "id": "T14",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf2\nformat: mf1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "field.duplicate",
+    "stage": "static"
+  },
+  {
+    "id": "T15",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\ntarget-format: mf1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "field.unknown",
+    "stage": "structure"
+  },
+  {
+    "id": "T16",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nsource-format: mf2\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "field.unknown",
+    "stage": "structure"
+  },
+  {
+    "id": "T17",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\n\"format\": mf1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T18",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\n\"plain\"\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T19",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1;;\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "syntax.terminator",
+    "stage": "structure"
+  },
+  {
+    "id": "T20",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nFormat: mf1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "field.unknown",
+    "stage": "structure"
+  },
+  {
+    "id": "T21",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\n  format = mf1 ;\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf1",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    }
+  },
+  {
+    "id": "T22",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\nformat: mf1\n",
+    "expected": "accept",
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf1",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    }
+  },
+  {
+    "id": "T23",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\nsource: \"Hello {\"\n        \"name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf1",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    }
+  },
+  {
+    "id": "T24",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\nsource: \"Hello {\"\n# stop\n\"name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "syntax.continuation",
+    "stage": "structure"
+  },
+  {
+    "id": "T25",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\nsource: \"\\{\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "syntax.escape",
+    "stage": "structure"
+  },
+  {
+    "id": "T26",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nformat: mf1\nsource: \"Hello {name}\"\nstatus: translated\n",
+    "expected": "reject",
+    "error": "target.required",
+    "stage": "static"
+  },
+  {
+    "id": "T27",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nsource: \"Press } to continue\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Press } to continue",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\n\n<hello>\nsource: \"Press } to continue\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T28",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf1\n\n[main]\ntype: label\n\n<hello>\nsource: \"It's a '{' character\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf1",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "It's a '{' character",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf1\n\n[main]\ntype: label\n\n<hello>\nsource: \"It's a '{' character\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T29",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"\\\\{\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "\\{",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"\\\\{\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T30",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf1\n\n[main]\ntype: label\n\n<hello>\nsource: \"Use {\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "invalid-message",
+    "side": "source",
+    "error": "message.syntax",
+    "resolvedBeforeMessageCheck": {
+      "[main]<hello>": {
+        "format": "mf1",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Use {",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "stage": "static"
+  },
+  {
+    "id": "T31",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf1\n\n[main]\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \"{n, plural, one {x}}\"\nstatus: translated\n",
+    "expected": "invalid-message",
+    "side": "target",
+    "error": "message.syntax",
+    "resolvedBeforeMessageCheck": {
+      "[main]<hello>": {
+        "format": "mf1",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": "{n, plural, one {x}}",
+        "status": "translated"
+      }
+    },
+    "stage": "static"
+  },
+  {
+    "id": "T32",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \".input {$n :number}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "invalid-message",
+    "side": "source",
+    "error": "message.syntax",
+    "resolvedBeforeMessageCheck": {
+      "[main]<hello>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": ".input {$n :number}",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "stage": "static"
+  },
+  {
+    "id": "T33",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \".input {$n :number} .match $n 1 {{one}}\"\nstatus: translated\n",
+    "expected": "invalid-message",
+    "side": "target",
+    "error": "message.model",
+    "resolvedBeforeMessageCheck": {
+      "[main]<hello>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": ".input {$n :number} .match $n 1 {{one}}",
+        "status": "translated"
+      }
+    },
+    "stage": "static"
+  },
+  {
+    "id": "T34",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \".match $n * {{a}}\"\nstatus: translated\n",
+    "expected": "invalid-message",
+    "side": "target",
+    "error": "message.model",
+    "resolvedBeforeMessageCheck": {
+      "[main]<hello>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": ".match $n * {{a}}",
+        "status": "translated"
+      }
+    },
+    "stage": "static"
+  },
+  {
+    "id": "T35",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \".input {$n} .input {$n} {{x}}\"\nstatus: translated\n",
+    "expected": "invalid-message",
+    "side": "target",
+    "error": "message.model",
+    "resolvedBeforeMessageCheck": {
+      "[main]<hello>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": ".input {$n} .input {$n} {{x}}",
+        "status": "translated"
+      }
+    },
+    "stage": "static"
+  },
+  {
+    "id": "T36",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf1\n\n[main]\ntype: label\n\n<hello>\nsource: \"\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf1",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf1\n\n[main]\ntype: label\n\n<hello>\nsource: \"\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T37",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \"\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": "",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \"\"\nstatus: translated\n"
+  },
+  {
+    "id": "T38",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"⁧שלום {$name}⁩\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "⁧שלום {$name}⁩",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"⁧שלום {$name}⁩\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T39",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"é 👩‍💻\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "é 👩‍💻",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[main]\ntype: label\n\n<hello>\nsource: \"é 👩‍💻\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T40",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf1\n\n[main]\ncontext: \"Unmatched }\"\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "mf1",
+        "context": "Unmatched }",
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf1\n\n[main]\ncontext: \"Unmatched }\"\ntype: label\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T41",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\nx-format: mf2\ntype: label\n\n<hello>\nsource: \"}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "}",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\n\n[main]\ntype: label\nx-format: mf2\n\n<hello>\nsource: \"}\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T42",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nvariant: glossary\nformat: plain\n\n[main]\ntype: noun\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n",
+    "expected": "accept",
+    "resolved": {
+      "[main]<hello>": {
+        "format": "plain",
+        "context": null,
+        "type": "noun",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hello {name}",
+        "target": "你好，{name}",
+        "status": "translated"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nvariant: glossary\nformat: plain\n\n[main]\ntype: noun\n\n<hello>\nsource: \"Hello {name}\"\ntarget: \"你好，{name}\"\nstatus: translated\n"
+  },
+  {
+    "id": "T43",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n",
+    "expected": "accept",
+    "fields": {
+      "format": "mf1",
+      "type": "label",
+      "context": "Root",
+      "emotion": [
+        "calm"
+      ],
+      "max-width": 12
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf1",
+        "context": "Root",
+        "type": "label",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n"
+  },
+  {
+    "id": "T44",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat::\ncontext::\ntype::\nemotion::\nmax-width::\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ntype: dialogue\n",
+    "expected": "accept",
+    "fields": {
+      "format": "plain",
+      "type": "dialogue",
+      "emotion": [
+        "neutral"
+      ],
+      "context": null,
+      "max-width": null
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "plain",
+        "context": null,
+        "type": "dialogue",
+        "emotion": [
+          "neutral"
+        ],
+        "max-width": null,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat::\ncontext::\ntype::\nemotion::\nmax-width::\n\n<ask>\nsource: \"Hi\"\ntype: dialogue\nstatus: initial\n"
+  },
+  {
+    "id": "T45",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat :: mf2;\ncontext:: \"One\" \" two\"\ntype:: dialogue\nemotion:: [polite, calm]\nmax-width:: 18,\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ncontext: \"Three\"\n",
+    "expected": "accept",
+    "fields": {
+      "format": "mf2",
+      "type": "dialogue",
+      "emotion": [
+        "polite",
+        "calm"
+      ],
+      "context": "One two Three",
+      "max-width": 18
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf2",
+        "context": "One two Three",
+        "type": "dialogue",
+        "emotion": [
+          "polite",
+          "calm"
+        ],
+        "max-width": 18,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat:: mf2\ncontext:: \"One two\"\ntype:: dialogue\nemotion:: [polite, calm]\nmax-width:: 18\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ncontext: \"Three\"\n"
+  },
+  {
+    "id": "T46",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:: \"\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "context": ""
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf1",
+        "context": "",
+        "type": "label",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:: \"\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T47",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext: \"\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "context": "Root"
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf1",
+        "context": "Root",
+        "type": "label",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext: \"\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T48",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:: \"New\"\n \" scene\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ncontext:: \"A::B\"\n",
+    "expected": "accept",
+    "fields": {
+      "context": "A::B"
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf1",
+        "context": "A::B",
+        "type": "label",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:: \"New scene\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ncontext:: \"A::B\"\n"
+  },
+  {
+    "id": "T49",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext: \"Group\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ncontext: \"Entry\"\n",
+    "expected": "accept",
+    "fields": {
+      "context": "Root Group Entry"
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf1",
+        "context": "Root Group Entry",
+        "type": "label",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext: \"Group\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ncontext: \"Entry\"\n"
+  },
+  {
+    "id": "T50",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ntype: dialogue\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "emotion": [
+        "calm"
+      ]
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf1",
+        "context": "Root",
+        "type": "dialogue",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ntype: dialogue\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T51",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\ntype: label\n\n[ui.shop.dialog]\ntype: dialogue\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "emotion": [
+        "neutral"
+      ]
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf2",
+        "context": null,
+        "type": "dialogue",
+        "emotion": [
+          "neutral"
+        ],
+        "max-width": null,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\ntype: label\n\n[ui.shop.dialog]\ntype: dialogue\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T52",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ntype::\nformat::;\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ntype:: idiom\nemotion::\nmax-width::\ncontext::\n",
+    "expected": "accept",
+    "fields": {
+      "format": "plain",
+      "type": "idiom",
+      "emotion": [
+        "neutral"
+      ],
+      "context": null,
+      "max-width": null
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "plain",
+        "context": null,
+        "type": "idiom",
+        "emotion": [
+          "neutral"
+        ],
+        "max-width": null,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat::\ntype::\n\n<ask>\nsource: \"Hi\"\ntype:: idiom\nemotion::\nstatus: initial\ncontext::\nmax-width::\n"
+  },
+  {
+    "id": "T53",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\nformat:: mf2\ntype:: dialogue\ncontext:: \"C\"\nemotion:: [neutral]\nmax-width:: 8\n",
+    "expected": "accept",
+    "fields": {
+      "format": "mf2",
+      "type": "dialogue",
+      "context": "C",
+      "emotion": [
+        "neutral"
+      ],
+      "max-width": 8
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf2",
+        "context": "C",
+        "type": "dialogue",
+        "emotion": [
+          "neutral"
+        ],
+        "max-width": 8,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nformat:: mf2\nsource: \"Hi\"\ntype:: dialogue\nemotion:: [neutral]\nstatus: initial\ncontext:: \"C\"\nmax-width:: 8\n"
+  },
+  {
+    "id": "T54",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat::\n\n[ui]\ntype: label\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "format": "plain"
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat::\n\n[ui]\ntype: label\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T55",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat :: mf2\n\n[ui]\ntype: label\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "format": "mf2"
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf2",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat:: mf2\n\n[ui]\ntype: label\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T56",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\nformat::,\n",
+    "expected": "accept",
+    "fields": {
+      "format": "plain"
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "plain",
+        "context": "Root",
+        "type": "label",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nformat::\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T57",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nemotion::\n[calm]\ntype: noun\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "type": "noun",
+      "format": "mf2",
+      "emotion": [
+        "objective"
+      ],
+      "context": null,
+      "max-width": null
+    },
+    "entry": "[calm]<ask>",
+    "resolved": {
+      "[calm]<ask>": {
+        "format": "mf2",
+        "context": null,
+        "type": "noun",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nemotion::\n\n[calm]\ntype: noun\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T58",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:: \"a\"\n\"b\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "context": "ab"
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf1",
+        "context": "ab",
+        "type": "label",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:: \"ab\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T59",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nemotion:: [calm]\n[polite, serious]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "emotion": [
+        "calm",
+        "polite",
+        "serious"
+      ]
+    },
+    "resolved": {
+      "[ui.shop.dialog]<ask>": {
+        "format": "mf1",
+        "context": "Root",
+        "type": "label",
+        "emotion": [
+          "calm",
+          "polite",
+          "serious"
+        ],
+        "max-width": 12,
+        "source": "Hi",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nemotion:: [calm, polite, serious]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n"
+  },
+  {
+    "id": "T60",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ntype::\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "inheritance.missing-type",
+    "stage": "static"
+  },
+  {
+    "id": "T61",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext::\n\"x\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "syntax.continuation",
+    "stage": "structure"
+  },
+  {
+    "id": "T62",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nemotion::\n[polite, serious]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "syntax.continuation",
+    "stage": "structure"
+  },
+  {
+    "id": "T63",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nemotion:: []\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.value",
+    "stage": "static"
+  },
+  {
+    "id": "T64",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nemotion:: default\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.value",
+    "stage": "static"
+  },
+  {
+    "id": "T65",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nmax-width:: 0\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.value",
+    "stage": "static"
+  },
+  {
+    "id": "T66",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nmax-width:: none\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.value",
+    "stage": "static"
+  },
+  {
+    "id": "T67",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat:: default\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T68",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat:: \"plain\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T69",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat::\n\"mf1\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "syntax.continuation",
+    "stage": "structure"
+  },
+  {
+    "id": "T70",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat: mf1\nformat::\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.duplicate",
+    "stage": "static"
+  },
+  {
+    "id": "T71",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ntype:: label\ntype = noun\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.duplicate",
+    "stage": "static"
+  },
+  {
+    "id": "T72",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext: \"A\"\ncontext:: \"B\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.duplicate",
+    "stage": "static"
+  },
+  {
+    "id": "T73",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.invalid",
+    "stage": "structure"
+  },
+  {
+    "id": "T74",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext =\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.invalid",
+    "stage": "structure"
+  },
+  {
+    "id": "T75",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:::\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.invalid",
+    "stage": "structure"
+  },
+  {
+    "id": "T76",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext: : \"A\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.invalid",
+    "stage": "structure"
+  },
+  {
+    "id": "T77",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:= \"x\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.invalid",
+    "stage": "structure"
+  },
+  {
+    "id": "T78",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext:-: \"x\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.invalid",
+    "stage": "structure"
+  },
+  {
+    "id": "T79",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nx-foo:: \"x\"\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T80",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nreset: [context]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.unknown",
+    "stage": "structure"
+  },
+  {
+    "id": "T81",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat::;;\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "syntax.terminator",
+    "stage": "structure"
+  },
+  {
+    "id": "T82",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\nformat:: # clear\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.invalid",
+    "stage": "structure"
+  },
+  {
+    "id": "T83",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ncontext::\ncontext::\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.duplicate",
+    "stage": "static"
+  },
+  {
+    "id": "T84",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\ntype:: unknown\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.value",
+    "stage": "static"
+  },
+  {
+    "id": "T85",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\nsource:: \"S\"\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T86",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ntarget:: \"T\"\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T87",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\nstatus:: final\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T88",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\nreviewer::\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T89",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\nreference:: [\"q\"]\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T90",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\ntype::\n",
+    "expected": "reject",
+    "error": "inheritance.missing-type",
+    "stage": "static"
+  },
+  {
+    "id": "T91",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\nx-test::\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T92",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\ntitle:: \"a\"\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T93",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\ntype:: label\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T94",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\ncontext::\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T95",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nmax-width::\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T96",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nemotion::\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T97",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nx-flag::\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "operator.scope",
+    "stage": "structure"
+  },
+  {
+    "id": "T98",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat:: mf1\nformat: plain\n\n[ui]\nformat: mf1\ncontext: \"Root\"\ntype: label\nemotion: [calm]\nmax-width: 12\n\n[ui.shop.dialog]\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.duplicate",
+    "stage": "static"
+  },
+  {
+    "id": "T99",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\ntype: unknown\n\n[ui.shop.dialog]\ntype: label\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "field.value",
+    "stage": "static"
+  },
+  {
+    "id": "T100",
+    "document": "CLIFF 1.2\nnamespace: sample\nclan: ui\nsource-language: en-US\ntarget-language: zh-CN\nformat: mf2\n\n[ui]\ntype: label\nformat:: nope\n\n[ui.shop.dialog]\nformat: plain\n\n<ask>\nsource: \"Hi\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "format.declaration",
+    "stage": "structure"
+  },
+  {
+    "id": "T101",
+    "document": "# CLIFF 1.2\nCLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "expected": "accept",
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "OK",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\n\n<ok>\nsource: \"OK\"\nstatus: initial\n"
+  },
+  {
+    "id": "T102",
+    "document": "﻿﻿CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "encoding.bom",
+    "stage": "structure"
+  },
+  {
+    "id": "T103",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"A B\"\nstatus: initial\n",
+    "expected": "accept",
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "A B",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\n\n<ok>\nsource: \"A B\"\nstatus: initial\n"
+  },
+  {
+    "id": "T104",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"A B\"\nstatus: initial\n",
+    "expected": "accept",
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "A B",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\n\n<ok>\nsource: \"A B\"\nstatus: initial\n"
+  },
+  {
+    "id": "T105",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"AB\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "syntax.control",
+    "stage": "structure"
+  },
+  {
+    "id": "T106",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\nemotion:: []\n[calm,]\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "emotion": [
+        "calm"
+      ]
+    },
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "calm"
+        ],
+        "max-width": null,
+        "source": "OK",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\nemotion:: [calm]\n\n<ok>\nsource: \"OK\"\nstatus: initial\n"
+  },
+  {
+    "id": "T107",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\nmax-width: 0002147483647\n",
+    "expected": "accept",
+    "fields": {
+      "max-width": 2147483647
+    },
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": 2147483647,
+        "source": "OK",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\n\n<ok>\nsource: \"OK\"\nstatus: initial\nmax-width: 2147483647\n"
+  },
+  {
+    "id": "T108",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\nmax-width: 2147483648\n",
+    "expected": "reject",
+    "error": "field.value",
+    "stage": "static"
+  },
+  {
+    "id": "T109",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\nmax-width: 9007199254740993\n",
+    "expected": "reject",
+    "error": "field.value",
+    "stage": "static"
+  },
+  {
+    "id": "T110",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n",
+    "expected": "reject",
+    "error": "document.empty",
+    "stage": "static"
+  },
+  {
+    "id": "T111",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\nvariant: glossary\n[ui]\ntype: label\n",
+    "expected": "reject",
+    "error": "document.empty",
+    "stage": "static"
+  },
+  {
+    "id": "T112",
+    "document": "CLIFF 1.2\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "header.required",
+    "stage": "static"
+  },
+  {
+    "id": "T113",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\nvariant: standard\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\nx-z: 001\nx-a: [001, \"hi\"]\n",
+    "expected": "accept",
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "OK",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\n\n<ok>\nsource: \"OK\"\nstatus: initial\nx-a: [001, \"hi\"]\nx-z: 001\n"
+  },
+  {
+    "id": "T114",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\ntarget: \"\"\n",
+    "expected": "accept",
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "OK",
+        "target": "",
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\n\n<ok>\nsource: \"OK\"\ntarget: \"\"\nstatus: initial\n"
+  },
+  {
+    "id": "T115",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\nemotion: [serious]\n[ calm ]\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "expected": "accept",
+    "fields": {
+      "emotion": [
+        "serious",
+        "calm"
+      ]
+    },
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "serious",
+          "calm"
+        ],
+        "max-width": null,
+        "source": "OK",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\nemotion: [serious, calm]\n\n<ok>\nsource: \"OK\"\nstatus: initial\n"
+  },
+  {
+    "id": "T116",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui.dialog]\n<ok>\nsource: \"Confirm\"\nstatus: initial\n",
+    "expected": "accept",
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "OK",
+        "target": null,
+        "status": "initial"
+      },
+      "[ui.dialog]<ok>": {
+        "format": "plain",
+        "context": null,
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "Confirm",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\n\n<ok>\nsource: \"OK\"\nstatus: initial\n\n[ui.dialog]\n\n<ok>\nsource: \"Confirm\"\nstatus: initial\n"
+  },
+  {
+    "id": "T117",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\nemotion: [calm]\n;\n[polite,]\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "expected": "reject",
+    "error": "syntax.continuation",
+    "stage": "structure"
+  },
+  {
+    "id": "T118",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\ncontext:: \"\\t\\r\\n\"\n",
+    "expected": "accept",
+    "fields": {
+      "context": "\t\r\n"
+    },
+    "resolved": {
+      "[ui]<ok>": {
+        "format": "plain",
+        "context": "\t\r\n",
+        "type": "label",
+        "emotion": [
+          "objective"
+        ],
+        "max-width": null,
+        "source": "OK",
+        "target": null,
+        "status": "initial"
+      }
+    },
+    "canonical": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n\n[ui]\ntype: label\n\n<ok>\nsource: \"OK\"\nstatus: initial\ncontext:: \"\\t\\r\\n\"\n"
+  }
+]

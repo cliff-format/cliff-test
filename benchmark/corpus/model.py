@@ -116,12 +116,17 @@ class CorpusFile:
         """Number of translation entries in the file."""
         return sum(len(group.entries) for group in self.document.groups)
 
+    def entry_key(self, group: Any, entry: Any) -> str:
+        if self.document.spec_version == "1.2":
+            return self.document.canonical_id(group, entry)
+        return entry.id
+
     def sources(self) -> dict[str, str]:
         """Entry id to source text."""
         table: dict[str, str] = {}
         for group in self.document.groups:
             for entry in group.entries:
-                table[entry.id] = entry.source or ""
+                table[self.entry_key(group, entry)] = entry.source or ""
         return table
 
     def references(self) -> dict[str, str]:
@@ -129,11 +134,11 @@ class CorpusFile:
         table: dict[str, str] = {}
         for group in self.document.groups:
             for entry in group.entries:
-                gold = self.gold.get(entry.id)
+                gold = self.gold.get(self.entry_key(group, entry))
                 fallback = entry.target or ""
                 reference = gold.reference if gold and gold.reference else fallback
-                if reference:
-                    table[entry.id] = reference
+                if reference or (self.document.spec_version == "1.2" and entry.target is not None):
+                    table[self.entry_key(group, entry)] = reference
         return table
 
     def widths(self) -> dict[str, int]:
@@ -141,14 +146,13 @@ class CorpusFile:
         from ..paths import ensure_cliff_format
 
         ensure_cliff_format()
-        from cliff_format import effective_max_width
 
         table: dict[str, int] = {}
         for group in self.document.groups:
             for entry in group.entries:
-                width = effective_max_width(entry, group)
+                width = self.document.resolve(group, entry)["max-width"]
                 if width is not None:
-                    table[entry.id] = width
+                    table[self.entry_key(group, entry)] = width
         return table
 
     def rules(self) -> list[Rule]:
@@ -157,7 +161,9 @@ class CorpusFile:
         for entry_id, gold in self.gold.items():
             for rule in gold.rules:
                 collected.append(
-                    rule if rule.entry else Rule(
+                    rule
+                    if rule.entry
+                    else Rule(
                         id=rule.id,
                         kind=rule.kind,
                         params=rule.params,

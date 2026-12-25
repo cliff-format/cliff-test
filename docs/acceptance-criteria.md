@@ -1,24 +1,26 @@
 # CLIFF Test Suite acceptance criteria
 
-Use the [experiment design](acceptance-plan.md) and [pilot report](../benchmark/luna-low-2026-12-25/report.md)
-to interpret the results. Passing the release checks shows that the tested
-implementation satisfies the specified controls and reproduces the recorded
-evidence. It doesn't establish which format delivers better translations.
+The [offline results](../benchmark/offline-v1.2/report.md) measure text preservation,
+token counts and editing. Use separate translation experiments for quality.
 
 ## Release decision
 
 Follow the [setup instructions](../README.md#reproduce-the-checks), then run
 `python tools/check.py`. The runner verifies both cached token tables before
-starting the offline checks. Each of the ten stages in
+starting the offline checks. Each of the eight stages in
 [the runner](../tools/check.py) must return zero. This includes the credential
-scan, lint, corpus version, corpus validation and licensing checks, legacy controls,
-strict acceptance checks, pipeline self-check, regression tests and published replay.
+scan, lint, corpus validation and licensing checks, compatibility controls,
+strict acceptance checks, pipeline self-check, and regression tests.
 The checks require the sibling repositories and core corpus. Failed, unavailable and incomplete
 checks block release. A malformed experiment packet blocks reporting.
 
 The [external audit](external-data.md) runs separately. A matching replay can
 reproduce a failed packet. Use `--require-clean` to require zero failures. The
-[current audit](../benchmark/external-v1.1/report.md) still fails that requirement.
+[1.2 audit](../benchmark/external-v1.2/report.md) passes this requirement.
+For a full [offline comparison](../benchmark/offline-v1.2/report.md),
+also verify all 7,313 SDK inputs and 320 edit chains on the core corpus.
+Each SDK must agree on resolved fields, original bytes and edited bytes.
+The short release gate retains its two-document edit sample.
 
 | Control | Required evidence | Failure condition |
 |---|---|---|
@@ -26,7 +28,7 @@ reproduce a failed packet. Use `--require-clean` to require zero failures. The
 | Identification | Unique document and entry identifiers on the locked corpus | Silent overwrite, unresolved rule, extra or missing reference |
 | CLIFF round trip | Full parsed data equals the original after reserialization and canonical serialization is stable | Changed field, lost effective fact or repair on canonical data |
 | Equivalent task | All 160 document and dialect combinations carry exactly the source values and identifiers | Import loss, nonblank bilingual answer field or disagreement with gold in a positive control |
-| Editing | All 100 ordered CLIFF transitions stay strictly valid and match an independent semantic edit oracle | Wrong destination, payload, order or collateral change, unexpected no-op or invalid intermediate file |
+| Editing | All 100 ordered CLIFF transitions on 1.2 stay strictly valid and match an independent semantic edit oracle | Wrong destination, payload, order or collateral change, unexpected no-op or invalid intermediate file |
 | Other dialects | Strict validity and intent on every applicable operation in 40 deterministic chains of 12 proposed edits each | Failed applicable edit, empty chain or unreported inapplicability |
 | Evidence | Fixed plan, complete member set, prompt match, per-record digest and deterministic reconstruction of every published output | Missing, extra, altered, partial or unverifiable evidence |
 
@@ -52,7 +54,10 @@ successful retry. The pilot has 40 slots. The full profile has 960.
 
 * The test reads the [locked CLARION-Core files](../configs/core-v2.lock.json)
   as UTF-8 with normalized newlines. Changes require a reviewed corpus revision
-  and a new experiment identity. See the [dataset card](clarion-dataset-card.md).
+  and a new experiment identity. For CLIFF 1.2, verify the
+  [explicit MF1 declarations](../configs/core-1.2-formats.json) on disk,
+  preserve the bilingual text and effective metadata, and rebind references
+  and rules to canonical IDs. See the [dataset card](clarion-dataset-card.md).
 * Both translation arms use the same blank resource per dialect. The context arm
   adds the same read-only JSON brief in all dialects. It carries selected document,
   group and entry metadata. It excludes targets, optional glossaries, alternatives,
@@ -155,16 +160,6 @@ commit and checksums before distributing evidence.
 
 ## Replay environment
 
-- Python 3.13 on Windows, PyYAML 6.0.5, tiktoken 0.14.0, SacreBLEU 2.5.1.
-- [Specification revision](https://github.com/cliff-format/cliff/tree/d82afc0115f055e1d41d604a07f3889d87fa448d)
-  and [original pilot converter](https://github.com/cliff-format/cliff-python/tree/80719ec119688607f1b18d7c6982689a143c4395).
-- For the current suite use the sibling cliff-python commit
-  `9f77111a067b9f1714c3e35376aa2d4cf14ab84f`. It still reports version 0.2.1.
-  The pilot profile retains its original verbatim ICU patterns for replay.
-  The external 1.1 audit and full profile encode literal content explicitly.
-- [Task manifest](../benchmark/luna-low-2026-12-25/plan.json)
-  and [raw attempt checksums](../benchmark/luna-low-2026-12-25/checksums.json).
-- The previous [historical criteria](acceptance-v1.md) and [DeepSeek bundle](../BENCHMARK.md)
-  use a different protocol. With the current parser one archived Godot answer
-  repeats a target-language tag. The old context reading was 44/48 with 13 repairs.
-  Current replay gives 43/48 and 12 repairs. The archived responses and scores remain unchanged.
+The 1.2 run used sibling 1.2 release checkouts, Python 3.13.14, Node.js 26.13.1
+and .NET SDK 11.0.101 targeting net10.0. The [audit summary](../benchmark/external-v1.2/summary.json)
+records converter and tokenizer dependencies. Use cliff-python 0.3.0, JavaScript 0.3.0 and .NET 1.3.0.

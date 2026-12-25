@@ -22,7 +22,6 @@ def packets(root: Path) -> tuple[list[dict], dict]:
             f,
             task["format"],
             record["answer"],
-            verbatim_fluent=setup["manifest"]["profile"] == "pilot",
         )
         if issues or record["error"]:
             continue

@@ -1,0 +1,35 @@
+{
+ "backend":[
+ {"id":"M1","format":"mf1","decoded":"{n,number,0.0.0}","static":"valid","observedAdapter":"ok","delivery_en_US":"fail"},
+ {"id":"M2","format":"mf1","decoded":"{n,number,::bogus}","static":"valid","observedAdapter":"ok","delivery_en_US":"fail"},
+ {"id":"M3","format":"mf1","decoded":"{x,select,other {{n,foo}}}","static":"invalid","observedAdapter":"message.model"},
+ {"id":"M4","format":"mf2","decoded":"{$x @a=one @a=two}","static":"valid","effectiveAttribute":"two","observedAdapter":"incomplete"},
+ {"id":"M5","format":"mf2","decoded":"{$x :number style=percent style=decimal}","static":"invalid","observedAdapter":"message.model"},
+ {"id":"M6","format":"mf2","decoded":".input {$x :string}\n.match $x\né {{one}}\ne\u0301 {{two}}\n* {{other}}","static":"invalid","observedAdapter":"message.model"},
+ {"id":"M7","format":"mf2","decoded":"{$x :custom}","static":"valid","observedAdapter":"ok","deliveryWithoutConfiguration":"incomplete","knownRegistryMissingFunction":"fail"}
+ ],
+ "sdkCases":[
+ ["tolerant","type: \"dialogue\"","reject"],
+ ["tolerant","emotion: calm","reject"],
+ ["tolerant","\"context\": \"A\"","reject"],
+ ["tolerant","[ui shop] + [ui-shop.dialog]","reject ancestry change"],
+ ["tolerant","emotion:: followed by [calm,]","reject orphan continuation"],
+ ["tolerant","duplicate canonical ID","same batch as strict"],
+ ["editor","revision N finished after N+1","discard stale results"],
+ ["export","duplicate full ID","block, original unchanged"],
+ ["legacy 1.0","<SAVE_1>","reject native edit, original unchanged"],
+ ["legacy 1.1","same short ID across groups","reject"],
+ ["legacy 1.1","different message dialect on each side","preserve on edit and save"],
+ ["downgrade","cross-group repeated short ID","reject lossless conversion"],
+ ["width","A\r\n中",2],
+ ["width","A\tB","incomplete without tab policy, 5 with four-cell tabs"],
+ ["width","👩‍💻 🇨🇳 👍🏽 1️⃣ ♥︎ ♥️",16],
+ ["width","empty target",0],
+ ["width","missing target","not-applicable"],
+ ["delivery","Hi {name}, 4 cells, A and Ada","sample pass then fail"],
+ ["delivery","same selector twice","report actual paths, do not require impossible combinations"],
+ ["status","initial + present empty target","valid, workflow warning recommended"],
+ ["result","invalid message and unavailable backend for another","invalid"],
+ ["result","static valid but delivery incomplete","canonical export permitted"]
+ ]
+}

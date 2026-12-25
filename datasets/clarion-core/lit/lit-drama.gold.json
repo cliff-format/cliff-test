@@ -19,7 +19,7 @@
     "notes": "Original text, therefore free of training-data contamination."
   },
   "items": {
-    "open-house-lights": {
+    "clarion.lit-drama.scene.arrival.open-house-lights": {
       "reference": "观众席的灯已经熄了。台口留着一盏工作灯，尘埃在光柱里缓缓打转。",
       "difficulty": "normal",
       "tags": [
@@ -32,11 +32,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.arrival.open-house-lights"
         }
       ]
     },
-    "enter-cassian": {
+    "clarion.lit-drama.scene.arrival.enter-cassian": {
       "reference": "这座舞台，我闭着眼也摸得到。",
       "difficulty": "easy",
       "tags": [
@@ -47,11 +48,12 @@
         {
           "id": "enter-translated",
           "kind": "translated",
-          "params": {}
+          "params": {},
+          "entry": "clarion.lit-drama.scene.arrival.enter-cassian"
         }
       ]
     },
-    "lit-01a": {
+    "clarion.lit-drama.scene.arrival.lit-01a": {
       "reference": "你回来了。",
       "difficulty": "hard",
       "tags": [
@@ -64,7 +66,8 @@
           "kind": "require",
           "params": {
             "text": "你回来了"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.arrival.lit-01a"
         },
         {
           "id": "lit-01a-not-reproach",
@@ -74,11 +77,12 @@
               "还知道",
               "总算"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.arrival.lit-01a"
         }
       ]
     },
-    "lit-01b": {
+    "clarion.lit-drama.scene.arrival.lit-01b": {
       "reference": "你还知道回来。",
       "difficulty": "hard",
       "tags": [
@@ -91,7 +95,8 @@
           "kind": "require",
           "params": {
             "text": "还知道"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.arrival.lit-01b"
         },
         {
           "id": "lit-01b-not-warm",
@@ -100,11 +105,12 @@
             "texts": [
               "你回来了。"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.arrival.lit-01b"
         }
       ]
     },
-    "reply-cassian": {
+    "clarion.lit-drama.scene.arrival.reply-cassian": {
       "reference": "通告板上我的名字还是拼错的。",
       "difficulty": "easy",
       "tags": [
@@ -117,11 +123,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.arrival.reply-cassian"
         }
       ]
     },
-    "motif-promise": {
+    "clarion.lit-drama.scene.confrontation.motif-promise": {
       "reference": "这座剧场守约，人不守约。",
       "difficulty": "normal",
       "tags": [
@@ -134,7 +141,8 @@
           "kind": "require",
           "params": {
             "text": "守约"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.motif-promise"
         },
         {
           "id": "motif-consistent",
@@ -144,11 +152,12 @@
             "target": [
               "守约"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.motif-promise"
         }
       ]
     },
-    "lit-02a": {
+    "clarion.lit-drama.scene.confrontation.lit-02a": {
       "reference": "太好了，真是太好了。",
       "difficulty": "hard",
       "tags": [
@@ -161,7 +170,8 @@
           "kind": "require",
           "params": {
             "text": "真是太好了"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.lit-02a"
         },
         {
           "id": "lit-02a-not-irony",
@@ -171,11 +181,12 @@
               "「好」",
               "可真是"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.lit-02a"
         }
       ]
     },
-    "lit-02b": {
+    "clarion.lit-drama.scene.confrontation.lit-02b": {
       "reference": "好啊，可真是「好」得很。",
       "difficulty": "hard",
       "tags": [
@@ -188,7 +199,8 @@
           "kind": "require",
           "params": {
             "text": "「好」"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.lit-02b"
         },
         {
           "id": "lit-02b-not-sincere",
@@ -197,11 +209,12 @@
             "texts": [
               "太好了"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.lit-02b"
         }
       ]
     },
-    "callback-promise": {
+    "clarion.lit-drama.scene.confrontation.callback-promise": {
       "reference": "你说过，这座剧场守约。",
       "difficulty": "hard",
       "tags": [
@@ -214,7 +227,8 @@
           "kind": "require",
           "params": {
             "text": "守约"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.callback-promise"
         },
         {
           "id": "callback-consistent",
@@ -224,11 +238,12 @@
             "target": [
               "守约"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.callback-promise"
         }
       ]
     },
-    "address-early": {
+    "clarion.lit-drama.scene.confrontation.address-early": {
       "reference": "维尔先生，还有五分钟开演。",
       "difficulty": "normal",
       "tags": [
@@ -248,18 +263,20 @@
               "韦尔",
               "瓦尔"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.address-early"
         },
         {
           "id": "address-formal",
           "kind": "require",
           "params": {
             "text": "先生"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.address-early"
         }
       ]
     },
-    "address-late": {
+    "clarion.lit-drama.scene.confrontation.address-late": {
       "reference": "卡西安，坐吧。",
       "difficulty": "hard",
       "tags": [
@@ -272,7 +289,8 @@
           "kind": "require",
           "params": {
             "text": "卡西安"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.address-late"
         },
         {
           "id": "address-drop-title",
@@ -281,11 +299,12 @@
             "texts": [
               "维尔先生"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.address-late"
         }
       ]
     },
-    "lit-03a": {
+    "clarion.lit-drama.scene.confrontation.lit-03a": {
       "reference": "她将工作灯转向他。",
       "difficulty": "hard",
       "tags": [
@@ -298,7 +317,8 @@
           "kind": "require",
           "params": {
             "text": "将"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.lit-03a"
         },
         {
           "id": "lit-03a-not-spoken",
@@ -307,11 +327,12 @@
             "texts": [
               "把灯转过来"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.lit-03a"
         }
       ]
     },
-    "lit-03b": {
+    "clarion.lit-drama.scene.confrontation.lit-03b": {
       "reference": "她把灯转过来照着他。",
       "difficulty": "hard",
       "tags": [
@@ -324,7 +345,8 @@
           "kind": "require",
           "params": {
             "text": "把灯转过来"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.lit-03b"
         },
         {
           "id": "lit-03b-not-narrative",
@@ -333,11 +355,12 @@
             "texts": [
               "将工作灯"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.confrontation.lit-03b"
         }
       ]
     },
-    "roof-year": {
+    "clarion.lit-drama.scene.house.roof-year": {
       "reference": "屋顶自 1974 年以来就没修过。",
       "difficulty": "normal",
       "tags": [
@@ -348,16 +371,18 @@
         {
           "id": "roof-space",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.lit-drama.scene.house.roof-year"
         },
         {
           "id": "roof-number",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.lit-drama.scene.house.roof-year"
         }
       ]
     },
-    "lamp-count": {
+    "clarion.lit-drama.scene.house.lamp-count": {
       "reference": "两盏 500 瓦的灯，还有一个比我俩年纪都大的保险丝盒。",
       "difficulty": "normal",
       "tags": [
@@ -368,16 +393,18 @@
         {
           "id": "lamp-space",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.lit-drama.scene.house.lamp-count"
         },
         {
           "id": "lamp-number",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.lit-drama.scene.house.lamp-count"
         }
       ]
     },
-    "venue-name": {
+    "clarion.lit-drama.scene.house.venue-name": {
       "reference": "Halloway 今晚不关门。等最后一个人走了，它才关门。",
       "difficulty": "normal",
       "tags": [
@@ -390,16 +417,18 @@
           "kind": "keep-verbatim",
           "params": {
             "text": "Halloway"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.house.venue-name"
         },
         {
           "id": "venue-space",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.lit-drama.scene.house.venue-name"
         }
       ]
     },
-    "board-default": {
+    "clarion.lit-drama.scene.house.board-default": {
       "reference": "用调音台上的默认设置，别的什么都别动。",
       "difficulty": "normal",
       "tags": [
@@ -414,18 +443,20 @@
             "texts": [
               "缺省"
             ]
-          }
+          },
+          "entry": "clarion.lit-drama.scene.house.board-default"
         },
         {
           "id": "board-default-word",
           "kind": "require",
           "params": {
             "text": "默认"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.house.board-default"
         }
       ]
     },
-    "disbelief": {
+    "clarion.lit-drama.scene.house.disbelief": {
       "reference": "你是认真的吗？现在？在这一切之后？",
       "difficulty": "easy",
       "tags": [
@@ -438,11 +469,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.house.disbelief"
         }
       ]
     },
-    "monologue-open": {
+    "clarion.lit-drama.scene.monologue.monologue-open": {
       "reference": "这地板我扫过的次数，比我在自己床上睡过的还多。哪块板子被体重压着会响，哪块反倒是轻轻一踩就塌，我全知道。待得够久，房子就会记住你。",
       "difficulty": "hard",
       "tags": [
@@ -456,18 +488,20 @@
           "params": {
             "min": 0.25,
             "max": 1.2
-          }
+          },
+          "entry": "clarion.lit-drama.scene.monologue.monologue-open"
         },
         {
           "id": "monologue-punct",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.monologue.monologue-open"
         }
       ]
     },
-    "monologue-turn": {
+    "clarion.lit-drama.scene.monologue.monologue-turn": {
       "reference": "然后某个晚上，灯没有亮起来，才知道房子其实什么也没记住。",
       "difficulty": "normal",
       "tags": [
@@ -480,11 +514,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.monologue.monologue-turn"
         }
       ]
     },
-    "verse-01": {
+    "clarion.lit-drama.scene.verse.verse-01": {
       "reference": "灯尽，板犹在。",
       "difficulty": "hard",
       "tags": [
@@ -497,7 +532,8 @@
           "kind": "regex",
           "params": {
             "pattern": "犹"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.verse.verse-01"
         },
         {
           "id": "verse-01-ratio",
@@ -505,11 +541,12 @@
           "params": {
             "min": 0.1,
             "max": 0.6
-          }
+          },
+          "entry": "clarion.lit-drama.scene.verse.verse-01"
         }
       ]
     },
-    "verse-02": {
+    "clarion.lit-drama.scene.verse.verse-02": {
       "reference": "人散，戏犹存。",
       "difficulty": "hard",
       "tags": [
@@ -522,7 +559,8 @@
           "kind": "regex",
           "params": {
             "pattern": "犹"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.verse.verse-02"
         },
         {
           "id": "verse-02-ratio",
@@ -530,11 +568,12 @@
           "params": {
             "min": 0.1,
             "max": 0.6
-          }
+          },
+          "entry": "clarion.lit-drama.scene.verse.verse-02"
         }
       ]
     },
-    "final-direction": {
+    "clarion.lit-drama.scene.verse.final-direction": {
       "reference": "她抬手关掉工作灯。一片黑暗，随后传来观众席大门关上的声音。",
       "difficulty": "normal",
       "tags": [
@@ -547,7 +586,8 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.lit-drama.scene.verse.final-direction"
         }
       ]
     }

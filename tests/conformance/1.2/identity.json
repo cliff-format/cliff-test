@@ -1,0 +1,410 @@
+[
+  {
+    "id": "parent-child",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui.dialog]\n<ok>\nsource: \"Confirm\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "complete",
+      "batches": [
+        []
+      ]
+    }
+  },
+  {
+    "id": "siblings",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui.file]\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui.edit]\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 3,
+      "coverage": "complete",
+      "batches": [
+        []
+      ]
+    }
+  },
+  {
+    "id": "case",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n<OK>\nsource: \"OK\"\nstatus: initial\n[UI]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 3,
+      "coverage": "complete",
+      "batches": [
+        []
+      ]
+    }
+  },
+  {
+    "id": "late-parent",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui.dialog]\n<ok>\nsource: \"Confirm\"\nstatus: initial\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "complete",
+      "batches": [
+        []
+      ]
+    }
+  },
+  {
+    "id": "three",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui.dialog]\n<ok>\nsource: \"Confirm\"\nstatus: initial\n<ok>\nsource: \"Continue\"\nstatus: initial\n<ok>\nsource: \"Accept\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 4,
+      "coverage": "complete",
+      "batches": [
+        [
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.dialog.ok",
+            "positions": [
+              {
+                "line": 12,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 15,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 18,
+                "column": 1,
+                "text": "<ok>"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "order",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n<end>\nsource: \"OK\"\nstatus: initial\n<end>\nsource: \"OK\"\nstatus: initial\n<ok>\nsource: \"OK\"\nstatus: initial\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 5,
+      "coverage": "complete",
+      "batches": [
+        [
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.ok",
+            "positions": [
+              {
+                "line": 8,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 17,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 20,
+                "column": 1,
+                "text": "<ok>"
+              }
+            ]
+          },
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.end",
+            "positions": [
+              {
+                "line": 11,
+                "column": 1,
+                "text": "<end>"
+              },
+              {
+                "line": 14,
+                "column": 1,
+                "text": "<end>"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "repeated-group",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "complete",
+      "batches": [
+        [
+          {
+            "code": "group.duplicate",
+            "key": "ui",
+            "positions": [
+              {
+                "line": 6,
+                "column": 1,
+                "text": "[ui]"
+              },
+              {
+                "line": 11,
+                "column": 1,
+                "text": "[ui]"
+              }
+            ]
+          },
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.ok",
+            "positions": [
+              {
+                "line": 8,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 13,
+                "column": 1,
+                "text": "<ok>"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "group-only",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui]\ntype: label\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 1,
+      "coverage": "complete",
+      "batches": [
+        [
+          {
+            "code": "group.duplicate",
+            "key": "ui",
+            "positions": [
+              {
+                "line": 6,
+                "column": 1,
+                "text": "[ui]"
+              },
+              {
+                "line": 11,
+                "column": 1,
+                "text": "[ui]"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "line-map",
+    "document": "﻿CLIFF 1.2\r\nnamespace: demo\r\nclan: hud\r\nsource-language: en\r\ntarget-language: zh-CN\r\n[ui]\r\ntype: label\r\n<ok>\r\nsource: \"OK\"\r\nstatus: initial\r\n# Hi\r\n \t<ok>;\r\nsource: \"OK\"\r\nstatus: initial",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "complete",
+      "batches": [
+        [
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.ok",
+            "positions": [
+              {
+                "line": 8,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 12,
+                "column": 3,
+                "text": " \t<ok>;"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "separate-domains",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui.ok]\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "complete",
+      "batches": [
+        []
+      ]
+    }
+  },
+  {
+    "id": "cancelled",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": false,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "incomplete",
+      "batches": []
+    }
+  },
+  {
+    "id": "non-id-error",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n<ok>\nsource: \"OK\"\nstatus: final\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "complete",
+      "batches": [
+        [
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.ok",
+            "positions": [
+              {
+                "line": 8,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 11,
+                "column": 1,
+                "text": "<ok>"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "unresolved-header",
+    "document": "CLIFF 1.2\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "incomplete",
+      "batches": [
+        []
+      ]
+    }
+  },
+  {
+    "id": "no-cross-version-cast",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<001>\nsource: \"OK\"\nstatus: initial\n<1>\nsource: \"OK\"\nstatus: initial\n<_>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 3,
+      "coverage": "complete",
+      "batches": [
+        []
+      ]
+    }
+  },
+  {
+    "id": "two-groups",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n<ok>\nsource: \"OK\"\nstatus: initial\n[ui.dialog]\n<ok>\nsource: \"Confirm\"\nstatus: initial\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 4,
+      "coverage": "complete",
+      "batches": [
+        [
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.ok",
+            "positions": [
+              {
+                "line": 8,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 11,
+                "column": 1,
+                "text": "<ok>"
+              }
+            ]
+          },
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.dialog.ok",
+            "positions": [
+              {
+                "line": 15,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 18,
+                "column": 1,
+                "text": "<ok>"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "marker-in-text",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"<ok> [ui] # <ok>\"\nstatus: initial\n# <ok>\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 1,
+      "coverage": "complete",
+      "batches": [
+        []
+      ]
+    }
+  },
+  {
+    "id": "last-line-marker",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\n<ok>\nsource: \"OK\"\nstatus: initial\n<ok>",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "complete",
+      "batches": [
+        [
+          {
+            "code": "id.duplicate",
+            "key": "demo.hud.ui.ok",
+            "positions": [
+              {
+                "line": 8,
+                "column": 1,
+                "text": "<ok>"
+              },
+              {
+                "line": 11,
+                "column": 1,
+                "text": "<ok>"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": "ambiguous-tokens",
+    "document": "CLIFF 1.2\nnamespace: demo\nclan: hud\nsource-language: en\ntarget-language: zh-CN\n[ui]\ntype: label\nemotion:: [calm]\n[polite,]\n<ok>\nsource: \"OK\"\nstatus: initial\n[polite]\ntype: noun\n<ok>\nsource: \"OK\"\nstatus: initial\n",
+    "completeInput": true,
+    "expected": {
+      "occurrences": 2,
+      "coverage": "complete",
+      "batches": [
+        []
+      ]
+    }
+  }
+]
