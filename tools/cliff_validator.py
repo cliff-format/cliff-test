@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reference validator for CLIFF 1.1.
+"""Reference validator for CLIFF 1.0–1.2.
 
 Usage:
   python cliff_validator.py FILE...
@@ -37,7 +37,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-VERSION = "1.1"
+VERSION = "1.2"
 MAX_ERRORS = 200
 
 # Names: the relaxed CLIFF 1.1 identifier (specification 5.5). A name is one or
@@ -65,50 +65,134 @@ STYLE_PASCAL_RE = re.compile(r"^[A-Z][A-Za-z0-9]*$")
 POSITIONAL_RE = re.compile(r"^[0-9]+[^A-Za-z]*")
 
 TYPE_TAGS = {
-    "noun", "verb", "adjective", "adverb", "pronoun", "numeral",
-    "preposition", "conjunction", "particle", "interjection", "proper-noun",
-    "noun-phrase", "verb-phrase", "adjective-phrase", "adverb-phrase",
-    "fixed-phrase", "idiom", "sentence", "description", "narration",
-    "dialogue", "monologue", "prompt", "label", "subtitle",
+    "noun",
+    "verb",
+    "adjective",
+    "adverb",
+    "pronoun",
+    "numeral",
+    "preposition",
+    "conjunction",
+    "particle",
+    "interjection",
+    "proper-noun",
+    "noun-phrase",
+    "verb-phrase",
+    "adjective-phrase",
+    "adverb-phrase",
+    "fixed-phrase",
+    "idiom",
+    "sentence",
+    "description",
+    "narration",
+    "dialogue",
+    "monologue",
+    "prompt",
+    "label",
+    "subtitle",
     "accessibility-cue",
 }
 EMOTION_TAGS = {
-    "neutral", "objective", "mechanical",
-    "joyful", "sad", "angry", "fearful", "surprised", "curious",
-    "disgusted", "anxious", "calm", "playful", "serious", "urgent",
-    "romantic", "hopeful", "grateful", "formal", "informal", "polite",
-    "rude", "nostalgic",
+    "neutral",
+    "objective",
+    "mechanical",
+    "joyful",
+    "sad",
+    "angry",
+    "fearful",
+    "surprised",
+    "curious",
+    "disgusted",
+    "anxious",
+    "calm",
+    "playful",
+    "serious",
+    "urgent",
+    "romantic",
+    "hopeful",
+    "grateful",
+    "formal",
+    "informal",
+    "polite",
+    "rude",
+    "nostalgic",
 }
 STATUS_TAGS = {"initial", "translated", "reviewed", "final"}
 GLOSSARY_TYPES = {
-    "noun", "verb", "adjective", "adverb", "pronoun", "numeral",
-    "preposition", "conjunction", "particle", "interjection", "proper-noun",
-    "noun-phrase", "verb-phrase", "adjective-phrase", "adverb-phrase",
-    "fixed-phrase", "idiom",
+    "noun",
+    "verb",
+    "adjective",
+    "adverb",
+    "pronoun",
+    "numeral",
+    "preposition",
+    "conjunction",
+    "particle",
+    "interjection",
+    "proper-noun",
+    "noun-phrase",
+    "verb-phrase",
+    "adjective-phrase",
+    "adverb-phrase",
+    "fixed-phrase",
+    "idiom",
 }
 
 HEADER_KEYS = {
-    "namespace", "clan", "source-language", "target-language", "version",
-    "variant", "title", "info", "standard", "dependency",
+    "namespace",
+    "clan",
+    "source-language",
+    "target-language",
+    "version",
+    "variant",
+    "title",
+    "info",
+    "standard",
+    "dependency",
 }
 HEADER_SINGLE_KEYS = {
-    "namespace", "clan", "source-language", "target-language", "version",
-    "variant", "title", "dependency",
+    "namespace",
+    "clan",
+    "source-language",
+    "target-language",
+    "version",
+    "variant",
+    "title",
+    "dependency",
 }
 HEADER_REPEATABLE_KEYS = {"info", "standard"}
 GROUP_KEYS = {"context", "type", "emotion", "max-width"}
 ENTRY_KEYS = {
-    "source", "target", "type", "emotion", "status", "context",
-    "max-width", "reference", "reviewer",
+    "source",
+    "target",
+    "type",
+    "emotion",
+    "status",
+    "context",
+    "max-width",
+    "reference",
+    "reviewer",
 }
 ENTRY_SINGLE_KEYS = {
-    "source", "target", "type", "emotion", "status", "max-width", "reviewer",
+    "source",
+    "target",
+    "type",
+    "emotion",
+    "status",
+    "max-width",
+    "reviewer",
 }
 ENTRY_REPEATABLE_KEYS = {"context", "reference"}
 
 LIST_KEYS = {"emotion", "reference", "dependency"}
 STRING_KEYS = {
-    "title", "info", "standard", "source", "target", "context", "reviewer",
+    "title",
+    "info",
+    "standard",
+    "source",
+    "target",
+    "context",
+    "reviewer",
     "version",
 }
 TAG_KEYS = {"type", "status", "emotion", "variant"}
@@ -149,9 +233,7 @@ def is_name(text: str) -> bool:
 
 def is_style_identifier(text: str) -> bool:
     """Whether ``text`` follows a recommended shape of style/README.md."""
-    return bool(text) and bool(
-        STYLE_KEBAB_RE.match(text) or STYLE_PASCAL_RE.match(text)
-    )
+    return bool(text) and bool(STYLE_KEBAB_RE.match(text) or STYLE_PASCAL_RE.match(text))
 
 
 def strip_line_terminator(line: str) -> tuple[str, str, int]:
@@ -197,7 +279,7 @@ class Section:
 
 
 def unescape_run(text: str, line: int, raw: str, quote: str) -> tuple[str | None, str | None]:
-    allowed = {'"', '\\', 'n', 'r', 't'} if quote == '"' else {"'", '\\', 'n', 'r', 't'}
+    allowed = {'"', "\\", "n", "r", "t"} if quote == '"' else {"'", "\\", "n", "r", "t"}
     out: list[str] = []
     i = 0
     while i < len(text):
@@ -233,7 +315,7 @@ def parse_string(text: str) -> tuple[str | None, str | None, str | None]:
     while i < len(text):
         ch = text[i]
         if ch == quote:
-            rest = text[i + 1:]
+            rest = text[i + 1 :]
             value, err = unescape_run("".join(out), 0, text, quote)
             if err:
                 return None, rest, err
@@ -241,7 +323,7 @@ def parse_string(text: str) -> tuple[str | None, str | None, str | None]:
         if ch == "\\":
             if i + 1 >= len(text):
                 return None, text, "trailing backslash"
-            out.append(text[i:i + 2])
+            out.append(text[i : i + 2])
             i += 2
             continue
         if ch in "\n\r\t" or ord(ch) < 0x20:
@@ -294,10 +376,12 @@ def parse_field_line(line: str) -> tuple[str | None, str | None, str | None]:
     if idx is None:
         return None, None, "expected 'key: value' or 'key = value' field"
     key = line[:idx].strip()
-    value = line[idx + 1:].strip()
+    value = line[idx + 1 :].strip()
     if not is_name(key):
-        return None, None, (
-            f"invalid field name '{key}' (a name is one or more of A-Z a-z 0-9 _ -)"
+        return (
+            None,
+            None,
+            (f"invalid field name '{key}' (a name is one or more of A-Z a-z 0-9 _ -)"),
         )
     return key, value, None
 
@@ -536,6 +620,8 @@ def parse_folder_language(parent: str) -> str | None:
 class Document:
     def __init__(self, path: Path | None):
         self.path = path
+        self.original = ""
+        self.resolved_ids = None
         self.lines: list[str] = []
         self.raw_lines: list[str] = []
         self.header: dict[str, list[tuple[int, object, str]]] = {}
@@ -553,8 +639,11 @@ class Document:
     def issue(self, line: int, cls: str, message: str, text: str = "") -> None:
         if len(self.issues) < MAX_ERRORS:
             self.issues.append(Issue(line, cls, message, text))
+        elif len(self.issues) == MAX_ERRORS:
+            self.issues.append(Issue(line, "incomplete", "diagnostic limit reached"))
 
     def load(self, data: str) -> None:
+        self.original = data
         if data.startswith("\ufeff"):
             data = data[1:]
         if "\r" in data:
@@ -572,7 +661,58 @@ class Document:
         if not self.lines:
             self.issue(0, "syntax", "empty file")
             return
+        first = next(
+            (
+                t
+                for row in self.raw_lines
+                if (t := row.strip(" \t")) and not t.startswith("#") and t not in (",", ";")
+            ),
+            "",
+        )
+        if re.fullmatch(r"CLIFF 1\.2[ \t]*[,;]?", first):
+            # SDK validation is separate from the frozen conformance oracle.
+            try:
+                import cliff_format as sdk
+            except ModuleNotFoundError:
+                sibling = Path(__file__).resolve().parents[2] / "cliff-python" / "src"
+                if not sibling.is_dir():
+                    self.issue(0, "incomplete", "CLIFF 1.2 requires cliff-python")
+                    return
+                sys.path.insert(0, str(sibling))
+                import cliff_format as sdk
+
+            self.issues = [
+                Issue(i.line, i.category, i.message, i.text)
+                for i in sdk.validate(
+                    self.original, check_width=self.check_width, check_layout=self.check_layout
+                )
+            ]
+            if not any(i.cls not in ADVISORY_CLASSES for i in self.issues):
+                doc = sdk.parse(self.original)
+                self.resolved_ids = [
+                    dict(
+                        entry=e.id,
+                        group=g.path,
+                        canonical_id=doc.canonical_id(g, e),
+                        emotion=doc.resolve(g, e)["emotion"],
+                    )
+                    for g, e in doc.entries()
+                ]
+            return
         self._parse()
+        if first.startswith("CLIFF 1.0"):
+            for n, raw in enumerate(self.raw_lines, 1):
+                t = raw.strip(" \t")
+                if not t.startswith("#") and t.endswith((",", ";")):
+                    self.issue(n, "syntax", "1.0 forbids line terminators", raw)
+            for name in [
+                self._header_value("namespace"),
+                self._header_value("clan"),
+                *(p for g in self.sections for p in g.path.split(".")),
+                *(e.entry_id for e in self.entries),
+            ]:
+                if name and not TAG_NAME_RE.fullmatch(str(name)):
+                    self.issue(0, "id", f"invalid CLIFF 1.0 name {name}")
         self._validate_header()
         self._validate_sections_entries()
 
@@ -613,17 +753,20 @@ class Document:
                         idx,
                         "semantic",
                         f"unsupported CLIFF version '{unsupported.group(1)}'; "
-                        "this implementation implements CLIFF 1.0 and CLIFF 1.1",
+                        "this implementation implements CLIFF 1.0, 1.1 and 1.2",
                         raw,
                     )
                     seen_version = True
                     continue
                 # The version line is invalid or missing: report the first
                 # non-blank non-comment line and keep parsing as tolerant input.
-                self.issue(idx, "syntax",
-                           "version line 'CLIFF 1.0' or 'CLIFF 1.1' must be the first "
-                           "non-blank, non-comment line",
-                           raw)
+                self.issue(
+                    idx,
+                    "syntax",
+                    "version line 'CLIFF 1.0', 'CLIFF 1.1' or 'CLIFF 1.2' must be the first "
+                    "non-blank, non-comment line",
+                    raw,
+                )
                 seen_version = True
                 if re.match(r"^[ \t]*CLIFF\b", line, re.IGNORECASE):
                     continue
@@ -681,9 +824,7 @@ class Document:
                     fragment, err = parse_value(stripped, last_key, idx)
                     if err is not None or not isinstance(fragment, list):
                         detail = err or "expected a single-line list"
-                        self.issue(idx, "syntax",
-                                   f"invalid list continuation: {detail}",
-                                   raw)
+                        self.issue(idx, "syntax", f"invalid list continuation: {detail}", raw)
                     else:
                         if last_key == "emotion":
                             chart = check_vocab(fragment, EMOTION_TAGS, "emotion")
@@ -692,9 +833,12 @@ class Document:
                         self._append_list_continuation(last_container, last_key, fragment)
                     continue
                 if is_quote_start(stripped) or stripped.startswith("["):
-                    self.issue(idx, "syntax",
-                               f"continuation line does not match the preceding '{last_key}' field",
-                               raw)
+                    self.issue(
+                        idx,
+                        "syntax",
+                        f"continuation line does not match the preceding '{last_key}' field",
+                        raw,
+                    )
                     continue
 
             key, value, err = parse_field_line(line)
@@ -747,19 +891,24 @@ class Document:
     def _store_header(self, idx: int, key: str, value: str, raw: str) -> None:
         parsed: object
         if key in self.header:
-            self.issue(idx, "semantic",
-                       f"header field '{key}' may appear at most once "
-                       "(CLIFF has no repeatable fields)",
-                       raw)
+            self.issue(
+                idx,
+                "semantic",
+                f"header field '{key}' may appear at most once (CLIFF has no repeatable fields)",
+                raw,
+            )
             return
         if key.startswith("x-"):
             self.issue(idx, "extension", f"extension header key '{key}'", raw)
             self.header.setdefault(key, []).append((idx, value, raw))
             return
         if key not in HEADER_KEYS:
-            self.issue(idx, "semantic",
-                       f"unknown header key '{key}'; known keys: {', '.join(sorted(HEADER_KEYS))}",
-                       raw)
+            self.issue(
+                idx,
+                "semantic",
+                f"unknown header key '{key}'; known keys: {', '.join(sorted(HEADER_KEYS))}",
+                raw,
+            )
             self.header.setdefault(key, []).append((idx, value, raw))
             return
 
@@ -804,18 +953,24 @@ class Document:
     def _store_group(self, section: Section, idx: int, key: str, value: str, raw: str) -> None:
         parsed: object
         if key in section.group_fields:
-            self.issue(idx, "semantic",
-                       f"group field '{key}' may appear at most once "
-                       "(CLIFF has no repeatable fields)",
-                       raw)
+            self.issue(
+                idx,
+                "semantic",
+                f"group field '{key}' may appear at most once (CLIFF has no repeatable fields)",
+                raw,
+            )
             return
         if key.startswith("x-"):
             self.issue(idx, "extension", f"extension group key '{key}'", raw)
             return
         if key not in GROUP_KEYS:
-            self.issue(idx, "semantic",
-                       f"key '{key}' is not allowed in group metadata "
-                       f"(allowed: {', '.join(sorted(GROUP_KEYS))})", raw)
+            self.issue(
+                idx,
+                "semantic",
+                f"key '{key}' is not allowed in group metadata "
+                f"(allowed: {', '.join(sorted(GROUP_KEYS))})",
+                raw,
+            )
             return
         if key == "context":
             parsed, err = parse_adjacent_strings(value)
@@ -859,19 +1014,24 @@ class Document:
     def _store_entry(self, entry: Entry, idx: int, key: str, value: str, raw: str) -> None:
         parsed: object
         if key in entry.fields:
-            self.issue(idx, "semantic",
-                       f"entry field '{key}' may appear at most once "
-                       "(CLIFF has no repeatable fields)",
-                       raw)
+            self.issue(
+                idx,
+                "semantic",
+                f"entry field '{key}' may appear at most once (CLIFF has no repeatable fields)",
+                raw,
+            )
             return
         if key.startswith("x-"):
             self.issue(idx, "extension", f"extension entry key '{key}'", raw)
             entry.fields.setdefault(key, []).append((idx, value, raw))
             return
         if key not in ENTRY_KEYS:
-            self.issue(idx, "semantic",
-                       f"unknown entry key '{key}'; known keys: {', '.join(sorted(ENTRY_KEYS))}",
-                       raw)
+            self.issue(
+                idx,
+                "semantic",
+                f"unknown entry key '{key}'; known keys: {', '.join(sorted(ENTRY_KEYS))}",
+                raw,
+            )
             entry.fields.setdefault(key, []).append((idx, value, raw))
             return
 
@@ -963,9 +1123,11 @@ class Document:
         for key in HEADER_SINGLE_KEYS:
             if key in self.header and len(self.header[key]) != 1:
                 count = len(self.header[key])
-                self.issue(self.header[key][0][0], "semantic",
-                           f"header field '{key}' is single-valued but appears "
-                           f"{count} times")
+                self.issue(
+                    self.header[key][0][0],
+                    "semantic",
+                    f"header field '{key}' is single-valued but appears {count} times",
+                )
         for key in HEADER_REPEATABLE_KEYS:
             if key in self.header:
                 for _, val, raw in self.header[key]:
@@ -978,9 +1140,12 @@ class Document:
             if variant in ("standard", "glossary"):
                 self.variant = variant
             else:
-                self.issue(self.header["variant"][0][0], "vocabulary",
-                           f"variant: invalid tag '{variant}'; allowed: standard, glossary",
-                           self.header["variant"][0][2])
+                self.issue(
+                    self.header["variant"][0][0],
+                    "vocabulary",
+                    f"variant: invalid tag '{variant}'; allowed: standard, glossary",
+                    self.header["variant"][0][2],
+                )
 
         self._resolve_filename_languages()
 
@@ -1010,9 +1175,7 @@ class Document:
         folder_lang = parse_folder_language(parent_name) if parent_name else None
         folder_clan = None
         if folder_lang is not None and filename is not None:
-            folder_clan = (
-            filename[: -len(".cliff")] if filename.endswith(".cliff") else filename
-        )
+            folder_clan = filename[: -len(".cliff")] if filename.endswith(".cliff") else filename
 
         file_clan = None
         file_lang = None
@@ -1082,18 +1245,24 @@ class Document:
         for section in self.sections:
             path = section.path
             if not all(is_name(seg) for seg in path.split(".")):
-                self.issue(section.line, "id",
-                           f"invalid group path '[{path}]'; segments must be names "
-                           "(one or more of A-Z a-z 0-9 _ -)",
-                           f"[{path}]")
+                self.issue(
+                    section.line,
+                    "id",
+                    f"invalid group path '[{path}]'; segments must be names "
+                    "(one or more of A-Z a-z 0-9 _ -)",
+                    f"[{path}]",
+                )
             if path in seen_paths:
                 self.issue(section.line, "id", f"duplicate section path '[{path}]'")
             seen_paths.add(path)
             for key in ("type", "emotion", "max-width"):
                 if key in section.group_fields and len(section.group_fields[key]) != 1:
-                    self.issue(section.line, "semantic",
-                               f"group metadata '{key}' is single-valued but appears "
-                               f"{len(section.group_fields[key])} times")
+                    self.issue(
+                        section.line,
+                        "semantic",
+                        f"group metadata '{key}' is single-valued but appears "
+                        f"{len(section.group_fields[key])} times",
+                    )
             # context is repeatable
             for key, values in section.group_fields.items():
                 if key == "context":
@@ -1103,9 +1272,12 @@ class Document:
 
         for entry in self.entries:
             if not is_name(entry.entry_id):
-                self.issue(entry.line, "id",
-                           f"invalid entry id '{entry.entry_id}'; a name is one or more "
-                           "of A-Z a-z 0-9 _ -")
+                self.issue(
+                    entry.line,
+                    "id",
+                    f"invalid entry id '{entry.entry_id}'; a name is one or more "
+                    "of A-Z a-z 0-9 _ -",
+                )
             if entry.entry_id in seen_entry_ids:
                 first_entry = seen_entry_ids[entry.entry_id]
                 first_canonical = self._canonical_id(first_entry)
@@ -1124,8 +1296,9 @@ class Document:
 
             parent = self._find_section(entry.section_path)
             if parent is None:
-                self.issue(entry.line, "syntax",
-                           f"entry '{entry.entry_id}' is not inside a known section")
+                self.issue(
+                    entry.line, "syntax", f"entry '{entry.entry_id}' is not inside a known section"
+                )
                 continue
 
             canonical = self._canonical_id(entry)
@@ -1133,23 +1306,28 @@ class Document:
                 self.issue(entry.line, "id", f"duplicate canonical id '{canonical}'")
             seen_canonical.add(canonical)
 
-            missing = [
-                field
-                for field in ("source", "status")
-                if field not in entry.fields
-            ]
+            missing = [field for field in ("source", "status") if field not in entry.fields]
             for field in missing:
-                self.issue(entry.line, "semantic",
-                           f"entry '{entry.entry_id}' is missing required field '{field}'")
+                self.issue(
+                    entry.line,
+                    "semantic",
+                    f"entry '{entry.entry_id}' is missing required field '{field}'",
+                )
             if "type" not in entry.fields and "type" not in parent.group_fields:
-                self.issue(entry.line, "semantic",
-                           f"entry '{entry.entry_id}' is missing required field 'type' "
-                           "and the group has no type")
+                self.issue(
+                    entry.line,
+                    "semantic",
+                    f"entry '{entry.entry_id}' is missing required field 'type' "
+                    "and the group has no type",
+                )
 
             for key in ENTRY_SINGLE_KEYS:
                 if key in entry.fields and len(entry.fields[key]) != 1:
-                    self.issue(entry.line, "semantic",
-                               f"{key} is single-valued but appears {len(entry.fields[key])} times")
+                    self.issue(
+                        entry.line,
+                        "semantic",
+                        f"{key} is single-valued but appears {len(entry.fields[key])} times",
+                    )
 
             for key in ("source", "target"):
                 if key in entry.fields:
@@ -1172,8 +1350,7 @@ class Document:
         status = str(entry.fields["status"][0][1])
         has_target = "target" in entry.fields
         if status in ("translated", "reviewed", "final") and not has_target:
-            self.issue(entry.line, "semantic",
-                       f"status '{status}' requires a target field")
+            self.issue(entry.line, "semantic", f"status '{status}' requires a target field")
         if status == "initial" and has_target:
             self.issue(entry.line, "warning", "target is present but status is 'initial'")
 
@@ -1198,8 +1375,11 @@ class Document:
         target = str(entry.fields["target"][0][1])
         cells = display_cells(target)
         if cells > maxw:
-            self.issue(entry.line, "warning",
-                       f"target display width {cells} cells exceeds max-width {maxw}: '{target}'")
+            self.issue(
+                entry.line,
+                "warning",
+                f"target display width {cells} cells exceeds max-width {maxw}: '{target}'",
+            )
 
     def _effective_type(self, entry: Entry, section: Section) -> str | None:
         if "type" in entry.fields:
@@ -1211,9 +1391,12 @@ class Document:
     def _validate_glossary_entry(self, entry: Entry, section: Section) -> None:
         etype = self._effective_type(entry, section)
         if etype is not None and etype not in GLOSSARY_TYPES:
-            self.issue(entry.line, "warning",
-                       f"glossary type '{etype}' is not term-level; term-level types are: "
-                       f"{', '.join(sorted(GLOSSARY_TYPES))}")
+            self.issue(
+                entry.line,
+                "warning",
+                f"glossary type '{etype}' is not term-level; term-level types are: "
+                f"{', '.join(sorted(GLOSSARY_TYPES))}",
+            )
         if "target" not in entry.fields:
             self.issue(entry.line, "warning", "glossary entry is missing target")
 
@@ -1230,17 +1413,21 @@ class Document:
 
     def canonical_ids(self) -> list[dict[str, str | list[str]]]:
         out: list[dict[str, str | list[str]]] = []
+        if self.resolved_ids is not None:
+            return self.resolved_ids
         for e in self.entries:
             section = self._find_section(e.section_path)
             emotion = self._effective_emotion(e, section) if section is not None else ["objective"]
-            out.append({
-                "entry": e.entry_id,
-                "group": e.section_path,
-                "canonical_id": ".".join(
-                    [self.namespace or "", self.clan or "", e.section_path, e.entry_id]
-                ),
-                "emotion": emotion,
-            })
+            out.append(
+                {
+                    "entry": e.entry_id,
+                    "group": e.section_path,
+                    "canonical_id": ".".join(
+                        [self.namespace or "", self.clan or "", e.section_path, e.entry_id]
+                    ),
+                    "emotion": emotion,
+                }
+            )
         return out
 
 
@@ -1263,7 +1450,7 @@ def tolerant_issues(text: str) -> list[Issue]:
 
     issues: list[Issue] = []
     try:
-        document = cliff_format.parse(text, tolerant=True)
+        document = cliff_format.parse(text, tolerant=True, check_semantics=False)
     except cliff_format.CliffParseError as exc:
         cls = exc.category if exc.category else "syntax"
         # A tolerant parser is allowed to refuse (Appendix C.5); a refusal is an
@@ -1440,11 +1627,7 @@ def format_issues(doc: Document) -> str:
     lines: list[str] = []
     for issue in doc.issues:
         cls = issue.cls.upper()
-        where = (
-            f"{doc.path}:{issue.line}"
-            if issue.line and doc.path is not None
-            else str(doc.path)
-        )
+        where = f"{doc.path}:{issue.line}" if issue.line and doc.path is not None else str(doc.path)
         lines.append(f"{where}: [{cls}] {issue.message}")
         if issue.text:
             lines.append(f"    | {issue.text}")
@@ -1453,7 +1636,7 @@ def format_issues(doc: Document) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="CLIFF 1.1 reference validator",
+        description="CLIFF 1.0–1.2 reference validator",
         epilog=(
             "Layout mismatches are warnings by default: CLIFF 1.1 recommends a "
             "layout rather than requiring it (specification 11.3). Style "
@@ -1515,11 +1698,13 @@ def main(argv: list[str] | None = None) -> int:
             tolerant=args.tolerant,
             multi_document=args.multi_document,
         )
-        results.append({
-            "path": str(path),
-            "valid": ok,
-            "issues": [dataclasses.asdict(issue) for issue in doc.issues],
-        })
+        results.append(
+            {
+                "path": str(path),
+                "valid": ok,
+                "issues": [dataclasses.asdict(issue) for issue in doc.issues],
+            }
+        )
         if not ok:
             exit_code = 1
         if args.json:
@@ -1530,9 +1715,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.ids:
             for cid in doc.canonical_ids():
                 emotions = cid["emotion"]
-                emotion = (
-                    ",".join(emotions) if isinstance(emotions, list) else str(emotions)
-                )
+                emotion = ",".join(emotions) if isinstance(emotions, list) else str(emotions)
                 print(f"{path}: {cid['canonical_id']} [{emotion}]")
         errors = sum(1 for issue in doc.issues if issue.cls not in ADVISORY_CLASSES)
         advisories = sum(1 for issue in doc.issues if issue.cls in ADVISORY_CLASSES)
@@ -1541,8 +1724,10 @@ def main(argv: list[str] | None = None) -> int:
             scope = f"{len(split_count(body))} documents" if body else "0 documents"
         else:
             scope = f"{len(doc.sections)} sections, {len(doc.entries)} entries"
-        print(f"{path}: {'VALID' if ok else 'INVALID'} "
-              f"({scope}, {advisories} warnings, {errors} errors)")
+        print(
+            f"{path}: {'VALID' if ok else 'INVALID'} "
+            f"({scope}, {advisories} warnings, {errors} errors)"
+        )
         if not ok:
             print()
 

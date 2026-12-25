@@ -80,6 +80,9 @@ def inventory() -> dict[str, str]:
     }
 
 
+FORMATS = CONFIG_ROOT / "core-1.2-formats.json"
+
+
 def documents() -> dict[str, CorpusFile]:
     expected = read(LOCK)
     actual = inventory()
@@ -99,7 +102,7 @@ def documents() -> dict[str, CorpusFile]:
             raise ValueError(f"{f.id}: ambiguous entry ids or missing gold")
         for group in f.document.groups:
             for entry in group.entries:
-                gold = f.gold[entry.id]
+                gold = f.gold[f.entry_key(group, entry)]
                 p = gold.provenance
                 if not p or not p.license or not p.redistributable:
                     raise ValueError(f"{f.id}/{entry.id}: missing provenance or restricted")
@@ -108,6 +111,16 @@ def documents() -> dict[str, CorpusFile]:
         for rule in f.rules():
             if rule.kind not in rule_kinds() or rule.entry not in sources:
                 raise ValueError(f"{f.id}: invalid rule {rule.id}")
+    formats = read(FORMATS)
+    found: dict[str, list[str]] = {}
+    for f in docs.values():
+        if f.document.spec_version != "1.2":
+            raise ValueError(f"expected CLIFF 1.2 in {f.id}")
+        for g, e in f.document.entries():
+            if f.document.resolve(g, e)["format"] == "mf1":
+                found.setdefault(f.id, []).append(e.id)
+    if found != formats:
+        raise ValueError("unexpected message declarations")
     return docs
 
 
@@ -128,8 +141,8 @@ def brief(f: CorpusFile) -> str:
     return encode({"document": context, "groups": groups})
 
 
-def prompt(f: CorpusFile, fmt: str, arm: str, *, verbatim_fluent: bool = False) -> tuple[str, str]:
-    resource = render(f.document, fmt, arm="bare", verbatim_fluent=verbatim_fluent)
+def prompt(f: CorpusFile, fmt: str, arm: str) -> tuple[str, str]:
+    resource = render(f.document, fmt, arm="bare")
     guide = f"Read-only brief (do not return):\n{brief(f)}\n" if arm == "context" else ""
     text = (
         f"Translate this {fmt} resource from {f.source_language} to {f.target_language}.\n"
@@ -177,8 +190,7 @@ def plan(profile: str) -> tuple[dict, dict[str, str], dict[str, CorpusFile]]:
         rng.shuffle(cells)
         for fmt, arm in cells:
             key = f"{name}__{fmt}__{arm}__{repeat}"
-            # The frozen pilot sent ICU text verbatim. Its hashes must remain reproducible.
-            text, resource = prompt(f, fmt, arm, verbatim_fluent=profile == "pilot")
+            text, resource = prompt(f, fmt, arm)
             prompts[key] = text
             tasks.append(
                 {
@@ -207,4 +219,6 @@ def plan(profile: str) -> tuple[dict, dict[str, str], dict[str, CorpusFile]]:
         "libraries": {pkg: version(pkg) for pkg in ("sacrebleu", "tiktoken", "PyYAML")},
         "tasks": tasks,
     }
+    manifest["spec_version"] = "1.2"
+    manifest["formats_sha256"] = digest(encode(read(FORMATS)))
     return manifest, prompts, docs

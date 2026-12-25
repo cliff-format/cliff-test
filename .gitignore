@@ -26,3 +26,5 @@ tests/benchmark/_bundle_sandbox/
 *.key
 .env
 .env.local
+/tools/sdk12/bin/
+/tools/sdk12/obj/

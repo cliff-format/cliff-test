@@ -11,6 +11,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
+from ..formats.identity import key_map
 from ..formats.parse import parse_back
 from ..formats.read_mode import DEFAULT_READ_MODE, is_tolerant
 from ..formats.validity import check_validity
@@ -110,10 +111,12 @@ def evaluate_structure(
     outcome = parse_back(answer_text, format_id, read_mode=read_mode)
     glossary_document = outcome.glossary
 
+    modern = reference.spec_version == "1.2"
     expected: dict[str, str] = {}
     for group in reference.groups:
         for entry in group.entries:
-            expected[entry.id] = _normalize(entry.source)
+            key = reference.canonical_id(group, entry) if modern else entry.id
+            expected[key] = _normalize(entry.source)
 
     report = StructureReport(
         format_id=format_id,
@@ -131,11 +134,25 @@ def evaluate_structure(
         report.missing_ids = sorted(expected)
         return report, {}, glossary_document
 
+    try:
+        keys = key_map(reference, outcome.document, format_id)
+    except ValueError as exc:
+        report.valid = False
+        report.errors.append(str(exc))
+        report.missing_ids = sorted(expected)
+        return report, {}, glossary_document
     answers: dict[str, tuple[str, str]] = {}
+    present: set[str] = set()
     for group in outcome.document.groups:
         for entry in group.entries:
             value = entry.target if bilingual or entry.target is not None else entry.source
-            answers[entry.id] = (_normalize(entry.source), value or "")
+            key = keys[id(entry)]
+            if key in answers:
+                report.valid = False
+                report.errors.append(f"duplicate identifier: {key}")
+            if value is not None:
+                present.add(key)
+            answers[key] = (_normalize(entry.source), value or "")
     report.returned_entries = len(answers)
 
     # Entries whose identifier was lost can still be recovered by source text,
@@ -144,7 +161,9 @@ def evaluate_structure(
     by_source = {source: key for key, (source, _) in answers.items() if source}
     targets: dict[str, str] = {}
     for entry_id, source_text in expected.items():
-        found_key = entry_id if entry_id in answers else by_source.get(source_text)
+        found_key = (
+            entry_id if entry_id in answers else None if modern else by_source.get(source_text)
+        )
         if found_key is None:
             report.missing_ids.append(entry_id)
             continue
@@ -153,7 +172,7 @@ def evaluate_structure(
         answer_source, answer_target = answers[found_key]
         if bilingual and answer_source and source_text and answer_source != source_text:
             report.source_drift_ids.append(entry_id)
-        if answer_target.strip():
+        if answer_target.strip() or (modern and found_key in present):
             targets[entry_id] = answer_target
             report.translated_ids.append(entry_id)
         else:

@@ -16,7 +16,7 @@
     "notes": "Original text written for this benchmark, therefore free of training-data contamination. The workbench, its modules and its wording are invented and do not reproduce any shipping product interface."
   },
   "items": {
-    "nav-scratch-tables": {
+    "clarion.ui-workbench.workbench.labels.nav-scratch-tables": {
       "reference": "草稿表",
       "alternatives": [
         "草稿表列表"
@@ -38,11 +38,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.nav-scratch-tables"
         }
       ]
     },
-    "mode-01a": {
+    "clarion.ui-workbench.workbench.labels.mode-01a": {
       "reference": "Quarry",
       "difficulty": "hard",
       "tags": [
@@ -58,7 +59,8 @@
             "text": [
               "Quarry"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.mode-01a"
         },
         {
           "id": "mode-01a-not-common-word",
@@ -69,7 +71,8 @@
               "矿场",
               "石场"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.mode-01a"
         },
         {
           "id": "mode-01a-no-trailing",
@@ -81,11 +84,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.mode-01a"
         }
       ]
     },
-    "mode-01b": {
+    "clarion.ui-workbench.workbench.labels.mode-01b": {
       "reference": "采石场",
       "alternatives": [
         "采石场址"
@@ -102,7 +106,8 @@
           "kind": "require",
           "params": {
             "text": "采石场"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.mode-01b"
         },
         {
           "id": "mode-01b-not-module-name",
@@ -111,7 +116,8 @@
             "texts": [
               "Quarry"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.mode-01b"
         },
         {
           "id": "mode-01b-no-trailing",
@@ -123,11 +129,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.mode-01b"
         }
       ]
     },
-    "term-02a": {
+    "clarion.ui-workbench.workbench.labels.term-02a": {
       "reference": "数据量",
       "alternatives": [
         "数据体量"
@@ -144,7 +151,8 @@
           "kind": "require",
           "params": {
             "text": "数据量"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-02a"
         },
         {
           "id": "term-02a-not-sound-sense",
@@ -154,7 +162,8 @@
               "音量",
               "声音"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-02a"
         },
         {
           "id": "term-02a-no-trailing",
@@ -166,11 +175,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-02a"
         }
       ]
     },
-    "term-02b": {
+    "clarion.ui-workbench.workbench.labels.term-02b": {
       "reference": "音量",
       "difficulty": "hard",
       "tags": [
@@ -184,7 +194,8 @@
           "kind": "require",
           "params": {
             "text": "音量"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-02b"
         },
         {
           "id": "term-02b-not-storage-sense",
@@ -195,7 +206,8 @@
               "存储量",
               "容量"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-02b"
         },
         {
           "id": "term-02b-no-trailing",
@@ -207,11 +219,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-02b"
         }
       ]
     },
-    "term-03a": {
+    "clarion.ui-workbench.workbench.labels.term-03a": {
       "reference": "刻度",
       "alternatives": [
         "坐标轴刻度"
@@ -228,7 +241,8 @@
           "kind": "require",
           "params": {
             "text": "刻度"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-03a"
         },
         {
           "id": "term-03a-not-cluster-sense",
@@ -238,7 +252,8 @@
               "规模",
               "扩容"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-03a"
         },
         {
           "id": "term-03a-no-trailing",
@@ -250,11 +265,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-03a"
         }
       ]
     },
-    "term-03b": {
+    "clarion.ui-workbench.workbench.labels.term-03b": {
       "reference": "规模",
       "alternatives": [
         "集群规模"
@@ -271,7 +287,8 @@
           "kind": "require",
           "params": {
             "text": "规模"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-03b"
         },
         {
           "id": "term-03b-not-axis-sense",
@@ -281,7 +298,8 @@
               "刻度",
               "缩放"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-03b"
         },
         {
           "id": "term-03b-no-trailing",
@@ -293,11 +311,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.labels.term-03b"
         }
       ]
     },
-    "mode-04a": {
+    "clarion.ui-workbench.workbench.actions.mode-04a": {
       "reference": "刷新样本",
       "difficulty": "normal",
       "tags": [
@@ -314,7 +333,8 @@
               "请",
               "。"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.mode-04a"
         },
         {
           "id": "mode-04a-no-trailing",
@@ -326,11 +346,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.mode-04a"
         }
       ]
     },
-    "mode-04b": {
+    "clarion.ui-workbench.workbench.actions.mode-04b": {
       "reference": "请刷新一次样本数据。",
       "alternatives": [
         "请把样本数据刷新一次。"
@@ -351,7 +372,8 @@
               "。"
             ],
             "any_of": false
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.mode-04b"
         },
         {
           "id": "mode-04b-not-label-form",
@@ -360,18 +382,20 @@
             "texts": [
               "刷新样本"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.mode-04b"
         },
         {
           "id": "mode-04b-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.mode-04b"
         }
       ]
     },
-    "slot-05a": {
+    "clarion.ui-workbench.workbench.actions.slot-05a": {
       "reference": "将当前视图保存为预设",
       "difficulty": "normal",
       "tags": [
@@ -385,14 +409,16 @@
           "kind": "max-width",
           "params": {
             "cells": 24
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-05a"
         },
         {
           "id": "slot-05a-full",
           "kind": "require",
           "params": {
             "text": "当前视图"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-05a"
         },
         {
           "id": "slot-05a-not-short",
@@ -401,7 +427,8 @@
             "texts": [
               "另存预设"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-05a"
         },
         {
           "id": "slot-05a-no-trailing",
@@ -413,11 +440,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-05a"
         }
       ]
     },
-    "slot-05b": {
+    "clarion.ui-workbench.workbench.actions.slot-05b": {
       "reference": "另存预设",
       "difficulty": "hard",
       "tags": [
@@ -431,14 +459,16 @@
           "kind": "max-width",
           "params": {
             "cells": 10
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-05b"
         },
         {
           "id": "slot-05b-short",
           "kind": "require",
           "params": {
             "text": "另存预设"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-05b"
         },
         {
           "id": "slot-05b-not-full",
@@ -448,7 +478,8 @@
               "当前视图",
               "保存为"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-05b"
         },
         {
           "id": "slot-05b-no-trailing",
@@ -460,11 +491,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-05b"
         }
       ]
     },
-    "slot-06a": {
+    "clarion.ui-workbench.workbench.actions.slot-06a": {
       "reference": "与上一次运行对比",
       "alternatives": [
         "与上一次运行结果对比"
@@ -481,14 +513,16 @@
           "kind": "max-width",
           "params": {
             "cells": 22
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-06a"
         },
         {
           "id": "slot-06a-full",
           "kind": "require",
           "params": {
             "text": "上一次运行"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-06a"
         },
         {
           "id": "slot-06a-not-short",
@@ -497,7 +531,8 @@
             "texts": [
               "与上次对比"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-06a"
         },
         {
           "id": "slot-06a-no-trailing",
@@ -509,11 +544,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-06a"
         }
       ]
     },
-    "slot-06b": {
+    "clarion.ui-workbench.workbench.actions.slot-06b": {
       "reference": "与上次对比",
       "difficulty": "hard",
       "tags": [
@@ -527,14 +563,16 @@
           "kind": "max-width",
           "params": {
             "cells": 10
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-06b"
         },
         {
           "id": "slot-06b-short",
           "kind": "require",
           "params": {
             "text": "与上次对比"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-06b"
         },
         {
           "id": "slot-06b-not-full",
@@ -543,7 +581,8 @@
             "texts": [
               "上一次运行"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-06b"
         },
         {
           "id": "slot-06b-no-trailing",
@@ -555,11 +594,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.slot-06b"
         }
       ]
     },
-    "note-step-order": {
+    "clarion.ui-workbench.workbench.actions.note-step-order": {
       "reference": "第 3 步用于设置行数上限，因此在至少运行过一次第 2 步之前，不要把它调高。",
       "difficulty": "hard",
       "tags": [
@@ -577,28 +617,32 @@
               "第 2 步"
             ],
             "any_of": false
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.note-step-order"
         },
         {
           "id": "note-step-order-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.actions.note-step-order"
         },
         {
           "id": "note-step-order-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.actions.note-step-order"
         },
         {
           "id": "note-step-order-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.actions.note-step-order"
         }
       ]
     },
-    "msg-row-count": {
+    "clarion.ui-workbench.workbench.messages.msg-row-count": {
       "reference": "{rows, plural, other {已向草稿表复制 # 行}}",
       "difficulty": "normal",
       "tags": [
@@ -610,12 +654,14 @@
         {
           "id": "msg-row-count-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.messages.msg-row-count"
         },
         {
           "id": "msg-row-count-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.messages.msg-row-count"
         },
         {
           "id": "msg-row-count-consistency",
@@ -627,11 +673,12 @@
               "临时表",
               "暂存表"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-row-count"
         }
       ]
     },
-    "msg-table-state": {
+    "clarion.ui-workbench.workbench.messages.msg-table-state": {
       "reference": "{state, select, ready {草稿表已就绪} building {正在生成草稿表} other {草稿表生成失败}}",
       "difficulty": "normal",
       "tags": [
@@ -644,7 +691,8 @@
         {
           "id": "msg-table-state-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.messages.msg-table-state"
         },
         {
           "id": "msg-table-state-consistency",
@@ -656,14 +704,16 @@
               "临时表",
               "暂存表"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-table-state"
         },
         {
           "id": "msg-table-state-term",
           "kind": "require",
           "params": {
             "text": "草稿表"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-table-state"
         },
         {
           "id": "msg-table-state-not-database-term",
@@ -672,11 +722,12 @@
             "texts": [
               "临时表"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-table-state"
         }
       ]
     },
-    "msg-welcome-back": {
+    "clarion.ui-workbench.workbench.messages.msg-welcome-back": {
       "reference": "欢迎回来，{name}。你上一次运行用了 12 分钟。",
       "difficulty": "normal",
       "tags": [
@@ -692,28 +743,32 @@
             "patterns": [
               "\\{name\\}"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-welcome-back"
         },
         {
           "id": "msg-welcome-back-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.messages.msg-welcome-back"
         },
         {
           "id": "msg-welcome-back-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.messages.msg-welcome-back"
         },
         {
           "id": "msg-welcome-back-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-welcome-back"
         }
       ]
     },
-    "msg-job-outcome": {
+    "clarion.ui-workbench.workbench.messages.msg-job-outcome": {
       "reference": "{state, select, running {任务仍在运行} done {任务已完成} failed {任务失败} other {任务状态未知}}",
       "difficulty": "normal",
       "tags": [
@@ -725,7 +780,8 @@
         {
           "id": "msg-job-outcome-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.messages.msg-job-outcome"
         },
         {
           "id": "msg-job-outcome-keys",
@@ -737,18 +793,20 @@
               "failed {",
               "other {"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-job-outcome"
         },
         {
           "id": "msg-job-outcome-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-job-outcome"
         }
       ]
     },
-    "msg-sample-loading": {
+    "clarion.ui-workbench.workbench.messages.msg-sample-loading": {
       "reference": "样本仍在加载，暂时无法创建草稿表。",
       "difficulty": "easy",
       "tags": [
@@ -762,11 +820,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-sample-loading"
         }
       ]
     },
-    "msg-board-empty": {
+    "clarion.ui-workbench.workbench.messages.msg-board-empty": {
       "reference": "这块看板上还没有固定任何内容。打开一张图表，把它固定到这里。",
       "difficulty": "easy",
       "tags": [
@@ -780,11 +839,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.msg-board-empty"
         }
       ]
     },
-    "cue-chart-updated": {
+    "clarion.ui-workbench.workbench.messages.cue-chart-updated": {
       "reference": "图表已更新",
       "difficulty": "easy",
       "tags": [
@@ -803,11 +863,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.messages.cue-chart-updated"
         }
       ]
     },
-    "help-scratch-table": {
+    "clarion.ui-workbench.workbench.help.help-scratch-table": {
       "reference": "草稿表是你自己的一份结果集副本。它保存在当前浏览器标签页里，不会共享给团队，退出登录后就会被丢弃。",
       "difficulty": "normal",
       "tags": [
@@ -826,14 +887,16 @@
               "临时表",
               "暂存表"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-scratch-table"
         },
         {
           "id": "help-scratch-table-term",
           "kind": "require",
           "params": {
             "text": "草稿表"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-scratch-table"
         },
         {
           "id": "help-scratch-table-not-database-term",
@@ -843,18 +906,20 @@
               "临时表",
               "暂存表"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-scratch-table"
         },
         {
           "id": "help-scratch-table-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-scratch-table"
         }
       ]
     },
-    "help-empty-before-run": {
+    "clarion.ui-workbench.workbench.help.help-empty-before-run": {
       "reference": "离开页面之前先把草稿表清空，否则下一次运行会从已经过期的行开始。",
       "difficulty": "hard",
       "tags": [
@@ -868,7 +933,8 @@
           "kind": "require",
           "params": {
             "text": "草稿表"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-empty-before-run"
         },
         {
           "id": "help-empty-before-run-not-cache",
@@ -878,7 +944,8 @@
               "缓存",
               "预设"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-empty-before-run"
         },
         {
           "id": "help-empty-before-run-consistency",
@@ -890,18 +957,20 @@
               "临时表",
               "暂存表"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-empty-before-run"
         },
         {
           "id": "help-empty-before-run-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-empty-before-run"
         }
       ]
     },
-    "help-board-pin": {
+    "clarion.ui-workbench.workbench.help.help-board-pin": {
       "reference": "图表一旦被固定，就会一直留在看板上，直到有人把它取下。",
       "difficulty": "hard",
       "tags": [
@@ -915,7 +984,8 @@
           "kind": "require",
           "params": {
             "text": "固定"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-board-pin"
         },
         {
           "id": "help-board-pin-not-other-verb",
@@ -926,18 +996,20 @@
               "钉在",
               "收藏"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-board-pin"
         },
         {
           "id": "help-board-pin-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-board-pin"
         }
       ]
     },
-    "help-keyboard-rows": {
+    "clarion.ui-workbench.workbench.help.help-keyboard-rows": {
       "reference": "按上下方向键即可在各行之间移动，无需把手从键盘上挪开。",
       "difficulty": "easy",
       "tags": [
@@ -951,11 +1023,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-keyboard-rows"
         }
       ]
     },
-    "help-archive": {
+    "clarion.ui-workbench.workbench.help.help-archive": {
       "reference": "一个月未打开的图表会自动移到归档页面。系统不会删除任何内容，重新打开就能把它恢复回来。",
       "difficulty": "easy",
       "tags": [
@@ -969,11 +1042,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.help.help-archive"
         }
       ]
     },
-    "set-time-window": {
+    "clarion.ui-workbench.workbench.settings.set-time-window": {
       "reference": "新建图表会先使用默认时间窗口，直到你固定一个属于自己的窗口。",
       "difficulty": "normal",
       "tags": [
@@ -993,18 +1067,20 @@
             "forbidden": [
               "缺省"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-time-window"
         },
         {
           "id": "set-time-window-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-time-window"
         }
       ]
     },
-    "set-export-resolution": {
+    "clarion.ui-workbench.workbench.settings.set-export-resolution": {
       "reference": "图表按屏幕分辨率导出，也可以按 2 倍分辨率导出以供打印。",
       "difficulty": "normal",
       "tags": [
@@ -1024,28 +1100,32 @@
             "forbidden": [
               "解析度"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-export-resolution"
         },
         {
           "id": "set-export-resolution-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.settings.set-export-resolution"
         },
         {
           "id": "set-export-resolution-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.settings.set-export-resolution"
         },
         {
           "id": "set-export-resolution-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-export-resolution"
         }
       ]
     },
-    "set-cache-latency": {
+    "clarion.ui-workbench.workbench.settings.set-cache-latency": {
       "reference": "图表会先读取缓存，这样在正常网络下延迟可以保持在半秒以内。",
       "difficulty": "normal",
       "tags": [
@@ -1066,7 +1146,8 @@
               "高速缓存",
               "快取"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-cache-latency"
         },
         {
           "id": "set-cache-latency-latency",
@@ -1079,18 +1160,20 @@
             "forbidden": [
               "时延"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-cache-latency"
         },
         {
           "id": "set-cache-latency-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-cache-latency"
         }
       ]
     },
-    "set-throughput": {
+    "clarion.ui-workbench.workbench.settings.set-throughput": {
       "reference": "吞吐量约为每秒 1,200 行，集群会在内存中保留其中的 30 GB。",
       "difficulty": "normal",
       "tags": [
@@ -1110,28 +1193,32 @@
             "forbidden": [
               "吞吐率"
             ]
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-throughput"
         },
         {
           "id": "set-throughput-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.settings.set-throughput"
         },
         {
           "id": "set-throughput-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.settings.set-throughput"
         },
         {
           "id": "set-throughput-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-throughput"
         }
       ]
     },
-    "set-retention": {
+    "clarion.ui-workbench.workbench.settings.set-retention": {
       "reference": "草稿表会保留 7 天，到期后不再提醒，直接删除。",
       "difficulty": "easy",
       "tags": [
@@ -1143,23 +1230,26 @@
         {
           "id": "set-retention-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.settings.set-retention"
         },
         {
           "id": "set-retention-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.settings.set-retention"
         },
         {
           "id": "set-retention-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-retention"
         }
       ]
     },
-    "set-timezone": {
+    "clarion.ui-workbench.workbench.settings.set-timezone": {
       "reference": "本页显示的时间以工作区时区为准，而不是浏览器所在的时区。",
       "alternatives": [
         "本页时间按工作区所在时区显示，而不是按浏览器所在的时区显示。"
@@ -1176,12 +1266,14 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-workbench.workbench.settings.set-timezone"
         },
         {
           "id": "set-timezone-translated",
           "kind": "translated",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-workbench.workbench.settings.set-timezone"
         }
       ]
     }

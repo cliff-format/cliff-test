@@ -67,7 +67,7 @@ def unwrap(text: str) -> tuple[str, bool]:
     return stripped, False
 
 
-_CLIFF_HEADER_RE = re.compile(r"^[ \t]*CLIFF[ \t]+1\.[0-9]+[ \t]*$", re.MULTILINE)
+_CLIFF_HEADER_RE = re.compile(r"^[ \t]*CLIFF[ \t]+1\.[0-9]+[ \t]*[,;]?[ \t]*\r?$", re.MULTILINE)
 
 
 def split_cliff_documents(text: str) -> list[str]:
@@ -78,9 +78,8 @@ def split_cliff_documents(text: str) -> list[str]:
     requires it to be the first non-blank, non-comment line of every document
     section: the pattern matches the whole line and only a version line, so the
     licence comment block an imported corpus carries ("... CLIFF 1.1 ..." in
-    prose) can never be mistaken for a document start. Both 1.0 and 1.1 are
-    recognised, because a 1.1 implementation accepts either version line
-    (specification 6).
+    prose) can never be mistaken for a document start. The parser checks each
+    declared version independently.
     """
     starts = [match.start() for match in _CLIFF_HEADER_RE.finditer(text)]
     if len(starts) <= 1:
@@ -131,6 +130,10 @@ def parse_back(text: str, format_id: str, *, read_mode: str = DEFAULT_READ_MODE)
             documents = []
             for part in parts:
                 document = cliff_format.parse(part, tolerant=tolerant)
+                if document.spec_version == "1.2":
+                    conflicts = [i for i in cliff_format.validate_document(document) if i.conflict]
+                    if conflicts:
+                        raise ValueError("; ".join(i.message for i in conflicts))
                 repairs += len(document.corrections)
                 documents.append(document)
             translations = [
@@ -191,7 +194,12 @@ def entry_index(document: CliffDocument) -> dict[str, tuple[str, object]]:
     index: dict[str, tuple[str, object]] = {}
     for group in document.groups:
         for entry in group.entries:
-            index[entry.id] = (group.path, entry)
+            key = (
+                document.canonical_id(group, entry) if document.spec_version == "1.2" else entry.id
+            )
+            if key in index:
+                raise ValueError(f"ambiguous entry {key}")
+            index[key] = (group.path, entry)
     return index
 
 
@@ -208,5 +216,12 @@ def extract_targets(document: CliffDocument) -> dict[str, str]:
         for entry in group.entries:
             value = entry.target if entry.target is not None else entry.source
             if value is not None:
-                targets[entry.id] = value
+                key = (
+                    document.canonical_id(group, entry)
+                    if document.spec_version == "1.2"
+                    else entry.id
+                )
+                if key in targets:
+                    raise ValueError(f"ambiguous entry {key}")
+                targets[key] = value
     return targets

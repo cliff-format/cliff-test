@@ -23,8 +23,8 @@ protocol or corpus revision.
 
 ## Add a conformance test
 
-1. Identify the rule in the [CLIFF 1.1 specification](https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.1.0.md)
-   or its [grammar](https://github.com/cliff-format/cliff/blob/main/spec/abnf/cliff-1.1.abnf).
+1. Identify the rule in the [CLIFF 1.2 specification](https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.2.0.md)
+   or its [grammar](https://github.com/cliff-format/cliff/blob/main/spec/abnf/cliff-1.2.abnf).
 2. Add a minimal example to the appropriate [fixture directory](tests/fixtures/).
    Include the expected diagnostic and line in [the negative fixture manifest](configs/invalid-v2.json)
    for each invalid example.
@@ -43,7 +43,7 @@ protocol or corpus revision.
 Treat the [style guide](https://github.com/cliff-format/cliff/blob/main/style/README.md)
 as advisory. An identifier can use letters, digits, underscores, and hyphens.
 Preserve spelling and case. A single trailing comma or semicolon is valid in
-CLIFF 1.1. A second terminator is a syntax error. Use the
+CLIFF 1.2. A second terminator is a syntax error. Use the
 [reference lists](https://github.com/cliff-format/cliff/tree/main/references)
 for emotion and status tags.
 
@@ -54,7 +54,7 @@ expose lost or altered text. Keep scoring changes separate from changes to
 the measured inputs. For external data, review the
 [data card](docs/external-data.md) before downloading or sharing any material.
 
-Add reference translations to [the quality fixtures](tests/quality/) and
+Add reference translations to [the core corpus](datasets/clarion-core/) and
 deterministic edits to [the edit tasks](tests/edit-robustness/tasks.json).
 Keep failed examples in the denominator.
 

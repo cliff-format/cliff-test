@@ -1,0 +1,115 @@
+CLIFF 1.2
+namespace: studio
+clan: hud
+source-language: en-US
+target-language: zh-CN
+version: "2.7.0"
+format: mf2
+title: "HUD and scripting help"
+standard: "Keep literal } in code examples."
+
+[account]
+context: "Player profile."
+type: label
+
+<greeting>
+source: "Welcome, {$name}!"
+target: "欢迎，{$name}！"
+status: translated
+
+<ready>
+source: "Ready"
+status: initial
+
+[inventory]
+format: mf1
+type: label
+
+<days>
+source: "{n, plural, one {# day} other {# days}}"
+target: "{n} 天"
+status: reviewed
+
+<balance>
+format: mf1
+source: "Balance: {amount, number}"
+target: "余额：{amount, number}"
+status: translated
+
+<shortcut>
+format: plain
+source: "Press } to continue"
+target: "按 } 继续"
+status: final
+max-width: 10
+
+[inventory.details]
+format:: mf2
+type:: description
+
+<points>
+source: ".input {$n :number}\n.match $n\none {{One point}}\n* {{{$n} points}}"
+target: ".input {$n :number}\n.match $n\n* {{{$n} 分}}"
+status: translated
+
+[ui]
+format: mf1
+context: "Menu buttons."
+type: label
+emotion: [objective]
+max-width: 12
+
+[ui.shop.actions]
+
+<buy>
+source: "Buy"
+target: "购买"
+status: translated
+
+[ui.shop.dialog]
+context:: "The merchant speaks."
+type:: dialogue
+emotion::
+max-width::
+
+<welcome>
+source: "Welcome, {name}!"
+target: "欢迎，{name}！"
+status: translated
+context: "First meeting."
+
+[ui.shop.dialog.help]
+format::
+context::
+type::
+
+<syntax>
+source: "Type { to begin."
+type: prompt
+status: initial
+
+[help]
+format: plain
+type: description
+
+<code>
+source: "if (hp < 1) {\n  respawn();"
+target: "if (hp < 1) {\n  respawn();"
+status: final
+context: "Incomplete example. Keep the opening {."
+
+<json>
+source: "{\"name\":\"Alice\"}"
+target: "{\"name\":\"Alice\"}"
+status: final
+
+<path>
+source: "C:\\Users\\{name}\\Documents"
+target: "C:\\Users\\{name}\\Documents"
+status: translated
+
+<silence>
+source: "No audio"
+target: ""
+status: translated
+context: "Intentional silence."

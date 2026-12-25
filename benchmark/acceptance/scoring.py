@@ -14,6 +14,7 @@ from sacrebleu.metrics import CHRF
 
 from ..corpus.model import CorpusFile
 from ..formats.arms import project
+from ..formats.identity import key_map
 from ..formats.parse import parse_back
 from ..formats.registry import get_format
 from ..formats.render import render_document
@@ -69,9 +70,7 @@ def _shape(text: str, fmt: str) -> Any:
     raise ValueError(f"unsupported format {fmt}")
 
 
-def delivery(
-    f: CorpusFile, fmt: str, answer: str, *, verbatim_fluent: bool = False
-) -> tuple[dict[str, str], list[str]]:
+def delivery(f: CorpusFile, fmt: str, answer: str) -> tuple[dict[str, str], list[str]]:
     """Extract exact targets. Reject lossy imports and unrequested structural edits."""
     if not answer.strip():
         return {}, ["empty"]
@@ -96,12 +95,16 @@ def delivery(
     ):
         return {}, ["unreadable-or-extra-document"]
     expected = f.sources()
+    try:
+        ids = key_map(f.document, parsed.document, fmt)
+    except ValueError:
+        return {}, ["version-changed"]
     targets: dict[str, str] = {}
     seen: set[str] = set()
     issues = []
     for group in parsed.document.groups:
         for entry in group.entries:
-            key = entry.id
+            key = ids[id(entry)]
             if key in seen:
                 issues.append(f"duplicate:{key}")
             seen.add(key)
@@ -119,16 +122,16 @@ def delivery(
         comparison = project(f.document, "bare")
         for group in comparison.groups:
             for entry in group.entries:
-                entry.target = targets[entry.id]
-        rendered = render_document(comparison, fmt, arm="bare", verbatim_fluent=verbatim_fluent)
+                entry.target = targets[f.entry_key(group, entry)]
+        rendered = render_document(comparison, fmt, arm="bare")
         if shape != _shape(rendered, fmt):
             issues.append("resource-structure-changed")
     return targets, issues
 
 
-def score(f: CorpusFile, task: dict, record: dict, *, verbatim_fluent: bool = False) -> dict:
+def score(f: CorpusFile, task: dict, record: dict) -> dict:
     """Score the returned resource and the entire attempt separately."""
-    targets, issues = delivery(f, task["format"], record["answer"], verbatim_fluent=verbatim_fluent)
+    targets, issues = delivery(f, task["format"], record["answer"])
     usable = not issues and not record["error"]
     refs, sources = f.references(), f.sources()
     metric = CHRF(word_order=2)

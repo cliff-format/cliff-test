@@ -1,0 +1,36 @@
+{
+  "ui-console": [
+    "stream-summary",
+    "welcome-back",
+    "workspace-count"
+  ],
+  "ui-workbench": [
+    "msg-row-count",
+    "msg-table-state",
+    "msg-welcome-back",
+    "msg-job-outcome"
+  ],
+  "news-social": [
+    "news-09",
+    "news-10"
+  ],
+  "legal-privacy": [
+    "portal-request-count",
+    "portal-answer-channel"
+  ],
+  "legal-terms": [
+    "privacy-operator",
+    "retention-period"
+  ],
+  "game-quest": [
+    "objective-count-crates",
+    "system-welcome-runner",
+    "system-quest-state"
+  ],
+  "game-shard": [
+    "combat-log-damage",
+    "faction-claim",
+    "hit-taken",
+    "welcome-name"
+  ]
+}
