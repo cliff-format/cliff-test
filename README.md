@@ -33,6 +33,27 @@ The equivalent Make target is `make check`. Neither command launches a translati
 | Inspect the full budget without collecting | `python -m clarion accept plan --profile full` |
 | Prepare independent bilingual review | `python -m clarion accept blind --run benchmark/luna-low-2026-12-25 --out results/reviewer-a` |
 
+## Audit real text without a model
+
+The [external comparison](benchmark/external-v1/report.md) covers 28,437 records
+from ten sources. Of 4,560 packets, 3,854 passed all applicable checks across
+ten formats. CLIFF rejected two packets with unmatched braces. Fluent and Android
+also lost packets. See the [data card and usage conditions](docs/external-zh.md)
+before fetching third-party text. The comparison includes source-only material,
+sense annotations, terminology and parallel texts. It measures structural
+behavior and estimated usage. Translation quality remains unmeasured on this set.
+
+~~~sh
+python -m clarion accept external fetch
+python -m clarion accept external verify
+~~~
+
+After installation with the dev extra, only the fetch step needs network access.
+Verification replays the complete comparison against the public aggregate files.
+Add `--require-clean` to fail on any loss, including the known failures.
+Keep raw inputs and generated details local. The external corpus is isolated
+from the model collection command and the frozen pilot.
+
 ## What the pilot established
 
 We asked GPT-5.6 Luna at low effort through Codex CLI to translate an English UI

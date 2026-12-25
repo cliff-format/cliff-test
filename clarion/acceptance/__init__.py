@@ -9,6 +9,12 @@ from pathlib import Path
 def add_commands(parser: argparse.ArgumentParser) -> None:
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("check", help="offline conformance, editing and comparison checks")
+    external = commands.add_parser("external", help="audit pinned public corpora locally")
+    external.add_argument("operation", choices=("fetch", "run", "verify"))
+    external.add_argument("--cache", type=Path)
+    external.add_argument("--out", type=Path, help="new local directory for run or verify")
+    external.add_argument("--jobs", type=int, choices=range(1, 9), default=4)
+    external.add_argument("--require-clean", action="store_true", help="fail on any loss")
     for name in ("plan", "collect"):
         command = commands.add_parser(name)
         command.add_argument("--profile", choices=("pilot", "full"), default="pilot")
@@ -27,6 +33,10 @@ def add_commands(parser: argparse.ArgumentParser) -> None:
 
 def run(args: argparse.Namespace) -> int:
     try:
+        if args.action == "external":
+            from .external_report import command
+
+            return command(args)
         if args.action == "check":
             from .gate import check
 

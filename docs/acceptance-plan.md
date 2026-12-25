@@ -53,3 +53,18 @@ implementation details were completed during and after collection. This
 is an internal project record without independent public registration.
 For a confirmatory study, freeze the entire release and a new held-out
 corpus before collecting. Never rerun the pilot to improve a score.
+
+## External corpus follow-up
+
+The maintainer approved public data discovery, local checks and usage estimates.
+Additional Luna calls require a new decision. Keep the frozen pilot unchanged.
+
+- [x] Pin and verify 20 upstream files, with no third-party text committed.
+- [x] Replay the [ten-domain offline audit](../benchmark/external-v1/report.md)
+  from a second download. Include all failures and estimate both prompt arms.
+- [x] Identify duplicate sources and verse excerpts that overlap complete poems.
+- [ ] Resolve the known representation failures and audit candidate references.
+- [ ] Arrange permissions, independent review and a separate held-out sample.
+
+The [external data card](external-zh.md) describes the packet boundaries,
+reference levels, follow-up design and the limits of this exploratory measurement.

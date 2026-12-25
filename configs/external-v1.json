@@ -1,0 +1,124 @@
+{
+  "version": "external/1",
+  "assets": {
+    "PoetMT-all_poems_tang.jsonl": {
+      "url": "https://raw.githubusercontent.com/andongBlue/PoetMT/2008460f5cc400dadb6ee2465d1313b6ac766ae7/all_poems/tang.jsonl",
+      "bytes": 396432,
+      "sha256": "fa45583d45a249b80e38cad4fe212df3daedac918c1e335aaa77456d52e88c32",
+      "blob": "https://api.github.com/repos/andongBlue/PoetMT/git/blobs/20d9d4b65af5dbdc23e8c73734e3c432e8dbfd5c"
+    },
+    "PoetMT-all_poems_song.jsonl": {
+      "url": "https://raw.githubusercontent.com/andongBlue/PoetMT/2008460f5cc400dadb6ee2465d1313b6ac766ae7/all_poems/song.jsonl",
+      "bytes": 297257,
+      "sha256": "c04c0675d9efe39ceb2ad7233305059366a299ca3319ac50f746426d3197bc96",
+      "blob": "https://api.github.com/repos/andongBlue/PoetMT/git/blobs/362baf3cde2dd704f105c05d09bc1451310c2e70"
+    },
+    "PoetMT-all_poems_yuan.jsonl": {
+      "url": "https://raw.githubusercontent.com/andongBlue/PoetMT/2008460f5cc400dadb6ee2465d1313b6ac766ae7/all_poems/yuan.jsonl",
+      "bytes": 321763,
+      "sha256": "867d04f59c8f47ee7b308e42a623a9a9f4229f0afc9e18e4ce5279c35b0dc292",
+      "blob": "https://api.github.com/repos/andongBlue/PoetMT/git/blobs/f1a7546e675cd68cef5991ab171d84e862f41f0f"
+    },
+    "CCPM-valid.jsonl": {
+      "url": "https://raw.githubusercontent.com/THUNLP-AIPoet/CCPM/e7db1a0dc1ac1ffdd0ec91f74793c29ae9c8efa5/valid.jsonl",
+      "bytes": 521425,
+      "sha256": "65e686c64b77635832e826d68b0d78300752c8c4d7fe7a830ddb0a6ae85bf784",
+      "blob": "https://api.github.com/repos/THUNLP-AIPoet/CCPM/git/blobs/a12d69df546a740a0e0ad19aa0c30189026f2bb4"
+    },
+    "earth-online-guide-data_ddj.json": {
+      "url": "https://raw.githubusercontent.com/Lyrapower/earth-online-guide/4c9ae56fd06af7f4f6f165ac4047c6550a76c30f/data/ddj.json",
+      "bytes": 89944,
+      "sha256": "5082c3c53a14afd66064519dcfa6b64163c264e0d14c684046745f1172108deb",
+      "blob": "https://api.github.com/repos/Lyrapower/earth-online-guide/git/blobs/f40737876520d2b948cf3cd22185888bf39dbc6d"
+    },
+    "earth-online-guide-data_zz.json": {
+      "url": "https://raw.githubusercontent.com/Lyrapower/earth-online-guide/4c9ae56fd06af7f4f6f165ac4047c6550a76c30f/data/zz.json",
+      "bytes": 845577,
+      "sha256": "8077c77b9a4c84fce6d9edf75bc642a719cac1deb03c9fc8e792768bc04d178e",
+      "blob": "https://api.github.com/repos/Lyrapower/earth-online-guide/git/blobs/24232afaf865709f04f4f6dfa8b2cb3423a858ff"
+    },
+    "earth-online-guide-data_sunzi.json": {
+      "url": "https://raw.githubusercontent.com/Lyrapower/earth-online-guide/4c9ae56fd06af7f4f6f165ac4047c6550a76c30f/data/sunzi.json",
+      "bytes": 86415,
+      "sha256": "41e7d6346bd1986ce43c9f78a7aba63d33cf06ab0931b59841bb9a89397c425d",
+      "blob": "https://api.github.com/repos/Lyrapower/earth-online-guide/git/blobs/69a7783c2bba5baecb7bbea4e2f0f2d0833795dd"
+    },
+    "Artificial-Intelligence-Terminology-Database-data_All.md": {
+      "url": "https://raw.githubusercontent.com/jiqizhixin/Artificial-Intelligence-Terminology-Database/d4ec80fd9cbca95e77da47c91aaba8c9b6797620/data/All.md",
+      "bytes": 184238,
+      "sha256": "e9e5323058a818c113771b051adc80c23d292871d64459b30f46b079db0ee6ad",
+      "blob": "https://api.github.com/repos/jiqizhixin/Artificial-Intelligence-Terminology-Database/git/blobs/0bb891140131c0fac89c9e227a5795923ee59034"
+    },
+    "ParaMed-data_nejm-open-access.tar.gz": {
+      "url": "https://raw.githubusercontent.com/boxiangliu/ParaMed/08484488f4829bf144303a2e348c79e4e2ae5f71/data/nejm-open-access.tar.gz",
+      "bytes": 6760572,
+      "sha256": "f644e5815a694b07aa597f105fdab494a6f946b1abf4253445bd42c128583a4f",
+      "blob": "https://api.github.com/repos/boxiangliu/ParaMed/git/blobs/789a0f270132ad67bfbe31160e584c3dbb5d6784"
+    },
+    "CSL-benchmark_ts_test.tsv": {
+      "url": "https://raw.githubusercontent.com/ydli-ai/CSL/0f1ac0626d584cd3c72f8be26d329eb4f967cfd0/benchmark/ts/test.tsv",
+      "bytes": 620191,
+      "sha256": "51900a71a26193525e98fa4e65c0e78ea4ca0b84cd1f0da0de0690ffdb85791d",
+      "blob": "https://api.github.com/repos/ydli-ai/CSL/git/blobs/bb2101d766358b532f81b10876ed51d714144fbc"
+    },
+    "XDailyDialog-data_en_test_human.txt": {
+      "url": "https://raw.githubusercontent.com/liuzeming01/XDailyDialog/6e7ecf54c9f169215b4b8c18995c7aac74117127/data/en_test_human.txt",
+      "bytes": 575814,
+      "sha256": "f5f74a02996ecc69f68ca9f3fdc07bb463f10b4b737e397bb66dca673d000bdf",
+      "blob": "https://api.github.com/repos/liuzeming01/XDailyDialog/git/blobs/3749d726c378c4996760b012c0144220edef1b41"
+    },
+    "XDailyDialog-data_zh_test_human.txt": {
+      "url": "https://raw.githubusercontent.com/liuzeming01/XDailyDialog/6e7ecf54c9f169215b4b8c18995c7aac74117127/data/zh_test_human.txt",
+      "bytes": 500207,
+      "sha256": "fed29ef0cac938c4825dcdf7948c7cbedbc2233af88df422beb037b3d38a6579",
+      "blob": "https://api.github.com/repos/liuzeming01/XDailyDialog/git/blobs/8f9475866528e1fba2712adee0be41a10d060382"
+    },
+    "CPCC-BMELD_data_test_sent_emo.csv": {
+      "url": "https://raw.githubusercontent.com/XL2248/CPCC/34c9d87e877539e182e76e4d36f5a342dead2670/BMELD_data/test_sent_emo.csv",
+      "bytes": 363521,
+      "sha256": "289316020ebacdb6fec3e177975e569ef60068a244e8094ef569ada4cde544a9",
+      "blob": "https://api.github.com/repos/XL2248/CPCC/git/blobs/6026eed7a3002be2245b81c60dfe80885b56452d"
+    },
+    "wesnoth-po_wesnoth-did_zh_CN.po": {
+      "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-did/zh_CN.po",
+      "bytes": 312886,
+      "sha256": "8f0b91067cc1579affd5cf62effb62d0bd31f0e5688c795582660546337bb809",
+      "blob": "https://api.github.com/repos/wesnoth/wesnoth/git/blobs/8ad68675bcd0aeb432ee54c340c9ccb330ae6c14"
+    },
+    "wesnoth-po_wesnoth-ei_zh_CN.po": {
+      "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-ei/zh_CN.po",
+      "bytes": 587499,
+      "sha256": "91ad27c096e4824271e08dae00b868ddf84751387db9fd74888b2ef421dfffe2",
+      "blob": "https://api.github.com/repos/wesnoth/wesnoth/git/blobs/ee252b230c6e5fd5d07e8117ea058107f675b2aa"
+    },
+    "wesnoth-po_wesnoth-httt_zh_CN.po": {
+      "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-httt/zh_CN.po",
+      "bytes": 422529,
+      "sha256": "33bbb0ffdbb00e65fdcc29e9f8b6f38710178b0aca74e830742a61e6f23cf9c3",
+      "blob": "https://api.github.com/repos/wesnoth/wesnoth/git/blobs/e648e885829ae8ae0fd233aa66c3dfb2cc94f5d9"
+    },
+    "wesnoth-po_wesnoth-low_zh_CN.po": {
+      "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-low/zh_CN.po",
+      "bytes": 218715,
+      "sha256": "d2f9e3707f586b73f8734bc56e3fda026a1cd6e4d70679dc66908d611fe93f32",
+      "blob": "https://api.github.com/repos/wesnoth/wesnoth/git/blobs/e3896d29a748e0ca779c8cdcae01677a7a9abee3"
+    },
+    "wesnoth-po_wesnoth-nr_zh_CN.po": {
+      "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-nr/zh_CN.po",
+      "bytes": 378572,
+      "sha256": "2ad47aa906188a7d5e7895fb563ded46a21c2a72a4fd3be4c7ba31f4f444b0a9",
+      "blob": "https://api.github.com/repos/wesnoth/wesnoth/git/blobs/55a394a8904939cecad7bc85920c11b61c729b50"
+    },
+    "wesnoth-po_wesnoth-utbs_zh_CN.po": {
+      "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-utbs/zh_CN.po",
+      "bytes": 847614,
+      "sha256": "d9ffefd66f1033094f3174d37417ee4391170c5c812b419cb93cc8a04d5072b3",
+      "blob": "https://api.github.com/repos/wesnoth/wesnoth/git/blobs/7100959b8c38838d3125b182ae1a42e269dab1c2"
+    },
+    "meme-fixed.jsonl": {
+      "url": "https://huggingface.co/datasets/IndexTeam/Meme-Translation-Bench/resolve/8828b965c76bf1e3b4dd840e26d576443cc812b1/data/test.jsonl",
+      "bytes": 6949488,
+      "sha256": "9e505e97cca4a20efc83030eb2b05de2d42ec1dd2384409094091689ed982466"
+    }
+  }
+}

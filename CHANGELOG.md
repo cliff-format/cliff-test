@@ -4,6 +4,9 @@ cliff-test is versioned with CLIFF 1.1.0. See the Git history for the complete r
 
 ## Unreleased
 
+- Add a reproducible [external audit](benchmark/external-v1/report.md) of ten
+  corpora, with local-only data, failure counts and Luna Low usage scenarios.
+- Reject quoted, non-ASCII and nonpositive width tokens in the reference validator.
 - Separate CLIFF conformance and replay from exploratory translation comparisons.
   See [CLARION 2](docs/acceptance-criteria.md) and the
   [GPT-5.6 Luna Low pilot](benchmark/luna-low-2026-12-25/report.md).
