@@ -10,6 +10,14 @@ def add_commands(parser: argparse.ArgumentParser) -> None:
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("cache", help="download and verify the two token tables")
     commands.add_parser("check", help="offline conformance, editing and comparison checks")
+    offline = commands.add_parser(
+        "offline", help="combine a full external and SDK run with core checks"
+    )
+    for arg in ("external", "sdk", "out"):
+        offline.add_argument("--" + arg, type=Path, required=True)
+    offline.add_argument("--verify", action="store_true")
+    sdk = commands.add_parser("sdk", help="cross-check the three built SDKs on all packets")
+    sdk.add_argument("--out", type=Path, required=True)
     external = commands.add_parser("external", help="audit pinned public corpora locally")
     external.add_argument("operation", choices=("fetch", "run", "verify"))
     external.add_argument("--cache", type=Path)
@@ -47,6 +55,14 @@ def run(args: argparse.Namespace) -> int:
             token_tables(*TABLES, fetch=True)
             print("Verified " + " and ".join(TABLES) + ".")
             return 0
+        if args.action == "offline":
+            from .offline import run
+
+            return run(args.external, args.sdk, args.out, args.verify)
+        if args.action == "sdk":
+            from .sdk import run as check_sdks
+
+            return check_sdks(args.out)
         if args.action == "external":
             from .external_report import command
 

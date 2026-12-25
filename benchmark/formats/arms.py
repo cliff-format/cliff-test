@@ -24,7 +24,7 @@ from typing import TYPE_CHECKING
 from ..paths import ensure_cliff_format
 
 if TYPE_CHECKING:  # pragma: no cover - typing only
-    from cliff_format import CliffDocument
+    from cliff_format import CliffDocument, Entry, Group, Header
 
 # A neutral type used only where a format requires one but the bare arm
 # carries no typing information. CLIFF requires 'type' on every entry, so the
@@ -69,6 +69,14 @@ def strip_context(document: CliffDocument) -> CliffDocument:
             # carry it. CLIFF refills it in ensure_required_fields because the
             # specification requires it.
             entry.status = None
+    if stripped.spec_version == "1.2":
+        scopes: list[Header | Group | Entry] = [
+            header,
+            *stripped.groups,
+            *(e for _, e in stripped.entries()),
+        ]
+        for scope in scopes:
+            scope.operations = {k: op for k, op in scope.operations.items() if k == "format"}
     return stripped
 
 
@@ -78,6 +86,9 @@ def blank_targets(document: CliffDocument, *, status: str | None = "initial") ->
     task = copy.deepcopy(document)
     for group in task.groups:
         for entry in group.entries:
+            if task.spec_version == "1.2":
+                entry.operations.pop("target", None)
+                entry.operations.pop("reviewer", None)
             entry.target = None
             entry.status = status
             entry.reviewer = None
@@ -98,10 +109,10 @@ def ensure_required_fields(document: CliffDocument) -> CliffDocument:
             # value, because writing it onto the entry would change the document.
             # (Do not start this comment with the word 'type' followed by a
             # colon: mypy would read it as a type comment.)
-            if not entry.type and not group.type:
+            if not filled.resolve(group, entry)["type"]:
                 entry.type = NEUTRAL_TYPE
             if not entry.status:
-                entry.status = "translated" if entry.target else "initial"
+                entry.status = "translated" if entry.target is not None else "initial"
     return filled
 
 

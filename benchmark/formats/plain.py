@@ -30,7 +30,9 @@ _COMMENT_RE = re.compile(r"^\s*#\s?(.*)$")
 _YAML_KEY_RE = re.compile(r"^([A-Za-z0-9_.\-]+):\s*(.*)$")
 
 
-def entry_metadata(group: Group, entry: Entry, *, include_source: bool) -> dict[str, str]:
+def entry_metadata(
+    group: Group, entry: Entry, *, include_source: bool, document: CliffDocument | None = None
+) -> dict[str, str]:
     """CLIFF metadata for one entry, in the same shape cliff-python writes.
 
     Uses the public effective_* helpers so inheritance is resolved exactly as
@@ -39,25 +41,26 @@ def entry_metadata(group: Group, entry: Entry, *, include_source: bool) -> dict[
     ensure_cliff_format()
     from cliff_format import effective_context, effective_max_width
 
+    fields = document.resolve(group, entry) if document and document.spec_version == "1.2" else None
     meta: dict[str, str] = {}
     if include_source and entry.source:
         meta["source"] = entry.source
-    resolved_type = entry.type or group.type
+    resolved_type = fields["type"] if fields else entry.type or group.type
     if resolved_type:
         meta["type"] = resolved_type
-    emotion = entry.emotion or group.emotion
+    emotion = fields["emotion"] if fields else entry.emotion or group.emotion
     if emotion:
         meta["emotion"] = "|".join(emotion)
     if entry.status:
         meta["status"] = entry.status
-    width = effective_max_width(entry, group)
+    width = fields["max-width"] if fields else effective_max_width(entry, group)
     if width is not None:
         meta["max-width"] = str(width)
     if entry.reference:
         meta["reference"] = "|".join(entry.reference)
     if entry.reviewer:
         meta["reviewer"] = entry.reviewer
-    context = effective_context(entry, group)
+    context = fields["context"] if fields else effective_context(entry, group)
     if context:
         meta["context"] = context
     return meta
@@ -112,8 +115,10 @@ def render_json_plain(document: CliffDocument, *, with_context: bool) -> str:
         flat: dict[str, Any] = {}
         for group in document.groups:
             for entry in group.entries:
-                meta = entry_metadata(group, entry, include_source=False)
-                payload: dict[str, str] = {"message": entry.target or entry.source or ""}
+                meta = entry_metadata(group, entry, include_source=False, document=document)
+                payload: dict[str, str] = {
+                    "message": entry.target if entry.target is not None else entry.source or ""
+                }
                 description = _description(meta)
                 if description:
                     payload["description"] = description
@@ -123,10 +128,12 @@ def render_json_plain(document: CliffDocument, *, with_context: bool) -> str:
     nested: dict[str, Any] = {}
     for group in document.groups:
         bucket = nested
-        for segment in (group.path.split(".") if group.path else []):
+        for segment in group.path.split(".") if group.path else []:
             bucket = bucket.setdefault(segment, {})
         for entry in group.entries:
-            bucket[entry.id] = entry.target or entry.source or ""
+            if entry.id in bucket:
+                raise ValueError("ambiguous resource key")
+            bucket[entry.id] = entry.target if entry.target is not None else entry.source or ""
     return json.dumps(nested, ensure_ascii=False, indent=2) + "\n"
 
 
@@ -137,13 +144,13 @@ def render_yaml_plain(document: CliffDocument, *, with_context: bool) -> str:
     for group in document.groups:
         for entry in group.entries:
             if with_context:
-                meta = entry_metadata(group, entry, include_source=False)
+                meta = entry_metadata(group, entry, include_source=False, document=document)
                 context = meta.pop("context", "")
                 if context:
                     lines.append(f"# {context}")
                 for key, value in meta.items():
                     lines.append(f"# {META_PREFIX}{key}: {value}")
-            value_text = entry.target or entry.source or ""
+            value_text = entry.target if entry.target is not None else entry.source or ""
             lines.append(f"{_flat_key(group, entry)}: {json.dumps(value_text, ensure_ascii=False)}")
             lines.append("")
     return "\n".join(lines).rstrip("\n") + "\n"
@@ -216,6 +223,7 @@ def parse_json_plain(
                 )
             elif isinstance(value, dict):
                 walk(value, full)
+
     walk(data, "")
     return _document_from_items(items, namespace=namespace, clan=clan)
 

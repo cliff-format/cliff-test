@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ..experiments.robustness import default_tasks, run_robustness
 from ..formats.arms import project
+from ..formats.identity import key_map
 from ..formats.parse import parse_back
 from ..formats.registry import DEFAULT_FORMATS, get_format
 from ..formats.render import render
@@ -60,8 +61,12 @@ def fixtures() -> dict:
                 else:
                     refused.add(name)
     require(not invalid and refused == REFUSED, "missing negative cases")
-    examples = list(SPEC_EXAMPLES_DIR.rglob("*.cliff"))
-    require(bool(examples), SPEC_EXAMPLES_DIR)
+    examples = []
+    for version in ("1.0", "1.1", "1.2"):
+        folder = SPEC_EXAMPLES_DIR.parent / f"cliff-{version}.0"
+        paths = list(folder.rglob("*.cliff"))
+        require(bool(paths), folder)
+        examples.extend(paths)
     for path in examples:
         require(validate_file(path, False)[1], path)
     return {**totals, "examples": len(examples)}
@@ -119,6 +124,19 @@ def expected_edit(state: dict, task: dict) -> dict:
     return result
 
 
+def semantic(data: dict) -> dict:
+    """Treat implicit and explicit ordinary assignments alike."""
+    for obj in [
+        data["header"],
+        *data["groups"],
+        *(e for g in data["groups"] for e in g["entries"]),
+    ]:
+        ops = {k: v for k, v in obj.pop("operations", {}).items() if v != "assign"}
+        if ops:
+            obj["operations"] = ops
+    return data
+
+
 def edits() -> dict:
     ensure_cliff_format()
     import cliff_format
@@ -128,7 +146,8 @@ def edits() -> dict:
     require(tasks == driver["TASKS_DATA"], "two task inventories disagree")
     require([t["id"] for t in tasks] == list(range(1, 101)), "edit sequence")
     lines = driver["BASE"].read_text(encoding="utf-8").splitlines()
-    state = cliff_format.to_dict(cliff_format.parse("\n".join(lines)))
+    require(lines[0] == "CLIFF 1.2", "edit fixture version")
+    state = semantic(cliff_format.to_dict(cliff_format.parse("\n".join(lines))))
     unchanged = []
     for task in tasks:
         before = lines[:]
@@ -141,13 +160,16 @@ def edits() -> dict:
         canonical = cliff_format.serialize(current)
         expected = expected_edit(state, task)
         for doc in (current, cliff_format.parse(canonical)):
-            require(cliff_format.to_dict(doc) == expected, f"edit {task['id']} changed other data")
+            require(
+                semantic(cliff_format.to_dict(doc)) == expected,
+                f"edit {task['id']} changed other data",
+            )
         state = expected
     require(unchanged == [8, 49, 94], f"unexpected idempotent edits {unchanged}")
     return {"steps": len(tasks), "unchanged": unchanged}
 
 
-def comparison(docs: dict, *, verbatim_fluent: bool = False) -> dict:
+def comparison(docs: dict, *, all_edits: bool = False) -> dict:
     import cliff_format
 
     for f in docs.values():
@@ -166,37 +188,33 @@ def comparison(docs: dict, *, verbatim_fluent: bool = False) -> dict:
         for name, f in docs.items():
             label = f"{fmt}/{name}"
             task = render(f.document, fmt, arm="bare")
-            # Only the historical report needs the old size calculation.
-            size_input = (
-                render(f.document, fmt, arm="bare", verbatim_fluent=True)
-                if verbatim_fluent and fmt == "fluent"
-                else task
-            )
-            bare += tokenizer.count(size_input)
-            native += tokenizer.count(
-                render(f.document, fmt, arm="context", verbatim_fluent=verbatim_fluent)
-            )
+            bare += tokenizer.count(task)
+            native += tokenizer.count(render(f.document, fmt, arm="context"))
             require(check_validity(task, fmt, allow_unwrap=False).ok, label)
             projected = parse_back(task, fmt, read_mode="strict").document
             if projected is None:
                 raise ValueError(f"gate failed: {label}")
             entries = [e for g in projected.groups for e in g.entries]
             bilingual = get_format(fmt).bilingual
-            values = {e.id: e.source if bilingual else e.target for e in entries}
+            ids = key_map(f.document, projected, fmt)
+            values = {ids[id(e)]: e.source if bilingual else e.target for e in entries}
             require(len(entries) == f.entry_count and values == f.sources(), label)
             require(not bilingual or not any(e.target for e in entries), f"unblanked {label}")
             answer = render(f.document, fmt, arm="bare", blank=False)
-            values, issues = delivery(f, fmt, answer)
-            require(not issues and values == f.references(), f"positive control {label}: {issues}")
+            delivered, issues = delivery(f, fmt, answer)
+            require(
+                not issues and delivered == f.references(), f"positive control {label}: {issues}"
+            )
             rich = render(f.document, fmt, arm="context", blank=False)
             require(check_validity(rich, fmt, allow_unwrap=False).ok, label)
             returned = parse_back(rich, fmt, read_mode="strict").document
             if returned is None:
                 raise ValueError(f"gate failed: {label}")
             targets = [e for g in returned.groups for e in g.entries]
+            ids = key_map(f.document, returned, fmt)
             require(
                 len(targets) == f.entry_count
-                and {e.id: e.target for e in targets} == f.references(),
+                and {ids[id(e)]: e.target for e in targets} == f.references(),
                 label,
             )
             fidelity = roundtrip_fidelity(f.document, fmt, read_mode="strict")
@@ -207,7 +225,7 @@ def comparison(docs: dict, *, verbatim_fluent: bool = False) -> dict:
                 require(cliff_format.to_dict(returned) == cliff_format.to_dict(f.document), label)
                 require(cliff_format.serialize(returned) == rich, label)
                 require(fidelity.facts_kept == fidelity.facts_present, label)
-            if name in {"ui-console", "lit-classical"}:
+            if all_edits or name in {"ui-console", "lit-classical"}:
                 for arm in ARMS:
                     chain = run_robustness(
                         project(f.document, arm, blank=False),
@@ -233,7 +251,7 @@ def comparison(docs: dict, *, verbatim_fluent: bool = False) -> dict:
 def check() -> int:
     docs = documents()
     print("Conformance", fixtures())
-    print("Deterministic CLIFF replay", edits())
+    print("Deterministic CLIFF 1.2 replay", edits())
     print("Native encodings across 16 documents, 392 entries, o200k_base")
     for fmt, counts in comparison(docs).items():
         print(fmt, counts)

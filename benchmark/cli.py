@@ -1,13 +1,13 @@
 """Command line interface for the CLIFF Test Suite.
 
-    python -m benchmark corpus validate
-    python -m benchmark corpus stats
-    python -m benchmark tokens --out results/tokens.md
-    python -m benchmark fidelity
-    python -m benchmark translate --config configs/deepseek-flash.json
-    python -m benchmark robustness --deterministic
-    python -m benchmark glossary bootstrap path/to/file.cliff
-    python -m benchmark selfcheck
+python -m benchmark corpus validate
+python -m benchmark corpus stats
+python -m benchmark tokens --out results/tokens.md
+python -m benchmark fidelity
+python -m benchmark translate --config configs/mock.json
+python -m benchmark robustness --deterministic
+python -m benchmark glossary bootstrap path/to/file.cliff
+python -m benchmark selfcheck
 """
 
 from __future__ import annotations
@@ -117,8 +117,7 @@ def cmd_corpus_stats(args: argparse.Namespace) -> int:
     """Summarize the corpus: size, licences, human verification, contamination."""
     corpus = load_corpus(args.corpus, strata=args.strata or None)
     print(
-        f"{corpus.name} {corpus.version}: "
-        f"{len(corpus.files)} files, {corpus.entry_count()} entries"
+        f"{corpus.name} {corpus.version}: {len(corpus.files)} files, {corpus.entry_count()} entries"
     )
     print()
     print(
@@ -373,8 +372,12 @@ def cmd_glossary(args: argparse.Namespace) -> int:
     provider = build_provider(config.provider) if args.propose else None
     policy = load_policy(config.target_language)
     source_path = Path(args.file)
-    glossary_path = Path(args.out) if args.out else source_path.with_name(
-        source_path.name.split(".")[0] + "-terms." + config.target_language + ".cliff"
+    glossary_path = (
+        Path(args.out)
+        if args.out
+        else source_path.with_name(
+            source_path.name.split(".")[0] + "-terms." + config.target_language + ".cliff"
+        )
     )
     document, report, candidates = bootstrap(
         source_path,

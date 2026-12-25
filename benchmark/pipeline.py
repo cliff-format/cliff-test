@@ -1,6 +1,6 @@
 """The one-command pipeline: download, brief, measure, report.
 
-    python -m benchmark pipeline --config configs/deepseek-flash.json
+    python -m benchmark pipeline --config configs/mock.json
 
 Eight stages, each of which fails loudly instead of silently degrading:
 
@@ -82,7 +82,11 @@ def prompt_fingerprint(prompt_style: str) -> str:
 
     builders: dict[str, Callable[[], str]] = {
         "digest": spec_digest.build_grammar_plus,
-        "examples": lambda: cliff_prompt_v2.CLIFF_FACTS + cliff_prompt_v2.EXAMPLES,
+        "examples": lambda: (
+            cliff_prompt_v2.CLIFF_FACTS
+            + cliff_prompt_v2.CLIFF_TASK_RULES
+            + cliff_prompt_v2.EXAMPLES
+        ),
         "spec": cliff_rules.build_normative_rules,
     }
     material = builders.get(prompt_style)
@@ -145,8 +149,13 @@ class Pipeline:
             f"key {'loaded' if installed else 'MISSING'}, "
             f"{len(findings)} credential-looking strings in the tree"
         )
-        self.stage("secrets", ok, detail, time.perf_counter() - started,
-                   findings=[f"{path}:{line}" for path, line in findings[:10]])
+        self.stage(
+            "secrets",
+            ok,
+            detail,
+            time.perf_counter() - started,
+            findings=[f"{path}:{line}" for path, line in findings[:10]],
+        )
         return ok
 
     def run_fetch(self) -> bool:
@@ -195,8 +204,13 @@ class Pipeline:
                 f"{' (cached)' if result.cached else ''}, "
                 f"{time.perf_counter() - step_started:.1f}s"
             )
-        self.stage("fetch", ok, f"{len(summaries)} imports", time.perf_counter() - started,
-                   imports=summaries)
+        self.stage(
+            "fetch",
+            ok,
+            f"{len(summaries)} imports",
+            time.perf_counter() - started,
+            imports=summaries,
+        )
         return ok
 
     def run_validate(self) -> bool:
@@ -229,8 +243,13 @@ class Pipeline:
         started = time.perf_counter()
         problems = license_check()
         ok = not problems
-        self.stage("licence", ok, f"{len(problems)} problems", time.perf_counter() - started,
-                   problems=[problem.as_dict() for problem in problems][:10])
+        self.stage(
+            "licence",
+            ok,
+            f"{len(problems)} problems",
+            time.perf_counter() - started,
+            problems=[problem.as_dict() for problem in problems][:10],
+        )
         return ok
 
     def run_tokens(self) -> bool:
@@ -249,8 +268,12 @@ class Pipeline:
         output = run_fidelity_matrix(self.config, corpus, paths=self.paths)
         self.records.extend(output.records)
         retention = mean([float(record["retention"]) for record in output.records]) * 100
-        self.stage("fidelity", True, f"{len(output.records)} conversions, mean retention "
-                   f"{retention:.1f}%", time.perf_counter() - started)
+        self.stage(
+            "fidelity",
+            True,
+            f"{len(output.records)} conversions, mean retention {retention:.1f}%",
+            time.perf_counter() - started,
+        )
         return True
 
     def run_translate(self) -> bool:
@@ -296,6 +319,7 @@ class Pipeline:
         started = time.perf_counter()
         strata = self.config.pipeline.robustness_strata or self.config.strata or None
         corpus = load_corpus(self.config.corpus, strata=strata)
+
         def progress(done: int, total: int, record: dict[str, Any]) -> None:
             self.log(
                 f"     robustness {done}/{total} "

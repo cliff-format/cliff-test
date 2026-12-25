@@ -1,0 +1,378 @@
+{
+  "[account]<greeting>": {
+    "format": "mf2",
+    "context": "Player profile.",
+    "type": "label",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [
+      [
+        "[account]",
+        "Player profile."
+      ]
+    ],
+    "origins": {
+      "format": [
+        "header",
+        "assign"
+      ],
+      "context": [
+        "[account]",
+        "assign"
+      ],
+      "type": [
+        "[account]",
+        "assign"
+      ]
+    },
+    "source": "Welcome, {$name}!",
+    "target": "欢迎，{$name}！"
+  },
+  "[account]<ready>": {
+    "format": "mf2",
+    "context": "Player profile.",
+    "type": "label",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [
+      [
+        "[account]",
+        "Player profile."
+      ]
+    ],
+    "origins": {
+      "format": [
+        "header",
+        "assign"
+      ],
+      "context": [
+        "[account]",
+        "assign"
+      ],
+      "type": [
+        "[account]",
+        "assign"
+      ]
+    },
+    "source": "Ready",
+    "target": null
+  },
+  "[inventory]<days>": {
+    "format": "mf1",
+    "context": null,
+    "type": "label",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [],
+    "origins": {
+      "format": [
+        "[inventory]",
+        "assign"
+      ],
+      "type": [
+        "[inventory]",
+        "assign"
+      ]
+    },
+    "source": "{n, plural, one {# day} other {# days}}",
+    "target": "{n} 天"
+  },
+  "[inventory]<balance>": {
+    "format": "mf1",
+    "context": null,
+    "type": "label",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [],
+    "origins": {
+      "format": [
+        "[inventory]<balance>",
+        "assign"
+      ],
+      "type": [
+        "[inventory]",
+        "assign"
+      ]
+    },
+    "source": "Balance: {amount, number}",
+    "target": "余额：{amount, number}"
+  },
+  "[inventory]<shortcut>": {
+    "format": "plain",
+    "context": null,
+    "type": "label",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": 10,
+    "contextParts": [],
+    "origins": {
+      "format": [
+        "[inventory]<shortcut>",
+        "assign"
+      ],
+      "type": [
+        "[inventory]",
+        "assign"
+      ],
+      "max-width": [
+        "[inventory]<shortcut>",
+        "assign"
+      ]
+    },
+    "source": "Press } to continue",
+    "target": "按 } 继续"
+  },
+  "[inventory.details]<points>": {
+    "format": "mf2",
+    "context": null,
+    "type": "description",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [],
+    "origins": {
+      "format": [
+        "[inventory.details]",
+        "replace"
+      ],
+      "type": [
+        "[inventory.details]",
+        "replace"
+      ]
+    },
+    "source": ".input {$n :number}\n.match $n\none {{One point}}\n* {{{$n} points}}",
+    "target": ".input {$n :number}\n.match $n\n* {{{$n} 分}}"
+  },
+  "[ui.shop.actions]<buy>": {
+    "format": "mf1",
+    "context": "Menu buttons.",
+    "type": "label",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": 12,
+    "contextParts": [
+      [
+        "[ui]",
+        "Menu buttons."
+      ]
+    ],
+    "origins": {
+      "format": [
+        "[ui]",
+        "assign"
+      ],
+      "context": [
+        "[ui]",
+        "assign"
+      ],
+      "type": [
+        "[ui]",
+        "assign"
+      ],
+      "emotion": [
+        "[ui]",
+        "assign"
+      ],
+      "max-width": [
+        "[ui]",
+        "assign"
+      ]
+    },
+    "source": "Buy",
+    "target": "购买"
+  },
+  "[ui.shop.dialog]<welcome>": {
+    "format": "mf1",
+    "context": "The merchant speaks. First meeting.",
+    "type": "dialogue",
+    "emotion": [
+      "neutral"
+    ],
+    "max-width": null,
+    "contextParts": [
+      [
+        "[ui.shop.dialog]",
+        "The merchant speaks."
+      ],
+      [
+        "[ui.shop.dialog]<welcome>",
+        "First meeting."
+      ]
+    ],
+    "origins": {
+      "format": [
+        "[ui]",
+        "assign"
+      ],
+      "context": [
+        "[ui.shop.dialog]<welcome>",
+        "assign"
+      ],
+      "type": [
+        "[ui.shop.dialog]",
+        "replace"
+      ],
+      "emotion": [
+        "[ui.shop.dialog]",
+        "clear"
+      ],
+      "max-width": [
+        "[ui.shop.dialog]",
+        "clear"
+      ]
+    },
+    "source": "Welcome, {name}!",
+    "target": "欢迎，{name}！"
+  },
+  "[ui.shop.dialog.help]<syntax>": {
+    "format": "plain",
+    "context": null,
+    "type": "prompt",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [],
+    "origins": {
+      "format": [
+        "[ui.shop.dialog.help]",
+        "clear"
+      ],
+      "context": [
+        "[ui.shop.dialog.help]",
+        "clear"
+      ],
+      "type": [
+        "[ui.shop.dialog.help]<syntax>",
+        "assign"
+      ],
+      "emotion": [
+        "[ui.shop.dialog]",
+        "clear"
+      ],
+      "max-width": [
+        "[ui.shop.dialog]",
+        "clear"
+      ]
+    },
+    "source": "Type { to begin.",
+    "target": null
+  },
+  "[help]<code>": {
+    "format": "plain",
+    "context": "Incomplete example. Keep the opening {.",
+    "type": "description",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [
+      [
+        "[help]<code>",
+        "Incomplete example. Keep the opening {."
+      ]
+    ],
+    "origins": {
+      "format": [
+        "[help]",
+        "assign"
+      ],
+      "type": [
+        "[help]",
+        "assign"
+      ],
+      "context": [
+        "[help]<code>",
+        "assign"
+      ]
+    },
+    "source": "if (hp < 1) {\n  respawn();",
+    "target": "if (hp < 1) {\n  respawn();"
+  },
+  "[help]<json>": {
+    "format": "plain",
+    "context": null,
+    "type": "description",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [],
+    "origins": {
+      "format": [
+        "[help]",
+        "assign"
+      ],
+      "type": [
+        "[help]",
+        "assign"
+      ]
+    },
+    "source": "{\"name\":\"Alice\"}",
+    "target": "{\"name\":\"Alice\"}"
+  },
+  "[help]<path>": {
+    "format": "plain",
+    "context": null,
+    "type": "description",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [],
+    "origins": {
+      "format": [
+        "[help]",
+        "assign"
+      ],
+      "type": [
+        "[help]",
+        "assign"
+      ]
+    },
+    "source": "C:\\Users\\{name}\\Documents",
+    "target": "C:\\Users\\{name}\\Documents"
+  },
+  "[help]<silence>": {
+    "format": "plain",
+    "context": "Intentional silence.",
+    "type": "description",
+    "emotion": [
+      "objective"
+    ],
+    "max-width": null,
+    "contextParts": [
+      [
+        "[help]<silence>",
+        "Intentional silence."
+      ]
+    ],
+    "origins": {
+      "format": [
+        "[help]",
+        "assign"
+      ],
+      "type": [
+        "[help]",
+        "assign"
+      ],
+      "context": [
+        "[help]<silence>",
+        "assign"
+      ]
+    },
+    "source": "No audio",
+    "target": ""
+  }
+}
