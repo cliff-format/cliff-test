@@ -16,6 +16,9 @@ dependencies = []
 [project.optional-dependencies]
 acceptance = ["sacrebleu==2.5.1", "tiktoken==0.14.0", "PyYAML==6.0.5"]
 external = [
+    "fluent.syntax==0.19.0",
+    "fluent.runtime==0.4.0",
+    "lxml==6.2.1",
     "sacrebleu==2.5.1",
     "tiktoken==0.14.0",
     "PyYAML==6.0.5",
@@ -33,6 +36,9 @@ providers = ["httpx>=0.27"]
 # licenses; several are CC-BY-NC. See datasets/clarion-core/DATA-LICENSES.md.
 neural = ["unbabel-comet>=2.2"]
 dev = [
+    "fluent.syntax==0.19.0",
+    "fluent.runtime==0.4.0",
+    "lxml==6.2.1",
     "polib==1.2.0",
     "requests>=2.32",
     "sacrebleu==2.5.1",

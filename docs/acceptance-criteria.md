@@ -154,7 +154,11 @@ commit and checksums before distributing evidence.
 
 - Python 3.13 on Windows, PyYAML 6.0.5, tiktoken 0.14.0, SacreBLEU 2.5.1.
 - [Specification revision](https://github.com/cliff-format/cliff/tree/d82afc0115f055e1d41d604a07f3889d87fa448d)
-  and [cliff-python revision](https://github.com/cliff-format/cliff-python/tree/80719ec119688607f1b18d7c6982689a143c4395).
+  and [original pilot converter](https://github.com/cliff-format/cliff-python/tree/80719ec119688607f1b18d7c6982689a143c4395).
+- For the current suite use the sibling cliff-python commit
+  `9f77111a067b9f1714c3e35376aa2d4cf14ab84f`. It still reports version 0.2.1.
+  The pilot profile retains its original verbatim ICU patterns for replay.
+  The external 1.1 audit and full profile encode literal content explicitly.
 - [Recorded CLI and task manifest](../benchmark/luna-low-2026-12-25/plan.json)
   and [raw attempt checksums](../benchmark/luna-low-2026-12-25/checksums.json).
 - The previous [historical criteria](acceptance-v1.md) and [DeepSeek bundle](../BENCHMARK.md)

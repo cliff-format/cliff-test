@@ -20,7 +20,7 @@ from .external import execute, tokenizer_cache
 from .external_data import CACHE, DOMAINS, LOCK, Row, assets
 from .protocol import ARMS, EFFORT, MODEL, digest, documents, encode, read
 
-PUBLISHED = CLIFF_TEST_ROOT / "benchmark" / "external-v1"
+PUBLISHED = CLIFF_TEST_ROOT / "benchmark" / "external-v1.1"
 PILOT = CLIFF_TEST_ROOT / "benchmark" / "luna-low-2026-12-25"
 STAGES = ("input", "edit", "control")
 HAN = re.compile(r"[\u3400-\u9fff]")
@@ -186,6 +186,7 @@ def summarize(rows: list[Row], excluded: dict, results: list[dict], out: Path) -
     budgets["all"] = budget(results, baseline)
     return {
         "version": "external/1",
+        "audit_version": "1.1",
         "model_calls": 0,
         "totals": totals,
         "domains": domains,
@@ -199,7 +200,18 @@ def summarize(rows: list[Row], excluded: dict, results: list[dict], out: Path) -
             n: hashlib.sha256((out / n).read_bytes()).hexdigest()
             for n in ("rows.jsonl", "audit.jsonl", "review.jsonl", "overlap.jsonl")
         },
-        "libraries": {p: version(p) for p in ("tiktoken", "polib", "PyYAML", "sacrebleu")},
+        "libraries": {
+            p: version(p)
+            for p in (
+                "tiktoken",
+                "polib",
+                "PyYAML",
+                "sacrebleu",
+                "fluent.syntax",
+                "fluent.runtime",
+                "lxml",
+            )
+        },
         "cliff_python": pycliff_version(),
         "estimate": {
             "model": MODEL,
@@ -214,7 +226,7 @@ def summarize(rows: list[Row], excluded: dict, results: list[dict], out: Path) -
 def markdown(data: dict) -> str:
     t = data["totals"]
     lines = [
-        "# 外部语料离线实测",
+        "# 外部语料离线实测 1.1",
         "",
         f"共 {t['rows']:,} 条，规范化后有 {t['unique_sources']:,} 种原文。"
         f"{t['packets']:,} 个包中，{t['complete_packets']:,} 个通过全部适用检查。"
@@ -245,6 +257,7 @@ def markdown(data: dict) -> str:
         "",
         "所有包都检查原文。只有原文通过的包才做编辑。"
         "对有译文的包独立回填。末列按包合并各阶段失败。",
+        "Fluent 另用官方解析器及运行库核对文本，Android 另用 libxml2 核对 XML 和文本。",
         "",
         "| 格式 | 原文 | 编辑 | 回填 | 失败包 |",
         "|---|---:|---:|---:|---:|",
@@ -307,7 +320,7 @@ def command(args: argparse.Namespace) -> int:
         tokenizer_cache()
         print("Verified 20 source files and o200k_base.")
         return 0
-    out = args.out or RESULTS_ROOT / f"external-v1-{args.operation}"
+    out = args.out or RESULTS_ROOT / f"external-v1.1-{args.operation}"
     rows, excluded, results = execute(cache, out, args.jobs)
     result = summarize(rows, excluded, results, out)
     publish_local(out, result, verify=args.operation == "verify")

@@ -34,7 +34,9 @@ def _require(spec_requires: tuple[str, ...]) -> None:
                 ) from exc
 
 
-def render_document(document: CliffDocument, format_id: str, *, arm: Arm | str) -> str:
+def render_document(
+    document: CliffDocument, format_id: str, *, arm: Arm | str, verbatim_fluent: bool = False
+) -> str:
     """Serialize an already projected document into one format."""
     ensure_cliff_format()
     import cliff_format
@@ -50,7 +52,7 @@ def render_document(document: CliffDocument, format_id: str, *, arm: Arm | str) 
     if spec.id == "po":
         return cliff_format.to_po(document)
     if spec.id == "fluent":
-        return cliff_format.to_fluent(document)
+        return cliff_format.to_fluent(document, preserve_patterns=verbatim_fluent)
     if spec.id == "json-cliff":
         return cliff_format.to_json(document) + "\n"
     if spec.id == "yaml-cliff":
@@ -74,7 +76,8 @@ def render(
     *,
     arm: Arm | str,
     blank: bool = True,
+    verbatim_fluent: bool = False,
 ) -> str:
     """Project a corpus document into an arm and render it in one format."""
     projected = project(document, arm, blank=blank)
-    return render_document(projected, format_id, arm=arm)
+    return render_document(projected, format_id, arm=arm, verbatim_fluent=verbatim_fluent)

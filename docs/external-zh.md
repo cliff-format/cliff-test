@@ -4,12 +4,12 @@
 无法说明哪种格式的译文质量更高。本轮从十个公开来源导入 28,437 条记录，测量十种格式的
 原文回读、单次编辑、参考译文回填和提示词长度。全程未调用翻译模型。
 
-[结果表](../benchmark/external-v1/report.md) · [按领域和失败原因拆分的结果](../benchmark/external-v1/summary.json) · [下载清单](../configs/external-v1.json)
+[复测报告](../benchmark/external-v1.1/report.md) · [失败包归因](external-failures-zh.md) · [按领域拆分的结果](../benchmark/external-v1.1/summary.json) · [下载清单](../configs/external-v1.json)
 
 ## 复现
 
 在仓库根目录使用 Python 3.11 以上版本。记录结果时使用 Python 3.13、
-[cliff-python 0.2.1](https://github.com/cliff-format/cliff-python/commit/80719ec119688607f1b18d7c6982689a143c4395)
+cliff-python 本地修复提交 `9f77111a067b9f1714c3e35376aa2d4cf14ab84f`
 和 [CLIFF 规范](https://github.com/cliff-format/cliff/commit/d82afc0115f055e1d41d604a07f3889d87fa448d)。
 按 [README](../README.md) 放置相邻仓库。先阅读下表中的上游使用条件。
 
@@ -23,12 +23,12 @@ python -m clarion accept external verify --jobs 4
 - `fetch` 只获取数据文件和 o200k_base 词表。缓存默认位于 `.clarion-cache/external-v1` 和
   `.clarion-cache/tokenizers`。20 个数据文件共 21,280,659 字节。下载或读取时都核对长度和
   SHA-256。已有文件校验失败则停止。GitHub 主地址不可用时，可按固定 blob 读取相同字节。
-- `run` 和 `verify` 离线运行。默认分别写入 `results/external-v1-run` 和
-  `results/external-v1-verify`。复跑时用 `--out` 指定新的空路径，程序不会覆盖已有目录。
+- `run` 和 `verify` 离线运行。默认分别写入 `results/external-v1.1-run` 和
+  `results/external-v1.1-verify`。复跑时用 `--out` 指定新的空路径，程序不会覆盖已有目录。
   `--cache` 可指定独立的语料缓存。若更换分词表位置，需设置 `TIKTOKEN_CACHE_DIR`。
 - `verify` 从原始文件重新计算报告和摘要，并核对四个本地明细文件的摘要。
   复现已知失败也能通过验证。要让任何损失阻止验收，加 `--require-clean`。
-  该版本有 706 个包至少一项失败，因此严格验收返回 1。缺少输入、版本不匹配或校验失败返回 2。
+  复测有 2 个包至少一项失败，因此严格验收返回 1。缺少输入、版本不匹配或校验失败返回 2。
 - `python tools/check.py` 中的回归测试用合成样例检查导入边界、失败记账和公开摘要，
   不会下载第三方内容。要独立验证全部外部数据，仍需运行上述 `verify`。
 - 本轮只提交聚合表、代码和清单。`rows.jsonl` 记录来源行号或键、原文、参考译文、标注、组和包内 ID。
@@ -72,8 +72,8 @@ python -m clarion accept external verify --jobs 4
    另对有参考译文的 2,721 包独立执行回填，按原有交付契约校验并逐项匹配译文和顺序。
    CLIFF 还需在保留上下文的情况下通过语义及再次序列化检查。
 5. CLIFF 的 `screen-04126` 和 `screen-04202` 涉及 BMELD 的 `167-13` 和 `243-3`，
-   均因孤立右花括号触发 ICU 检查。Fluent 主要遇到空白漂移和多行语法问题。
-   Android 有 XML 语法失败，部分原文含 XML 注释禁止的连续连字符。
+   均因孤立右花括号触发 ICU 检查。已修复 Fluent 的空白和多行问题、Android 注释的 XML 语法问题，
+   并用 Fluent 官方运行库和 libxml2 分别复核文本。
    保留所有失败，不对某一种格式单独清洗输入。未用所有平台的原生构建器交叉验证。
    零失败只说明当前转换器在这些检查中保住了所测字段。
 
@@ -83,13 +83,14 @@ python -m clarion accept external verify --jobs 4
 全量遍历全部包。每包十种格式乘以裸文件和附简报两种输入。所有失败包也计入预算。
 输入按 o200k_base 实际编码提示词，再加[上轮小样](../benchmark/luna-low-2026-12-25/report.md)
 中无传输错误的 39 次调用的输入差额中位数。输出只用同一批记录的中位数作情景估算。
-篇幅差异很大，单轮有参考译文的 54,420 个任务仅回填文件就占 31,752,322 token，
+篇幅差异很大，单轮有参考译文的 54,420 个任务仅回填文件就占 31,775,578 token，
 此数不含推理和无整句参考的任务。缓存、模型版本、并发和订阅额度均可能变化。
 
 外部数据没有接入 `accept collect`。目前授权只包含本地测量。开展真实翻译前还有以下工作。
 
 - [ ] 先核对使用授权和脚本残片，抽查对齐与译文质量。标注问题保留原始记录和修订记录。
-- [ ] 在新版本中验证适配器修复。对每种格式同时公开全部输入的交付通过率，
+- [x] 在同一批原文上验证 Fluent 和 Android 的适配器修复，保留两例 CLIFF 拒绝。
+- [ ] 真实翻译时对每种格式同时公开全部输入的交付通过率，
       另列共同可用子集上的条件质量，防止筛掉难例后虚高。
 - [ ] 冻结抽样、模型、最小有意义差异、检验功效与调用上限，单独取得真实调用确认。
       不用倒转同一对译来伪造双向独立样本。当前两个方向的领域分布不同。

@@ -147,7 +147,7 @@ def edits() -> dict:
     return {"steps": len(tasks), "unchanged": unchanged}
 
 
-def comparison(docs: dict) -> dict:
+def comparison(docs: dict, *, verbatim_fluent: bool = False) -> dict:
     import cliff_format
 
     for f in docs.values():
@@ -166,8 +166,16 @@ def comparison(docs: dict) -> dict:
         for name, f in docs.items():
             label = f"{fmt}/{name}"
             task = render(f.document, fmt, arm="bare")
-            bare += tokenizer.count(task)
-            native += tokenizer.count(render(f.document, fmt, arm="context"))
+            # Only the historical report needs the old size calculation.
+            size_input = (
+                render(f.document, fmt, arm="bare", verbatim_fluent=True)
+                if verbatim_fluent and fmt == "fluent"
+                else task
+            )
+            bare += tokenizer.count(size_input)
+            native += tokenizer.count(
+                render(f.document, fmt, arm="context", verbatim_fluent=verbatim_fluent)
+            )
             require(check_validity(task, fmt, allow_unwrap=False).ok, label)
             projected = parse_back(task, fmt, read_mode="strict").document
             if projected is None:

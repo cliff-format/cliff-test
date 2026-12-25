@@ -69,7 +69,9 @@ def _shape(text: str, fmt: str) -> Any:
     raise ValueError(f"unsupported format {fmt}")
 
 
-def delivery(f: CorpusFile, fmt: str, answer: str) -> tuple[dict[str, str], list[str]]:
+def delivery(
+    f: CorpusFile, fmt: str, answer: str, *, verbatim_fluent: bool = False
+) -> tuple[dict[str, str], list[str]]:
     """Extract exact targets. Reject lossy imports and unrequested structural edits."""
     if not answer.strip():
         return {}, ["empty"]
@@ -118,15 +120,15 @@ def delivery(f: CorpusFile, fmt: str, answer: str) -> tuple[dict[str, str], list
         for group in comparison.groups:
             for entry in group.entries:
                 entry.target = targets[entry.id]
-        rendered = render_document(comparison, fmt, arm="bare")
+        rendered = render_document(comparison, fmt, arm="bare", verbatim_fluent=verbatim_fluent)
         if shape != _shape(rendered, fmt):
             issues.append("resource-structure-changed")
     return targets, issues
 
 
-def score(f: CorpusFile, task: dict, record: dict) -> dict:
+def score(f: CorpusFile, task: dict, record: dict, *, verbatim_fluent: bool = False) -> dict:
     """Score the returned resource and the entire attempt separately."""
-    targets, issues = delivery(f, task["format"], record["answer"])
+    targets, issues = delivery(f, task["format"], record["answer"], verbatim_fluent=verbatim_fluent)
     usable = not issues and not record["error"]
     refs, sources = f.references(), f.sources()
     metric = CHRF(word_order=2)

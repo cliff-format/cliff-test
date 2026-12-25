@@ -160,12 +160,13 @@ def markdown(result: dict, setup: dict, rows: list[dict]) -> str:
 def artifacts(root: Path) -> dict[str, str]:
     setup, docs, records = evidence(root)
     manifest = setup["manifest"]
+    verbatim = manifest["profile"] == "pilot"
     rows = [
-        score(docs[task["document"]], task, record)
+        score(docs[task["document"]], task, record, verbatim_fluent=verbatim)
         for task, record in zip(manifest["tasks"], records, strict=True)
     ]
     result = analyze(rows, manifest)
-    result["native"] = comparison(docs)
+    result["native"] = comparison(docs, verbatim_fluent=verbatim)
     result["plan_hash"] = digest(encode(setup))
     files = {
         "scores.jsonl": "".join(encode(row) + "\n" for row in rows),

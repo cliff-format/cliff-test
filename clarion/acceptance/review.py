@@ -17,7 +17,12 @@ def packets(root: Path) -> tuple[list[dict], dict]:
     cases = []
     for task, record in zip(setup["manifest"]["tasks"], records, strict=True):
         f = docs[task["document"]]
-        targets, issues = delivery(f, task["format"], record["answer"])
+        targets, issues = delivery(
+            f,
+            task["format"],
+            record["answer"],
+            verbatim_fluent=setup["manifest"]["profile"] == "pilot",
+        )
         if issues or record["error"]:
             continue
         case_id = secrets.token_hex(12)

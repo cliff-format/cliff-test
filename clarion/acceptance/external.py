@@ -65,6 +65,47 @@ def resource(name: str, rows: list[Row], *, answers: bool = False) -> CorpusFile
 EDIT = " [v2]"
 
 
+def independent_issue(fmt: str, text: str, expected: list[tuple[str, str]]) -> str | None:
+    """Read the actual text independently of the cliff-python importers."""
+    if fmt == "fluent":
+        from fluent.runtime import FluentBundle, FluentResource
+        from fluent.syntax import ast
+
+        tree = FluentResource(text)
+        names = []
+        for node in tree.body:
+            if not isinstance(node, ast.Message) or node.attributes:
+                return "fluent-syntax-or-extra"
+            names.append(node.id.name)
+        bundle = FluentBundle(["en"])
+        bundle.add_resource(tree)
+        values = []
+        for name in names:
+            pattern = bundle.get_message(name).value
+            if pattern is None:
+                return "fluent-no-value"
+            value, errors = bundle.format_pattern(pattern)
+            if errors:
+                return "fluent-runtime"
+            values.append((name, value))
+    elif fmt == "android":
+        from lxml import etree
+
+        parser = etree.XMLParser(no_network=True, resolve_entities=False, recover=False)
+        try:
+            root = etree.fromstring(text.encode("utf-8"), parser)
+        except etree.XMLSyntaxError:
+            return "libxml-syntax"
+        if root.getroottree().docinfo.doctype or any(
+            node.tag != "string" or len(node) for node in root if isinstance(node.tag, str)
+        ):
+            return "unexpected-xml"
+        values = [(node.get("name"), node.text) for node in root.findall("string")]
+    else:
+        return None
+    return None if values == expected else "independent-value-or-order-drift"
+
+
 def input_issue(f: CorpusFile, fmt: str, text: str, *, edited: bool = False) -> str | None:
     validity = check_validity(text, fmt, allow_unwrap=False, tolerant=False)
     if not validity.ok:
@@ -89,7 +130,9 @@ def input_issue(f: CorpusFile, fmt: str, text: str, *, edited: bool = False) -> 
         expected[-1] = (key, value + EDIT)
     if observed != expected:
         return "source-or-order-drift"
-    return None
+    if fmt in {"android", "fluent"} and [e.source for e in entries] != list(f.sources().values()):
+        return "source-comment-drift"
+    return independent_issue(fmt, text, expected)
 
 
 def edit_issue(f: CorpusFile, fmt: str, text: str) -> str | None:
@@ -147,6 +190,14 @@ def measure(packet: tuple[str, list[Row]]) -> dict:
             issue = issues[0].partition(":")[0] if issues else None
             if not issue and list(targets.items()) != list(control.references().items()):
                 issue = "target-or-order-drift"
+            if not issue and fmt in {"android", "fluent"}:
+                reread = parse_back(answer, fmt, read_mode="strict").document
+                if reread is None or [e.source for g in reread.groups for e in g.entries] != list(
+                    f.sources().values()
+                ):
+                    issue = "source-comment-drift"
+                else:
+                    issue = independent_issue(fmt, answer, list(control.references().items()))
             cell["control"] = issue
     return {
         "id": name,

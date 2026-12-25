@@ -2,17 +2,26 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import re
+from collections import Counter
 
 import pytest
 
 from clarion.acceptance import external_report as report
-from clarion.acceptance.external import edit_issue, input_issue, measure, resource
+from clarion.acceptance.external import (
+    edit_issue,
+    independent_issue,
+    input_issue,
+    measure,
+    resource,
+)
 from clarion.acceptance.external_data import DOMAINS, LOCK, Row, check_bytes, conversation, packets
 from clarion.acceptance.protocol import ARMS, digest, encode, prompt, read
 from clarion.cli import main
 from clarion.formats.registry import DEFAULT_FORMATS
+from tools.diagnose_external import ORIGINAL, classify
 
 
 def test_public_snapshot_has_fixed_sources_and_exact_denominators():
@@ -53,6 +62,62 @@ def test_asset_tampering_is_fatal_even_at_identical_size():
     check_bytes("example", spec, b"abc")
     with pytest.raises(ValueError, match="unverified"):
         check_bytes("example", spec, b"abd")
+
+
+def test_failure_ledger_accounts_for_each_packet_and_retains_the_negative_controls():
+    first = read(ORIGINAL / "summary.json")
+    after = read(report.PUBLISHED / "summary.json")
+    for name in ("rows.jsonl", "review.jsonl", "overlap.jsonl"):
+        assert first["local_sha256"][name] == after["local_sha256"][name]
+    evidence = read(report.PUBLISHED / "diagnosis.json")
+    with (report.PUBLISHED / "failures.csv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == len({(r["packet"], r["format"]) for r in rows}) == 720
+    assert len({r["packet"] for r in rows}) == evidence["before"] == 706
+    assert Counter(r["format"] + "/" + r["cause"] for r in rows) == evidence["by_format"]
+    remaining = {r["packet"] for r in rows if r["new_failures"]}
+    assert remaining == {"screen-04126", "screen-04202"}
+    assert after["totals"]["complete_packets"] == first["totals"]["complete_packets"] + 704
+    assert after["native_cliff_failures"] == {"invalid-icu": 2}
+    assert after["formats"]["cliff"] == first["formats"]["cliff"]
+    assert {p["packet"] for p in evidence["diagnostic_only"]} == remaining
+    for fmt in ("android", "fluent"):
+        stats = after["formats"][fmt]
+        assert stats["failed_packets"] == 0
+        assert stats["edit"]["tested"] == stats["input"]["tested"] == 4560
+        assert stats["control"]["tested"] == 2721
+
+
+def test_repaired_converters_preserve_comments_text_and_edits():
+    src = "  left--right\n  # data = example\n  字\t\nline-"
+    ref = ' } literal \\u000a\n"quote" '
+    rows = [Row("game", "a", src, ref)]
+    result = measure(("sample", rows))
+    for fmt in ("android", "fluent"):
+        assert all(result["cells"][fmt][s] is None for s in report.STAGES)
+    assert result["cells"]["cliff"]["control"] == "invalid-icu"
+    assert classify("fluent", [Row("game", "a", "a\nb")]) == "multiline"
+    assert classify("android", [Row("game", "a", "a-")]) == "trailing-hyphen"
+    with pytest.raises(ValueError):
+        classify("android", [Row("game", "a", "safe")])
+
+
+def test_independent_readers_reject_wrong_values_and_junk():
+    assert independent_issue("fluent", "x = }\n", [("x", "}")])
+    assert independent_issue("fluent", "x = { missing }\n", [("x", "missing")])
+    assert independent_issue("fluent", "x = a \n", [("x", "a ")])
+    assert not independent_issue("fluent", 'x = {"a\\u0020"}\n', [("x", "a ")])
+    assert independent_issue("android", "<resources><!--a--b--></resources>", [])
+    assert independent_issue(
+        "android", '<resources><string name="x">a</string></resources>', [("x", "b")]
+    )
+
+
+@pytest.mark.parametrize("fmt", ["android", "fluent"])
+def test_changed_monolingual_source_comment_fails_even_if_the_value_matches(fmt):
+    f = resource("x", [Row("game", "a", "Original", "译文")])
+    _, text = prompt(f, fmt, "bare")
+    assert input_issue(f, fmt, text.replace("Original", "Modified", 1)) == "source-comment-drift"
 
 
 def test_dialogue_requires_bilingual_turns_and_the_same_annotations():

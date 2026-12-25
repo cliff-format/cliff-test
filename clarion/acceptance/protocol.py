@@ -122,8 +122,8 @@ def brief(f: CorpusFile) -> str:
     return encode({"document": context, "groups": groups})
 
 
-def prompt(f: CorpusFile, fmt: str, arm: str) -> tuple[str, str]:
-    resource = render(f.document, fmt, arm="bare")
+def prompt(f: CorpusFile, fmt: str, arm: str, *, verbatim_fluent: bool = False) -> tuple[str, str]:
+    resource = render(f.document, fmt, arm="bare", verbatim_fluent=verbatim_fluent)
     guide = f"Read-only brief (do not return):\n{brief(f)}\n" if arm == "context" else ""
     text = (
         f"Translate this {fmt} resource from {f.source_language} to {f.target_language}.\n"
@@ -171,7 +171,8 @@ def plan(profile: str) -> tuple[dict, dict[str, str], dict[str, CorpusFile]]:
         rng.shuffle(cells)
         for fmt, arm in cells:
             key = f"{name}__{fmt}__{arm}__{repeat}"
-            text, resource = prompt(f, fmt, arm)
+            # The frozen pilot sent ICU text verbatim. Its hashes must remain reproducible.
+            text, resource = prompt(f, fmt, arm, verbatim_fluent=profile == "pilot")
             prompts[key] = text
             tasks.append(
                 {

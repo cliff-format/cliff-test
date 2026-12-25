@@ -4,6 +4,10 @@ cliff-test is versioned with CLIFF 1.1.0. See the Git history for the complete r
 
 ## Unreleased
 
+- [Replay the external audit](benchmark/external-v1.1/report.md) with independent
+  Fluent runtime and XML checks. Record the causes of all 706 initial failures.
+  The original two CLIFF rejections remain visible on the unchanged corpus.
+
 - Add a reproducible [external audit](benchmark/external-v1/report.md) of ten
   corpora, with local-only data, failure counts and Luna Low usage scenarios.
 - Reject quoted, non-ASCII and nonpositive width tokens in the reference validator.

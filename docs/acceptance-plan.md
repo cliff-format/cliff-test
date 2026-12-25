@@ -63,7 +63,10 @@ Additional Luna calls require a new decision. Keep the frozen pilot unchanged.
 - [x] Replay the [ten-domain offline audit](../benchmark/external-v1/report.md)
   from a second download. Include all failures and estimate both prompt arms.
 - [x] Identify duplicate sources and verse excerpts that overlap complete poems.
-- [ ] Resolve the known representation failures and audit candidate references.
+- [x] [Trace all 706 failed packets](external-failures-zh.md). Repair the Fluent
+  and Android adapters and require two independent checks on the unchanged text.
+- [ ] Review the two BMELD source anomalies and the translation references.
+  The raw audit still rejects both packets under CLIFF 1.1.
 - [ ] Arrange permissions, independent review and a separate held-out sample.
 
 The [external data card](external-zh.md) describes the packet boundaries,
