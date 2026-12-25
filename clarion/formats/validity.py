@@ -323,7 +323,6 @@ def _check_ios(text: str) -> tuple[list[Diagnostic], list[Diagnostic]]:
 
 
 _CHECKERS = {
-    "cliff": _check_cliff,
     "xliff-2.1": _check_xliff,
     "xliff-2.2": _check_xliff,
     "po": _check_po,
@@ -359,7 +358,6 @@ def check_validity(
         report = _fail(format_id, 1, "syntax", "document is empty", unwrapped)
         report.read_mode = read_mode
         return report
-    checker = _CHECKERS[format_id]
     repairs = 0
     leaked_fragments = 0
     if tolerant and format_id == "cliff":
@@ -375,7 +373,7 @@ def check_validity(
             repairs += leaked_fragments
         else:
             # Every other format has exactly one reading, so nothing to repair.
-            errors, warnings = checker(body)
+            errors, warnings = _CHECKERS[format_id](body)
     except Exception as exc:  # noqa: BLE001 - a crashing checker is still a failure
         report = _fail(format_id, 1, "syntax", f"{type(exc).__name__}: {exc}", unwrapped)
         report.read_mode = read_mode

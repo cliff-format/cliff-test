@@ -24,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import subprocess
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -79,11 +80,12 @@ def prompt_fingerprint(prompt_style: str) -> str:
     """
     from .prompts import cliff_prompt_v2, cliff_rules, spec_digest
 
-    material = {
+    builders: dict[str, Callable[[], str]] = {
         "digest": spec_digest.build_grammar_plus,
         "examples": lambda: cliff_prompt_v2.CLIFF_FACTS + cliff_prompt_v2.EXAMPLES,
         "spec": cliff_rules.build_normative_rules,
-    }.get(prompt_style)
+    }
+    material = builders.get(prompt_style)
     text = material() if material is not None else ""
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 

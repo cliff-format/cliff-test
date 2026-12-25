@@ -152,11 +152,11 @@ def comparison(docs: dict) -> dict:
 
     for f in docs.values():
         rules = f.rules()
-        results = check_rules(
+        checked = check_rules(
             rules, f.sources(), f.references(), target_language=f.target_language, widths=f.widths()
         )
         require(
-            len(results) == len(rules) and all(r.passed for r in results),
+            len(checked) == len(rules) and all(r.passed for r in checked),
             f"gold rule control {f.id}",
         )
     tokenizer = TiktokenTokenizer("o200k_base")
@@ -170,19 +170,21 @@ def comparison(docs: dict) -> dict:
             native += tokenizer.count(render(f.document, fmt, arm="context"))
             require(check_validity(task, fmt, allow_unwrap=False).ok, label)
             projected = parse_back(task, fmt, read_mode="strict").document
-            require(projected is not None, label)
+            if projected is None:
+                raise ValueError(f"gate failed: {label}")
             entries = [e for g in projected.groups for e in g.entries]
             bilingual = get_format(fmt).bilingual
             values = {e.id: e.source if bilingual else e.target for e in entries}
             require(len(entries) == f.entry_count and values == f.sources(), label)
             require(not bilingual or not any(e.target for e in entries), f"unblanked {label}")
             answer = render(f.document, fmt, arm="bare", blank=False)
-            targets, issues = delivery(f, fmt, answer)
-            require(not issues and targets == f.references(), f"positive control {label}: {issues}")
+            values, issues = delivery(f, fmt, answer)
+            require(not issues and values == f.references(), f"positive control {label}: {issues}")
             rich = render(f.document, fmt, arm="context", blank=False)
             require(check_validity(rich, fmt, allow_unwrap=False).ok, label)
             returned = parse_back(rich, fmt, read_mode="strict").document
-            require(returned is not None, label)
+            if returned is None:
+                raise ValueError(f"gate failed: {label}")
             targets = [e for g in returned.groups for e in g.entries]
             require(
                 len(targets) == f.entry_count

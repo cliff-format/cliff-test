@@ -264,6 +264,7 @@ def parse_adjacent_strings(text: str) -> tuple[str | None, str | None]:
         value, after, err = parse_string(rest)
         if err:
             return None, err
+        assert value is not None and after is not None
         parts.append(value)
         rest = after.lstrip()
     return "".join(parts), None
@@ -366,10 +367,20 @@ def parse_scalar(text: str, key: str) -> tuple[object | None, str | None]:
     text = text.strip()
     if not text:
         return None, "empty value"
+    if key in INT_KEYS:
+        if text.isascii() and text.isdecimal():
+            try:
+                number = int(text)
+            except ValueError:
+                return None, "integer exceeds the parser limit"
+            if number > 0:
+                return number, None
+        return None, f"'{text}' is not a positive integer"
     if text.startswith('"') or text.startswith("'"):
         value, rest, err = parse_string(text)
         if err:
             return None, err
+        assert rest is not None
         if rest.strip():
             return None, "unexpected content after the closing quote"
         return value, None
@@ -379,10 +390,6 @@ def parse_scalar(text: str, key: str) -> tuple[object | None, str | None]:
         if not NAME_RE.match(text):
             return None, f"'{text}' is not a valid name (lowercase kebab-case required)"
         return text, None
-    if key in INT_KEYS:
-        if not text.isdigit() or int(text) <= 0:
-            return None, f"'{text}' is not a positive integer"
-        return int(text), None
     if key in STRING_KEYS:
         return None, f"'{key}' expects a quoted string"
     if NAME_RE.match(text):
@@ -663,11 +670,12 @@ class Document:
             if last_container is not None and last_key is not None:
                 stripped = line.strip()
                 if last_key in STRING_KEYS and is_quote_start(stripped):
-                    fragment, err = parse_adjacent_strings(stripped)
+                    continuation, err = parse_adjacent_strings(stripped)
                     if err:
                         self.issue(idx, "syntax", f"invalid string continuation: {err}", raw)
                     else:
-                        self._append_string_continuation(last_container, last_key, fragment)
+                        assert continuation is not None
+                        self._append_string_continuation(last_container, last_key, continuation)
                     continue
                 if last_key in LIST_KEYS and stripped.startswith("["):
                     fragment, err = parse_value(stripped, last_key, idx)
@@ -695,6 +703,7 @@ class Document:
                 last_container = None
                 last_key = None
                 continue
+            assert key is not None and value is not None
 
             if current_section is None:
                 container = self.header
@@ -736,6 +745,7 @@ class Document:
         container[key][-1] = (line, merged, raw)
 
     def _store_header(self, idx: int, key: str, value: str, raw: str) -> None:
+        parsed: object
         if key in self.header:
             self.issue(idx, "semantic",
                        f"header field '{key}' may appear at most once "
@@ -792,6 +802,7 @@ class Document:
         self.header.setdefault(key, []).append((idx, parsed, raw))
 
     def _store_group(self, section: Section, idx: int, key: str, value: str, raw: str) -> None:
+        parsed: object
         if key in section.group_fields:
             self.issue(idx, "semantic",
                        f"group field '{key}' may appear at most once "
@@ -825,6 +836,7 @@ class Document:
             if err:
                 self.issue(idx, "syntax", f"type: {err}", raw)
                 return
+            assert isinstance(parsed, str)
             chart = check_vocab([parsed], TYPE_TAGS, "type")
             if chart:
                 self.issue(idx, "vocabulary", chart, raw)
@@ -835,8 +847,8 @@ class Document:
             if err:
                 self.issue(idx, "syntax", f"emotion: {err}", raw)
                 return
-            items = parsed if isinstance(parsed, list) else [parsed]
-            chart = check_vocab(items, EMOTION_TAGS, "emotion")
+            assert isinstance(parsed, list)
+            chart = check_vocab(parsed, EMOTION_TAGS, "emotion")
             if chart:
                 self.issue(idx, "vocabulary", chart, raw)
             section.group_fields.setdefault(key, []).append((idx, parsed, raw))
@@ -845,6 +857,7 @@ class Document:
         self.issue(idx, "semantic", f"key '{key}' is not allowed in group metadata", raw)
 
     def _store_entry(self, entry: Entry, idx: int, key: str, value: str, raw: str) -> None:
+        parsed: object
         if key in entry.fields:
             self.issue(idx, "semantic",
                        f"entry field '{key}' may appear at most once "
@@ -868,6 +881,7 @@ class Document:
                 self.issue(idx, "syntax", f"{key}: {err}", raw)
                 return
             allowed = TYPE_TAGS if key == "type" else STATUS_TAGS
+            assert isinstance(parsed, str)
             chart = check_vocab([parsed], allowed, key)
             if chart:
                 self.issue(idx, "vocabulary", chart, raw)
@@ -878,8 +892,8 @@ class Document:
             if err:
                 self.issue(idx, "syntax", f"emotion: {err}", raw)
                 return
-            items = parsed if isinstance(parsed, list) else [parsed]
-            chart = check_vocab(items, EMOTION_TAGS, "emotion")
+            assert isinstance(parsed, list)
+            chart = check_vocab(parsed, EMOTION_TAGS, "emotion")
             if chart:
                 self.issue(idx, "vocabulary", chart, raw)
             entry.fields.setdefault(key, []).append((idx, parsed, raw))
@@ -1108,8 +1122,8 @@ class Document:
             else:
                 seen_entry_ids[entry.entry_id] = entry
 
-            section = self._find_section(entry.section_path)
-            if section is None:
+            parent = self._find_section(entry.section_path)
+            if parent is None:
                 self.issue(entry.line, "syntax",
                            f"entry '{entry.entry_id}' is not inside a known section")
                 continue
@@ -1127,7 +1141,7 @@ class Document:
             for field in missing:
                 self.issue(entry.line, "semantic",
                            f"entry '{entry.entry_id}' is missing required field '{field}'")
-            if "type" not in entry.fields and "type" not in section.group_fields:
+            if "type" not in entry.fields and "type" not in parent.group_fields:
                 self.issue(entry.line, "semantic",
                            f"entry '{entry.entry_id}' is missing required field 'type' "
                            "and the group has no type")
@@ -1144,10 +1158,10 @@ class Document:
                         self.issues.extend(brace_balance(value, entry.fields[key][0][0]))
 
             self._validate_status_consistency(entry)
-            self._validate_entry_width(entry, section)
+            self._validate_entry_width(entry, parent)
 
             if self.variant == "glossary":
-                self._validate_glossary_entry(entry, section)
+                self._validate_glossary_entry(entry, parent)
 
         if self.variant == "standard" and not self.entries:
             self.issue(0, "warning", "standard variant file has no entries")
@@ -1165,10 +1179,13 @@ class Document:
 
     def _effective_max_width(self, entry: Entry, section: Section) -> int | None:
         if "max-width" in entry.fields:
-            return int(entry.fields["max-width"][0][1])
-        if "max-width" in section.group_fields:
-            return int(section.group_fields["max-width"][-1][1])
-        return None
+            width = entry.fields["max-width"][0][1]
+        elif "max-width" in section.group_fields:
+            width = section.group_fields["max-width"][-1][1]
+        else:
+            return None
+        assert isinstance(width, int)
+        return width
 
     def _validate_entry_width(self, entry: Entry, section: Section) -> None:
         if not self.check_width:
