@@ -1,9 +1,26 @@
-# CLIFF Test Suite
+<h1 align="center">CLIFF Test Suite</h1>
 
-Check [CLIFF 1.1](https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.1.0.md)
-conformance, round trips, and edits. Compare ten localization formats on the
-same English and Chinese texts. The suite reports file integrity separately
-from translation quality, token usage, and latency.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/cliff-wordmark-dark.svg">
+    <img alt="CLIFF — the Contextual Localization Integrated File Format"
+         src="docs/assets/cliff-wordmark-light.svg"
+         width="420">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.1.0.md"><img alt="CLIFF 1.1" src="https://img.shields.io/badge/CLIFF-1.1-2ea043"></a>
+  <a href="pyproject.toml"><img alt="Python 3.11 or later" src="https://img.shields.io/badge/Python-3.11%2B-3776AB"></a>
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-2ea043"></a>
+</p>
+
+---
+
+**CLIFF Test Suite** checks CLIFF 1.1 conformance, lossless round trips, and
+edits. It compares ten localization formats using the same English and Chinese
+texts. The reports separate file integrity from translation quality, token
+usage, and latency.
 
 | Question | Evidence |
 | --- | --- |
