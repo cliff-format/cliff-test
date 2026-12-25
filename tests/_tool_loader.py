@@ -9,7 +9,7 @@ helper keeps the four doing it the same way.
 
 Import it as `from tests._tool_loader import load_module` (the suite's other shared
 helper, `tests/_siblings.py`, is imported both ways; `tests/__init__.py` exists, so the
-package-qualified form works from anywhere in the tree, including `tests/clarion/`).
+package-qualified form works from anywhere in the tree, including `tests/benchmark/`).
 """
 
 from __future__ import annotations

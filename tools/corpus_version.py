@@ -39,8 +39,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from clarion.paths import CORE_CORPUS_ROOT, ensure_cliff_format  # noqa: E402
-from clarion.util import sha256_text  # noqa: E402
+from benchmark.paths import CORE_CORPUS_ROOT, ensure_cliff_format  # noqa: E402
+from benchmark.util import sha256_text  # noqa: E402
 
 #: The version line is the whole line, optionally indented. A comment line may
 #: mention "CLIFF 1.0" in prose (the imported corpora do), so the pattern is

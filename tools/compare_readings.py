@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         run = candidates[-1]
 
-    from clarion.formats.validity import check_validity
+    from benchmark.formats.validity import check_validity
 
     rows = [
         json.loads(line)
@@ -94,8 +94,9 @@ def main(argv: list[str] | None = None) -> int:
         categories: Counter[str] = Counter()
         for row in cells:
             path = run / str(row.get("answer_file", ""))
-            if not path.exists():
-                continue
+            if not path.is_file():
+                print(f"missing answer: {path}", file=sys.stderr)
+                return 2
             text = path.read_text(encoding="utf-8")
             reread += 1
             strict = check_validity(text, "cliff", tolerant=False)

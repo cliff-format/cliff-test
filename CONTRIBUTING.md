@@ -1,57 +1,72 @@
-# Contributing to cliff-test
+# Contribute to the CLIFF Test Suite
 
-This project owns the verification story for the CLIFF specification in the
-sibling `cliff` repository.
+Set up the [development environment](README.md#reproduce-the-checks) before
+you change the validator, a format adapter, or an experiment. Run commands
+from the repository root.
 
-## Branches and pull requests
+## Find the relevant code
 
-Development integrates on `dev`; `main` is release-only. Create work branches from `dev` and
-target `dev` with pull requests. Release pull requests merge `dev` into `main` with a merge
-commit; tags are created on `main`. See [docs/version-control.md](docs/version-control.md).
-
-## What we need
-
-1. **Conformance fixtures** — one directory per question, under
-   `tests/fixtures/`: `valid/`, `invalid/`, `layout/`, `style/`, `tolerant/`.
-   Each suite is checked in the mode it is about, so put a fixture in the suite
-   whose mode proves it: a document that is valid CLIFF but written in a shape
-   the style guide discourages belongs in `style/`, not in `invalid/`.
-2. **Validator changes** — keep `tools/cliff_validator.py` in lockstep with
-   [cliff-1.1.0.md](https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.1.0.md).
-3. **Benchmark improvements** — new format emitters or corpora in
-   `tools/token_benchmark.py`, with fairness notes.
-4. **Quality corpus growth** — difficult translation cases plus gold
-   references in `tests/quality/`.
-5. **Robustness tasks** — realistic model-style edits in
-   `tests/edit-robustness/tasks.json`.
-
-## Before submitting
-
-```bash
-python tests/run_all.py
-python tests/run_all.py --quality --robustness
-```
-
-`tests/run_all.py` prints the mode and the expected exit code of every suite.
-The expectations are:
-
-| Suite | Expectation |
+| Directory | Contents |
 | --- | --- |
-| `valid/` | exit 0, zero errors |
-| `invalid/` | non-zero exit, at least one error |
-| `layout/` | exit 0 by default (the finding is a warning in 1.1), non-zero under `--check-layout` |
-| `style/` | exit 0 with `--style`, and at least one `STYLE` warning |
-| `tolerant/` | exit 0 under `--tolerant` for the repairable files; non-zero for the ones Appendix C.5 forbids repairing |
+| [`benchmark/acceptance/`](benchmark/acceptance/) | Protocol 2, conformance checks, offline audits, and report generation |
+| [`benchmark/formats/`](benchmark/formats/) | Format adapters and checks for each exported dialect |
+| [`benchmark/metrics/`](benchmark/metrics/) | Scoring, token counts, and control measurements |
+| [`configs/`](configs/) | Experiment plans, source manifests, and corpus checksums |
+| [`datasets/`](datasets/) | Versioned corpora, licenses, and import recipes |
+| [`tests/benchmark/`](tests/benchmark/) | Regression tests and the historical token benchmark |
+| [`tools/`](tools/) | Release checks, the validator, and analysis tools |
 
-Two rules about what a fixture may assert:
+The `benchmark/` directory also holds published experiments. Keep generated
+runs under `results/` and downloaded text in the local cache. Use a new output
+directory for each run. Change a frozen input only as part of a reviewed
+protocol or corpus revision.
 
-- **A style deviation is never an error.** A document with `snake_case` ids or a
-  trailing `;` is valid CLIFF 1.1; only `--style` may complain, and only as a
-  warning.
-- **A tolerant fixture must be paired with its refusal.** If you add a document
-  the tolerant parser should repair, also add one it must refuse, so Appendix
-  C.5 stays covered (`tests/run_all.py` warns when the refusal set is empty).
+## Add a conformance test
 
-## License
+1. Identify the rule in the [CLIFF 1.1 specification](https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.1.0.md)
+   or its [grammar](https://github.com/cliff-format/cliff/blob/main/spec/abnf/cliff-1.1.abnf).
+2. Add a minimal example to the appropriate [fixture directory](tests/fixtures/).
+   Include the expected diagnostic and line in [the negative fixture manifest](configs/invalid-v2.json)
+   for each invalid example.
+3. Update the [validator](tools/cliff_validator.py) and the corresponding
+   regression tests. For a tolerant repair, include a case that Appendix C
+   requires the parser to refuse.
 
-All contributions are under the MIT License.
+| Fixture directory | Expected result |
+| --- | --- |
+| `valid/` | Exit 0 with no errors. |
+| `invalid/` | Exit with a nonzero status and the expected diagnostic. |
+| `layout/` | Warn by default. Fail with `--check-layout`. |
+| `style/` | Exit 0 and emit a `STYLE` warning with `--style`. |
+| `tolerant/` | Repair eligible inputs with `--tolerant` and reject forbidden repairs. |
+
+Treat the [style guide](https://github.com/cliff-format/cliff/blob/main/style/README.md)
+as advisory. An identifier can use letters, digits, underscores, and hyphens.
+Preserve spelling and case. A single trailing comma or semicolon is valid in
+CLIFF 1.1. A second terminator is a syntax error. Use the
+[reference lists](https://github.com/cliff-format/cliff/tree/main/references)
+for emotion and status tags.
+
+## Change a benchmark
+
+Document each format's dialect and the fields it preserves. Add controls that
+expose lost or altered text. Keep scoring changes separate from changes to
+the measured inputs. For external data, review the
+[data card](docs/external-data.md) before downloading or sharing any material.
+
+Add reference translations to [the quality fixtures](tests/quality/) and
+deterministic edits to [the edit tasks](tests/edit-robustness/tasks.json).
+Keep failed examples in the denominator.
+
+## Submit a change
+
+1. Create a work branch from `dev`.
+2. Run `python tools/check.py` and review the
+   [acceptance criteria](docs/acceptance-criteria.md). For changes to the
+   external audit, also [replay the full audit](README.md#verify-the-external-audit).
+3. Open a pull request against `dev`. Summarize the changes, checks, and any
+   remaining failures. Follow the [version control policy](docs/version-control.md)
+   for commit subjects and release merges.
+
+Code contributions use the [MIT License](LICENSE). Third-party texts retain
+their own licensing terms.
