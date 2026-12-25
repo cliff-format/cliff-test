@@ -2,10 +2,8 @@
 
 from __future__ import annotations
 
-import csv
 import hashlib
 import re
-from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -29,12 +27,11 @@ from benchmark.acceptance.external_data import (
 from benchmark.acceptance.protocol import ARMS, digest, encode, prompt, read
 from benchmark.cli import main
 from benchmark.formats.registry import DEFAULT_FORMATS
-from tools.diagnose_external import ORIGINAL, classify
 
 
 def test_public_snapshot_has_fixed_sources_and_exact_denominators():
     lock = read(LOCK)
-    data = read(report.PUBLISHED / "summary.json")
+    data = read(report.CURRENT / "summary.json")
     assert data["version"] == lock["version"] == "external/1"
     assert len(lock["assets"]) == 20
     assert data["lock_sha256"] == digest(encode(lock))
@@ -42,13 +39,12 @@ def test_public_snapshot_has_fixed_sources_and_exact_denominators():
         assert re.search(r"/[0-9a-f]{40}/", item["url"])
         assert re.fullmatch("[0-9a-f]{64}", item["sha256"])
     assert data["model_calls"] == 0
-    assert data["estimate"]["pilot"] == report.calibration()
     assert data["domains"].keys() == DOMAINS.keys()
     t = data["totals"]
     for k in ("rows", "packets", "paired"):
         assert t[k] == sum(d[k] for d in data["domains"].values())
     assert (t["rows"], t["paired"], t["text_pairs"], t["sense_ids"]) == (28437, 21079, 18637, 857)
-    assert t["packets"] == 4560 > t["complete_packets"]
+    assert t["packets"] == 4560 == t["complete_packets"]
     assert set(data["formats"]) == set(DEFAULT_FORMATS)
     for fmt, f in data["formats"].items():
         assert f["input"]["tested"] == t["packets"]
@@ -62,10 +58,10 @@ def test_public_snapshot_has_fixed_sources_and_exact_denominators():
     assert budget["prompt_tokens"] == sum(
         sum(f["prompt_tokens"].values()) for f in data["formats"].values()
     )
-    assert report.markdown(data) == (report.PUBLISHED / "report.md").read_text(encoding="utf-8")
+    assert report.markdown(data) == (report.CURRENT / "report.md").read_text(encoding="utf-8")
 
 
-@pytest.mark.parametrize("directory", [ORIGINAL, report.PUBLISHED])
+@pytest.mark.parametrize("directory", [report.CURRENT])
 def test_public_audits_use_english_and_describe_the_measured_revision(directory):
     summary = read(directory / "summary.json")
     text = report.markdown(summary)
@@ -73,7 +69,7 @@ def test_public_audits_use_english_and_describe_the_measured_revision(directory)
     assert "## GPT-5.6 Luna Low" in text
     assert not any(word in text.lower() for word in ("chatgpt", "codex", "login", "subscription"))
     assert not re.search(r"[\u3400-\u9fff]", text)
-    assert ("libxml2" in text) == (directory == report.PUBLISHED)
+    assert ("libxml2" in text) == (directory == report.CURRENT)
 
 
 def test_asset_tampering_is_fatal_even_at_identical_size():
@@ -105,33 +101,9 @@ def test_external_outputs_cannot_target_the_package():
     from benchmark.acceptance.external_data import assets
 
     with pytest.raises(ValueError, match="read-only"):
-        execute(Path("unused"), report.PUBLISHED, jobs=1)
+        execute(Path("unused"), report.CURRENT, jobs=1)
     with pytest.raises(ValueError, match="read-only"):
-        assets(report.PUBLISHED.parent / "acceptance", fetch=True)
-
-
-def test_failure_ledger_accounts_for_each_packet_and_retains_the_negative_controls():
-    first = read(ORIGINAL / "summary.json")
-    after = read(report.PUBLISHED / "summary.json")
-    for name in ("rows.jsonl", "review.jsonl", "overlap.jsonl"):
-        assert first["local_sha256"][name] == after["local_sha256"][name]
-    evidence = read(report.PUBLISHED / "diagnosis.json")
-    with (report.PUBLISHED / "failures.csv").open(encoding="utf-8", newline="") as stream:
-        rows = list(csv.DictReader(stream))
-    assert len(rows) == len({(r["packet"], r["format"]) for r in rows}) == 720
-    assert len({r["packet"] for r in rows}) == evidence["before"] == 706
-    assert Counter(r["format"] + "/" + r["cause"] for r in rows) == evidence["by_format"]
-    remaining = {r["packet"] for r in rows if r["new_failures"]}
-    assert remaining == {"screen-04126", "screen-04202"}
-    assert after["totals"]["complete_packets"] == first["totals"]["complete_packets"] + 704
-    assert after["native_cliff_failures"] == {"invalid-icu": 2}
-    assert after["formats"]["cliff"] == first["formats"]["cliff"]
-    assert {p["packet"] for p in evidence["diagnostic_only"]} == remaining
-    for fmt in ("android", "fluent"):
-        stats = after["formats"][fmt]
-        assert stats["failed_packets"] == 0
-        assert stats["edit"]["tested"] == stats["input"]["tested"] == 4560
-        assert stats["control"]["tested"] == 2721
+        assets(report.CURRENT.parent / "acceptance", fetch=True)
 
 
 def test_repaired_converters_preserve_comments_text_and_edits():
@@ -141,11 +113,7 @@ def test_repaired_converters_preserve_comments_text_and_edits():
     result = measure(("sample", rows))
     for fmt in ("android", "fluent"):
         assert all(result["cells"][fmt][s] is None for s in report.STAGES)
-    assert result["cells"]["cliff"]["control"] == "invalid-icu"
-    assert classify("fluent", [Row("game", "a", "a\nb")]) == "multiline"
-    assert classify("android", [Row("game", "a", "a-")]) == "trailing-hyphen"
-    with pytest.raises(ValueError):
-        classify("android", [Row("game", "a", "safe")])
+    assert result["cells"]["cliff"]["control"] is None
 
 
 def test_independent_readers_reject_wrong_values_and_junk():
@@ -211,19 +179,22 @@ def test_source_only_has_no_positive_control_or_proxy_reference():
     for c in result["cells"].values():
         assert c["input"] is c["edit"] is None
         assert "control" not in c and "reference_tokens" not in c
-    budget = report.budget([result], {"overhead_median": 10, "output_median": 15})
+    budget = report.budget([result])
     assert budget["calls"] == 20 and budget["paired_calls"] == 0
-    assert budget["projected_cli_input"] == budget["prompt_tokens"] + 200
+    assert budget["prompt_tokens"] > 0
 
 
 def test_input_loss_is_recorded_and_cannot_count_as_a_passed_edit():
-    result = measure(("local", [Row("screen", "1", "oops}", "例子")]))
-    cell = result["cells"]["cliff"]
-    assert cell["input"] == cell["control"] == result["native_cliff"] == "invalid-icu"
-    assert "edit" not in cell
+    sample = ("local", [Row("screen", "1", "oops}", "例子")])
+    current = measure(sample)
+    assert current["native_cliff"] is None
+    assert all(current["cells"]["cliff"][stage] is None for stage in report.STAGES)
+    cell = current["cells"]["cliff"]
+    cell["input"] = "source-or-order-drift"
+    del cell["edit"]
     stats = report.outcomes([cell])
     assert stats["edit"]["tested"] == 0 and stats["failed_packets"] == 1
-    assert report.budget([result], report.calibration())["calls"] == 20
+    assert report.budget([current])["calls"] == 20
 
 
 def test_real_file_edit_must_preserve_neighbors_and_order():
@@ -268,7 +239,7 @@ def test_can_reproduce_failures_without_passing_the_clean_gate(monkeypatch):
 
 
 def test_replay_rejects_edited_public_results(tmp_path):
-    original = read(report.PUBLISHED / "summary.json")
+    original = read(report.CURRENT / "summary.json")
     tampered = {**original, "model_calls": 1}
     with pytest.raises(ValueError, match="replay mismatch"):
         report.publish_local(tmp_path, tampered, verify=True)

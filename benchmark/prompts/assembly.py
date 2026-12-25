@@ -39,32 +39,9 @@ TRANSLATION_COMPONENTS = (
 )
 INSTRUCTION_COMPONENTS = ("spec.digest", "format.notes", "cliff.examples")
 
-#: How much CLIFF specification reaches the prompt.
-#:
-#: ``digest``    the writer-facing digest plus the full text of the specification
-#:               (the behaviour of every run recorded before the prompt redesign)
-#: ``examples``  the example-driven prompt: the legal key names per scope, the
-#:               closed vocabularies, task verbs and two conforming documents,
-#:               with the specification text dropped. The fact set is bounded by
-#:               ``.tools/probe_repairs.py``: it states only what a tolerant read
-#:               cannot repair, because a repaired deviation is a recorded cost
-#:               rather than a failure.
-#: ``spec``      the specification itself, compressed to its normative content by
-#:               ``cliff_rules``: the ABNF, the semantic constraints it carries,
-#:               the field tables of sections 7-9 and the closed vocabularies,
-#:               read from the specification repository at build time, plus the few
-#:               framing paragraphs that exist only because a *prompt* needs them
-#:               (named in ``cliff_rules.WRITTEN_HERE``). 2 925 tokens against
-#:               16 803 for the full text, and the parts that could go stale are
-#:               the ones a machine reads out of the document, not a hand-kept
-#:               restatement of it.
+# The digest uses the current ABNF, examples add the HUD fixture and
+# the spec style uses a short list of field scopes and editing rules.
 PROMPT_STYLES = ("digest", "examples", "spec")
-#: What a configuration that names no style gets. It is the shipped style, because
-#: the alternative is worse than it looks: `digest` renders the 21 393-token legacy
-#: prompt, which carries the very markup vocabulary this project removed from every
-#: other style (the full specification text, which only `digest` still sends). A
-#: default that silently selects the one prompt the design work disowned is a trap,
-#: so the default and the shipped configuration agree.
 DEFAULT_PROMPT_STYLE = "spec"
 
 
@@ -121,24 +98,11 @@ def build_translation_prompt(
     spec = get_format(format_id)
     budget = PromptBudget(tokenizer=tokenizer.name)
 
-    # The CLIFF digest is split: core rules stay in system, the writer
-    # supplement and edit-safety reminder are in the user message near the
-    # file to edit.
-    notes = templates.FORMAT_NOTES.get(format_id, "")
     example_driven = prompt_style == "examples" and format_id == "cliff"
     spec_driven = prompt_style == "spec" and format_id == "cliff"
-    if example_driven or spec_driven:
-        # CLIFF_FACTS opens with the same orientation in its own words, so the notes
-        # block would state it a second time in the same message. Dropping it is part
-        # of the same rule as the deliverable statement above: a composed prompt says
-        # each thing once, in the place the style puts it. For the `spec` style the
-        # whole of FORMAT_NOTES is a hand-written restatement of the block that
-        # follows it.
-        notes = ""
     carries_own_rules = example_driven or spec_driven
-    digest = (
-        build_grammar_plus() if (format_id == "cliff" and not carries_own_rules) else ""
-    )
+    notes = "" if carries_own_rules else templates.FORMAT_NOTES.get(format_id, "")
+    digest = build_grammar_plus() if format_id == "cliff" and not carries_own_rules else ""
     system_digest = ""
     user_digest = ""
     if digest:
@@ -154,17 +118,9 @@ def build_translation_prompt(
                 system_digest = digest
         else:
             system_digest = digest
-    # In the example-driven style the stated facts take the digest's place in the
-    # system message and the task verbs become CLIFF-specific. Everything else
-    # (system role, format notes, terminology policy, glossary workflow, context
-    # hint, document) is unchanged, so a comparison isolates what was removed.
     if example_driven:
         system_digest = cliff_prompt_v2.CLIFF_FACTS
     elif spec_driven:
-        # The specification's own rules, compressed and read from the specification
-        # repository. Nothing hand-written is added: the answer shape, the escape
-        # rules, the required fields and the key scopes are all in this block, so a
-        # second restatement would be a second source of truth.
         system_digest = cliff_rules.build_normative_rules()
 
     system_parts = [templates.SYSTEM_ROLE]
@@ -192,30 +148,8 @@ def build_translation_prompt(
         if spec.bilingual
         else templates.OUTPUT_RULES_MONOLINGUAL.format(target_language=target_language)
     )
-    # Where the terminology workflow is stated changes whether it is obeyed:
-    # 'appendix' puts it after the format notes, 'deliverable' promotes the
-    # deliverable statement into the numbered task rules, and 'front' additionally
-    # moves the workflow itself before the specification block. The ablation behind
-    # the default is recorded in docs/clarion-prompting.md.
-    #
-    # The style changes *where* the deliverable is stated and never states it twice:
-    # the statement used to be both prefixed here and appended to the rules below,
-    # so the shipped 'deliverable' configuration sent the same paragraph twice in
-    # one message. A composed prompt is read by a model, not by a diff, and a
-    # repetition reads as emphasis nobody asked for while costing tokens on every
-    # call. `tests/benchmark/test_tools.py` asserts no paragraph repeats.
     workflow_enabled = format_id == "cliff" and allow_glossary_output
-    workflow_block = ""
-    if workflow_enabled and not spec_driven:
-        # The `spec` style states the glossary rules inside the specification block
-        # (section 13.2), so the hand-written workflow would be a second statement of
-        # the same rules - and the one that can go stale.
-        workflow_block = templates.GLOSSARY_WORKFLOW
-    # The *deliverable* statement is a statement about this task, not a rule of the
-    # format: it is what tells the model that the glossary is expected of the run it
-    # is in, where the specification block only says what a glossary is. Cell A of
-    # the glossary ablation (see docs/clarion-prompt-design.md) is exactly this line
-    # switched on with no shape given, which is how the two are told apart.
+    workflow_block = templates.GLOSSARY_WORKFLOW if workflow_enabled else ""
     deliverable_enabled = workflow_enabled
 
     rules_block = f"{rules}\n\n{output_rules}"
@@ -234,8 +168,6 @@ def build_translation_prompt(
         )
     blocks.append(rules_block)
     budget.add("task.rules", "user", rules_block, tokenizer)
-
-
 
     if workflow_block and workflow_style == "front":
         blocks.append(workflow_block)
@@ -265,21 +197,18 @@ def build_translation_prompt(
         # The examples replace both the specification text and the edit-safety
         # reminder: `CLIFF_TASK_RULES` already carries the identifier and layout
         # verbs, and `CLIFF_SHAPE_EXAMPLES` shows the constructs they describe.
-        blocks.append(cliff_prompt_v2.EXAMPLES)
-        budget.add("cliff.examples", "user", cliff_prompt_v2.EXAMPLES, tokenizer)
+        examples = cliff_prompt_v2.EXAMPLES
+        if not examples:
+            raise ValueError("missing CLIFF 1.2 example")
+        blocks.append(examples)
+        budget.add("cliff.examples", "user", examples, tokenizer)
     elif spec_reference and format_id == "cliff" and not carries_own_rules and SPEC_FILE.exists():
-        # Never for the two styles that carry their own CLIFF rules: the `spec` style
-        # *is* the specification compressed, and appending the full text as well would
-        # pay 16 838 tokens for a second copy of what the block already states. The
-        # assembly asserted that in a paid run before this guard existed (a `spec`
-        # prompt came out at 20 016 tokens, the full-text total plus the digest).
         full_spec = read_text(SPEC_FILE)
         spec_ref = (
             "===== REFERENCE: FULL CLIFF SPECIFICATION =====\n"
             "Before writing the answer, consult the relevant sections of this "
             "full specification. For long files or dense context this is "
-            "required.\n\n"
-            + full_spec
+            "required.\n\n" + full_spec
         )
         blocks.append(spec_ref)
         budget.add("spec.reference", "user", spec_ref, tokenizer)

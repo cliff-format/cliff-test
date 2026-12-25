@@ -32,8 +32,9 @@ _LATIN = re.compile(r"[A-Za-z]")
 _PLACEHOLDER = re.compile(r"%\d*\$?[sdf@]|\{[A-Za-z0-9_]+\}|<[a-zA-Z/][^>]*>")
 
 
-def _vacuous(kind: str, params: dict[str, Any], source: str, reference: str,
-             occurrences: int) -> str | None:
+def _vacuous(
+    kind: str, params: dict[str, Any], source: str, reference: str, occurrences: int
+) -> str | None:
     """Return why a rule can never fail, or None when it carries signal.
 
     A rule that passes no matter what the model writes inflates the rule count
@@ -111,15 +112,18 @@ def lint_file(corpus_file: CorpusFile) -> list[LintFinding]:
     for item in results:
         if item.severity == "error" and not item.passed:
             findings.append(
-                LintFinding(name, item.entry, "reference-fails-own-rule",
-                            f"{item.kind}: {item.detail}")
+                LintFinding(
+                    name, item.entry, "reference-fails-own-rule", f"{item.kind}: {item.detail}"
+                )
             )
 
     for _source, ids in _pairs_by_source(corpus_file).items():
         stems = set()
         for entry_id in ids:
-            match = _NEUTRAL_SUFFIX.match(entry_id)
-            stems.add(match.group("stem") if match else entry_id)
+            # The neutral suffix constraint applies to the local name, not its group.
+            local_name = entry_id.rsplit(".", 1)[-1]
+            match = _NEUTRAL_SUFFIX.match(local_name)
+            stems.add(match.group("stem") if match else local_name)
         if len(stems) > 1:
             findings.append(
                 LintFinding(
@@ -134,12 +138,16 @@ def lint_file(corpus_file: CorpusFile) -> list[LintFinding]:
 
     for group in corpus_file.document.groups:
         for entry in group.entries:
-            reference = references.get(entry.id, "")
+            reference = references.get(corpus_file.entry_key(group, entry), "")
             context = f"{entry.context or ''} {group.context or ''}"
             if reference and len(reference) > 3 and reference in context:
                 findings.append(
-                    LintFinding(name, entry.id, "context-contains-answer",
-                                "the context line repeats the reference translation")
+                    LintFinding(
+                        name,
+                        entry.id,
+                        "context-contains-answer",
+                        "the context line repeats the reference translation",
+                    )
                 )
 
     lowered = [text.lower() for text in sources.values()]
@@ -152,7 +160,8 @@ def lint_file(corpus_file: CorpusFile) -> list[LintFinding]:
             reason = _vacuous(rule.kind, rule.params, source, reference, occurrences)
             if reason:
                 findings.append(
-                    LintFinding(name, entry_id, "rule-without-signal",
-                                f"{rule.id} ({rule.kind}): {reason}")
+                    LintFinding(
+                        name, entry_id, "rule-without-signal", f"{rule.id} ({rule.kind}): {reason}"
+                    )
                 )
     return findings

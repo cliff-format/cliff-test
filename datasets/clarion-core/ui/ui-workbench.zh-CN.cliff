@@ -1,4 +1,4 @@
-CLIFF 1.1
+CLIFF 1.2
 namespace: clarion
 clan: ui-workbench
 source-language: en-US
@@ -115,18 +115,21 @@ type: sentence
 emotion: [mechanical]
 
 <msg-row-count>
+format: mf1
 source: "{rows, plural, one {# row copied to the scratch table} other {# rows copied to the scratch table}}"
 target: "{rows, plural, other {已向草稿表复制 # 行}}"
 status: final
 context: "Counter under the preview table; the workbench substitutes the number of rows it has copied so far."
 
 <msg-table-state>
+format: mf1
 source: "{state, select, ready {Scratch table ready} building {Building the scratch table} other {Scratch table failed}}"
 target: "{state, select, ready {草稿表已就绪} building {正在生成草稿表} other {草稿表生成失败}}"
 status: final
 context: "Banner at the top of the panel that holds the copied result set; the workbench passes the state name."
 
 <msg-welcome-back>
+format: mf1
 source: "Welcome back, {name}. Your last run took 12 minutes."
 target: "欢迎回来，{name}。你上一次运行用了 12 分钟。"
 status: final
@@ -134,6 +137,7 @@ emotion: [polite]
 context: "Greeting on the workbench home page after sign-in; the placeholder carries the analyst's display name."
 
 <msg-job-outcome>
+format: mf1
 source: "{state, select, running {The job is still running} done {The job finished} failed {The job failed} other {The job state is unknown}}"
 target: "{state, select, running {任务仍在运行} done {任务已完成} failed {任务失败} other {任务状态未知}}"
 status: final

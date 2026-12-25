@@ -15,7 +15,7 @@
     "notes": "Original text, therefore free of training-data contamination."
   },
   "items": {
-    "water-holds": {
+    "clarion.lit-classical.aphorisms.water-holds": {
       "reference": "Water turns clear only when still; a vessel overfilled will tip.",
       "alternatives": [],
       "difficulty": "easy",
@@ -33,11 +33,12 @@
               "guys",
               "email"
             ]
-          }
+          },
+          "entry": "clarion.lit-classical.aphorisms.water-holds"
         }
       ]
     },
-    "mountain-river": {
+    "clarion.lit-classical.aphorisms.mountain-river": {
       "reference": "The mountain is not made taller by climbing; the river does not turn back for having flowed.",
       "alternatives": [],
       "difficulty": "easy",
@@ -52,11 +53,12 @@
           "params": {
             "min": 2.5,
             "max": 5.5
-          }
+          },
+          "entry": "clarion.lit-classical.aphorisms.mountain-river"
         }
       ]
     },
-    "mirror": {
+    "clarion.lit-classical.aphorisms.mirror": {
       "reference": "The mirror cannot behold itself, therefore it beholds others; the spring cannot drink itself, therefore it quenches thirst.",
       "alternatives": [],
       "difficulty": "normal",
@@ -74,7 +76,8 @@
               "guys",
               "email"
             ]
-          }
+          },
+          "entry": "clarion.lit-classical.aphorisms.mirror"
         },
         {
           "id": "mirror-parallelism",
@@ -83,11 +86,12 @@
             "pattern": "therefore it .*; the .* therefore it ",
             "mode": "match",
             "ignore_case": true
-          }
+          },
+          "entry": "clarion.lit-classical.aphorisms.mirror"
         }
       ]
     },
-    "scale": {
+    "clarion.lit-classical.aphorisms.scale": {
       "reference": "A foot is short, an inch is long; each serves where it is fit.",
       "alternatives": [],
       "difficulty": "easy",
@@ -96,7 +100,7 @@
       ],
       "rules": []
     },
-    "lantern-heart": {
+    "clarion.lit-classical.aphorisms.lantern-heart": {
       "reference": "The flame that burns high spends its oil quickly; the light that burns faint keeps the night long.",
       "alternatives": [],
       "difficulty": "normal",
@@ -110,7 +114,8 @@
           "kind": "require",
           "params": {
             "text": "spends its oil"
-          }
+          },
+          "entry": "clarion.lit-classical.aphorisms.lantern-heart"
         },
         {
           "id": "lantern-heart-no-anachronism",
@@ -121,11 +126,12 @@
               "guys",
               "email"
             ]
-          }
+          },
+          "entry": "clarion.lit-classical.aphorisms.lantern-heart"
         }
       ]
     },
-    "parallel-prose-1": {
+    "clarion.lit-classical.parallel-prose.parallel-prose-1": {
       "reference": "As fold upon fold of crags keeps its cloud at the summit, so a cold river a thousand miles long sends the boat toward the sky.",
       "alternatives": [],
       "difficulty": "hard",
@@ -139,7 +145,8 @@
           "params": {
             "pattern": "As .* so ",
             "mode": "match"
-          }
+          },
+          "entry": "clarion.lit-classical.parallel-prose.parallel-prose-1"
         },
         {
           "id": "parallel-prose-1-ratio",
@@ -147,11 +154,12 @@
           "params": {
             "min": 4.0,
             "max": 7.5
-          }
+          },
+          "entry": "clarion.lit-classical.parallel-prose.parallel-prose-1"
         }
       ]
     },
-    "parallel-prose-2": {
+    "clarion.lit-classical.parallel-prose.parallel-prose-2": {
       "reference": "As the silent gorge returns no answer, Cangwu hears the bell; as the faint lamp trembles of itself, Cangwu casts its light upon the water.",
       "alternatives": [],
       "difficulty": "hard",
@@ -166,7 +174,8 @@
           "params": {
             "pattern": "Cangwu[\\s\\S]*Cangwu",
             "mode": "match"
-          }
+          },
+          "entry": "clarion.lit-classical.parallel-prose.parallel-prose-2"
         },
         {
           "id": "parallel-prose-2-structure",
@@ -174,11 +183,12 @@
           "params": {
             "pattern": "As .*; as .*",
             "mode": "match"
-          }
+          },
+          "entry": "clarion.lit-classical.parallel-prose.parallel-prose-2"
         }
       ]
     },
-    "quatrain-1": {
+    "clarion.lit-classical.quatrain.quatrain-1": {
       "reference": "The ferry-lamp burns low;",
       "alternatives": [],
       "difficulty": "normal",
@@ -191,11 +201,12 @@
           "kind": "require",
           "params": {
             "text": "ferry-lamp"
-          }
+          },
+          "entry": "clarion.lit-classical.quatrain.quatrain-1"
         }
       ]
     },
-    "quatrain-2": {
+    "clarion.lit-classical.quatrain.quatrain-2": {
       "reference": "Rain slants on the cold stream.",
       "alternatives": [],
       "difficulty": "normal",
@@ -204,7 +215,7 @@
       ],
       "rules": []
     },
-    "quatrain-3": {
+    "clarion.lit-classical.quatrain.quatrain-3": {
       "reference": "The tide returns whatever the river bore;",
       "alternatives": [],
       "difficulty": "normal",
@@ -213,7 +224,7 @@
       ],
       "rules": []
     },
-    "quatrain-4": {
+    "clarion.lit-classical.quatrain.quatrain-4": {
       "reference": "One bell of bronze rings from the far shore.",
       "alternatives": [],
       "difficulty": "normal",
@@ -227,7 +238,8 @@
           "params": {
             "pattern": "rings from the far shore",
             "mode": "match"
-          }
+          },
+          "entry": "clarion.lit-classical.quatrain.quatrain-4"
         }
       ]
     }

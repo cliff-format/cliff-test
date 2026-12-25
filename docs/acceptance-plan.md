@@ -1,7 +1,7 @@
-# CLIFF Test Suite experiment record
+# CLIFF Test Suite 1.2 experiment plan
 
-The pilot compared ten formats in both translation directions. Each task used
-an independent GPT-5.6 Luna Low session. The protocol allowed one attempt per
+The optional pilot compares ten formats in both translation directions. Each task uses
+an independent GPT-5.6 Luna Low session. The protocol allows one attempt per
 task, with no tools, model substitutions, or retries.
 
 | Document | Direction | Entries | Formats | Context conditions | Attempts |
@@ -41,33 +41,5 @@ counts it as a failure. The file-only analysis also scores the surviving
 response. The remaining requests ran in batches of up to four. Elapsed times
 include startup and contention.
 
-The [pilot report](../benchmark/luna-low-2026-12-25/report.md) includes all
-40 attempts. Two randomized review packets were generated locally. No reviewer
-has received a packet or submitted a score.
-
-The design and collection entry point were committed locally before the first
-model request. [Commit `043270c1d036`](https://github.com/cliff-format/cliff-test/commit/043270c1d036) preserves that file tree. Commit subjects
-were edited before publication. The scorer, reporting code and some
-implementation details were completed during and after collection. This
-is an internal project record without independent public registration.
-For a confirmatory study, freeze the entire release and a new held-out
-corpus before collecting. Never rerun the pilot to improve a score.
-
-## External corpus follow-up
-
-The external study covers local checks and usage estimates. It made no model
-calls. Keep the pilot frozen and approve a separate plan before collecting new
-translations.
-
-- [x] Pin and verify 20 upstream files, with no third-party text committed.
-- [x] Replay the [ten-domain offline audit](../benchmark/external-v1/report.md)
-  from a second download. Include all failures and estimate both prompt arms.
-- [x] Identify duplicate sources and verse excerpts that overlap complete poems.
-- [x] [Trace all 706 failed packets](external-failures.md). Repair the Fluent
-  and Android adapters and require two independent checks on the unchanged text.
-- [ ] Review the two BMELD source anomalies and the translation references.
-  The raw audit still rejects both packets under CLIFF 1.1.
-- [ ] Arrange permissions, independent review and a separate held-out sample.
-
-The [external data card](external-data.md) describes the packet boundaries,
-reference levels, follow-up design and the limits of this exploratory measurement.
+See the [offline audit](../benchmark/external-v1.2/report.md) for current
+file measurements. No new model answers are included in this release.

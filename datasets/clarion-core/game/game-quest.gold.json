@@ -16,7 +16,7 @@
     "notes": "Original text written for this benchmark, therefore free of training-data contamination. The game, its characters and its quest line are invented and share nothing with the Emberveil file in the same stratum."
   },
   "items": {
-    "brief-tide-run": {
+    "clarion.game-quest.quest.brief.brief-tide-run": {
       "reference": "潮水一天转向两次，港口也就一天两次忘记谁欠了谁。趁涨水之前把封缄货单送到码头总管手里，账目就能再干净一晚。",
       "alternatives": [
         "潮水一天转向两次，港口也就一天两次忘掉谁欠了谁。趁水位上涨之前把封缄货单送到码头总管手里，账目就还能再干净一晚。"
@@ -33,11 +33,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.brief.brief-tide-run"
         }
       ]
     },
-    "brief-ninth-light": {
+    "clarion.game-quest.quest.brief.brief-ninth-light": {
       "reference": "九盏灯环绕着内海。其中八盏由港口行会照看，最后一盏立在一块行会假装看不见的礁石上，却从未熄灭过。",
       "difficulty": "easy",
       "tags": [
@@ -51,11 +52,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.brief.brief-ninth-light"
         }
       ]
     },
-    "quest-title-last-watch": {
+    "clarion.game-quest.quest.brief.quest-title-last-watch": {
       "reference": "柳的最后一班岗",
       "alternatives": [
         "柳的最后一班守夜"
@@ -81,7 +83,8 @@
               "维洛",
               "柳树"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.brief.quest-title-last-watch"
         },
         {
           "id": "quest-title-last-watch-no-trailing",
@@ -93,11 +96,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.brief.quest-title-last-watch"
         }
       ]
     },
-    "journal-note-order": {
+    "clarion.game-quest.quest.brief.journal-note-order": {
       "reference": "马洛要先看过货单才会开闸，所以在目标 1 签收之前，目标 2 一直是锁住的。",
       "difficulty": "hard",
       "tags": [
@@ -115,12 +119,14 @@
               "目标 2"
             ],
             "any_of": false
-          }
+          },
+          "entry": "clarion.game-quest.quest.brief.journal-note-order"
         },
         {
           "id": "journal-note-order-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.quest.brief.journal-note-order"
         },
         {
           "id": "journal-note-order-name",
@@ -135,23 +141,26 @@
               "髓",
               "马罗"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.brief.journal-note-order"
         },
         {
           "id": "journal-note-order-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.quest.brief.journal-note-order"
         },
         {
           "id": "journal-note-order-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.brief.journal-note-order"
         }
       ]
     },
-    "brief-warning-fog": {
+    "clarion.game-quest.quest.brief.brief-warning-fog": {
       "reference": "雾会毫无预兆地从西边压过来。如果看不见下一盏灯，就停桨等着：这里的水流很有耐心，早晚会把你带回码头。",
       "difficulty": "easy",
       "tags": [
@@ -165,11 +174,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.brief.brief-warning-fog"
         }
       ]
     },
-    "objective-03a": {
+    "clarion.game-quest.quest.objectives.objective-03a": {
       "reference": "把封缄货单交给马洛",
       "difficulty": "normal",
       "tags": [
@@ -183,14 +193,16 @@
           "kind": "max-width",
           "params": {
             "cells": 24
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03a"
         },
         {
           "id": "objective-03a-full",
           "kind": "require",
           "params": {
             "text": "封缄货单"
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03a"
         },
         {
           "id": "objective-03a-not-short",
@@ -199,7 +211,8 @@
             "texts": [
               "送单"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03a"
         },
         {
           "id": "objective-03a-name",
@@ -214,7 +227,8 @@
               "髓",
               "马罗"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03a"
         },
         {
           "id": "objective-03a-no-trailing",
@@ -226,11 +240,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03a"
         }
       ]
     },
-    "objective-03b": {
+    "clarion.game-quest.quest.objectives.objective-03b": {
       "reference": "送单给马洛",
       "difficulty": "hard",
       "tags": [
@@ -244,14 +259,16 @@
           "kind": "max-width",
           "params": {
             "cells": 10
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03b"
         },
         {
           "id": "objective-03b-short",
           "kind": "require",
           "params": {
             "text": "送单"
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03b"
         },
         {
           "id": "objective-03b-not-full",
@@ -260,7 +277,8 @@
             "texts": [
               "封缄货单"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03b"
         },
         {
           "id": "objective-03b-name",
@@ -275,7 +293,8 @@
               "髓",
               "马罗"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03b"
         },
         {
           "id": "objective-03b-no-trailing",
@@ -287,11 +306,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-03b"
         }
       ]
     },
-    "objective-04a": {
+    "clarion.game-quest.quest.objectives.objective-04a": {
       "reference": "恢复潮闸的动力供应",
       "difficulty": "normal",
       "tags": [
@@ -305,14 +325,16 @@
           "kind": "max-width",
           "params": {
             "cells": 24
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-04a"
         },
         {
           "id": "objective-04a-full",
           "kind": "require",
           "params": {
             "text": "供应"
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-04a"
         },
         {
           "id": "objective-04a-not-short",
@@ -321,7 +343,8 @@
             "texts": [
               "通电"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-04a"
         },
         {
           "id": "objective-04a-no-trailing",
@@ -333,11 +356,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-04a"
         }
       ]
     },
-    "objective-04b": {
+    "clarion.game-quest.quest.objectives.objective-04b": {
       "reference": "潮闸通电",
       "difficulty": "hard",
       "tags": [
@@ -351,14 +375,16 @@
           "kind": "max-width",
           "params": {
             "cells": 10
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-04b"
         },
         {
           "id": "objective-04b-short",
           "kind": "require",
           "params": {
             "text": "通电"
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-04b"
         },
         {
           "id": "objective-04b-not-full",
@@ -368,7 +394,8 @@
               "恢复",
               "供应"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-04b"
         },
         {
           "id": "objective-04b-no-trailing",
@@ -380,11 +407,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-04b"
         }
       ]
     },
-    "objective-relight": {
+    "clarion.game-quest.quest.objectives.objective-relight": {
       "reference": "在退潮之前重新点亮第九灯",
       "difficulty": "normal",
       "tags": [
@@ -403,14 +431,16 @@
               "九号灯",
               "第九盏灯"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-relight"
         },
         {
           "id": "objective-relight-term",
           "kind": "require",
           "params": {
             "text": "第九灯"
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-relight"
         },
         {
           "id": "objective-relight-no-trailing",
@@ -422,11 +452,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-relight"
         }
       ]
     },
-    "objective-count-crates": {
+    "clarion.game-quest.quest.objectives.objective-count-crates": {
       "reference": "{secured, plural, other {已固定 # 个板条箱}}",
       "difficulty": "normal",
       "tags": [
@@ -438,16 +469,18 @@
         {
           "id": "objective-count-crates-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.quest.objectives.objective-count-crates"
         },
         {
           "id": "objective-count-crates-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.quest.objectives.objective-count-crates"
         }
       ]
     },
-    "objective-check-lines": {
+    "clarion.game-quest.quest.objectives.objective-check-lines": {
       "reference": "检查东码头的系泊缆绳",
       "difficulty": "easy",
       "tags": [
@@ -466,11 +499,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.objectives.objective-check-lines"
         }
       ]
     },
-    "hail-01a": {
+    "clarion.game-quest.quest.dialogue.hail-01a": {
       "reference": "把提灯递给我吧，朋友。",
       "difficulty": "normal",
       "tags": [
@@ -484,7 +518,8 @@
           "kind": "require",
           "params": {
             "text": "递给我"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-01a"
         },
         {
           "id": "hail-01a-not-demand",
@@ -493,18 +528,20 @@
             "texts": [
               "交出来"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-01a"
         },
         {
           "id": "hail-01a-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-01a"
         }
       ]
     },
-    "hail-01b": {
+    "clarion.game-quest.quest.dialogue.hail-01b": {
       "reference": "把提灯交出来，朋友。",
       "difficulty": "hard",
       "tags": [
@@ -518,7 +555,8 @@
           "kind": "require",
           "params": {
             "text": "交出来"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-01b"
         },
         {
           "id": "hail-01b-not-offer",
@@ -528,18 +566,20 @@
               "递给我",
               "吧"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-01b"
         },
         {
           "id": "hail-01b-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-01b"
         }
       ]
     },
-    "hail-02a": {
+    "clarion.game-quest.quest.dialogue.hail-02a": {
       "reference": "马洛说，码头随时欢迎你。",
       "difficulty": "normal",
       "tags": [
@@ -553,7 +593,8 @@
           "kind": "require",
           "params": {
             "text": "随时欢迎"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-02a"
         },
         {
           "id": "hail-02a-not-menace",
@@ -563,7 +604,8 @@
               "「欢迎」",
               "放话"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-02a"
         },
         {
           "id": "hail-02a-name",
@@ -578,18 +620,20 @@
               "髓",
               "马罗"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-02a"
         },
         {
           "id": "hail-02a-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-02a"
         }
       ]
     },
-    "hail-02b": {
+    "clarion.game-quest.quest.dialogue.hail-02b": {
       "reference": "马洛放话了，码头「欢迎」你上门。",
       "difficulty": "hard",
       "tags": [
@@ -603,7 +647,8 @@
           "kind": "require",
           "params": {
             "text": "「欢迎」"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-02b"
         },
         {
           "id": "hail-02b-not-welcome",
@@ -612,7 +657,8 @@
             "texts": [
               "随时欢迎"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-02b"
         },
         {
           "id": "hail-02b-name",
@@ -627,18 +673,20 @@
               "髓",
               "马罗"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-02b"
         },
         {
           "id": "hail-02b-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.hail-02b"
         }
       ]
     },
-    "dialogue-willow-keeps": {
+    "clarion.game-quest.quest.dialogue.dialogue-willow-keeps": {
       "reference": "柳守着第九灯，一守就是十一个冬天，从没向行会要过一次灯油。",
       "difficulty": "hard",
       "tags": [
@@ -662,7 +710,8 @@
               "维洛",
               "柳树"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.dialogue-willow-keeps"
         },
         {
           "id": "dialogue-willow-keeps-consistency",
@@ -674,25 +723,28 @@
               "九号灯",
               "第九盏灯"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.dialogue-willow-keeps"
         },
         {
           "id": "dialogue-willow-keeps-term",
           "kind": "require",
           "params": {
             "text": "第九灯"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.dialogue-willow-keeps"
         },
         {
           "id": "dialogue-willow-keeps-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.dialogue-willow-keeps"
         }
       ]
     },
-    "dialogue-burn-it": {
+    "clarion.game-quest.quest.dialogue.dialogue-burn-it": {
       "reference": "在马洛的船靠上码头之前，把货单烧掉。冷掉的灰烬什么也不会告诉他。",
       "difficulty": "hard",
       "tags": [
@@ -706,7 +758,8 @@
           "kind": "require",
           "params": {
             "text": "货单"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.dialogue-burn-it"
         },
         {
           "id": "dialogue-burn-it-not-lamp",
@@ -716,7 +769,8 @@
               "提灯",
               "灯笼"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.dialogue-burn-it"
         },
         {
           "id": "dialogue-burn-it-name",
@@ -731,18 +785,20 @@
               "髓",
               "马罗"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.dialogue-burn-it"
         },
         {
           "id": "dialogue-burn-it-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.dialogue-burn-it"
         }
       ]
     },
-    "success-echo": {
+    "clarion.game-quest.quest.dialogue.success-echo": {
       "reference": "从今往后，第九灯归你守。别让我后悔把它交出去。",
       "difficulty": "hard",
       "tags": [
@@ -761,7 +817,8 @@
               "九号灯",
               "第九盏灯"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.success-echo"
         },
         {
           "id": "success-echo-callback",
@@ -772,18 +829,20 @@
               "守"
             ],
             "any_of": false
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.success-echo"
         },
         {
           "id": "success-echo-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.success-echo"
         }
       ]
     },
-    "line-success-tide": {
+    "clarion.game-quest.quest.dialogue.line-success-tide": {
       "reference": "闸门稳住了。不管你在下面做了什么，水都流向了它该去的地方。",
       "difficulty": "easy",
       "tags": [
@@ -797,11 +856,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.line-success-tide"
         }
       ]
     },
-    "line-failure-tide": {
+    "clarion.game-quest.quest.dialogue.line-failure-tide": {
       "reference": "闸门卡死了，码头已经进水。等潮水退下去再来，我们再试一次。",
       "difficulty": "easy",
       "tags": [
@@ -815,11 +875,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.quest.dialogue.line-failure-tide"
         }
       ]
     },
-    "item-relay-grid-desc": {
+    "clarion.game-quest.items.rewards.item-relay-grid-desc": {
       "reference": "整张中继灯网很稳健：单个灯标失效也不会中断整条链路。",
       "difficulty": "normal",
       "tags": [
@@ -841,18 +902,20 @@
             "forbidden": [
               "鲁棒"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.items.rewards.item-relay-grid-desc"
         },
         {
           "id": "item-relay-grid-desc-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.items.rewards.item-relay-grid-desc"
         }
       ]
     },
-    "item-lamp-oil-desc": {
+    "clarion.game-quest.items.rewards.item-lamp-oil-desc": {
       "reference": "一瓶油能让灯在默认灯芯高度下燃烧 30 分钟。",
       "difficulty": "normal",
       "tags": [
@@ -870,28 +933,32 @@
               "缺省",
               "设定值"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.items.rewards.item-lamp-oil-desc"
         },
         {
           "id": "item-lamp-oil-desc-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.items.rewards.item-lamp-oil-desc"
         },
         {
           "id": "item-lamp-oil-desc-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.items.rewards.item-lamp-oil-desc"
         },
         {
           "id": "item-lamp-oil-desc-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.items.rewards.item-lamp-oil-desc"
         }
       ]
     },
-    "item-fog-lamp-desc": {
+    "clarion.game-quest.items.rewards.item-fog-lamp-desc": {
       "reference": "一盏矮胖的黄铜灯，蓝色挡片上满是划痕。它的光并不亮，可在雾里，弱光比强光更不容易散开。",
       "difficulty": "easy",
       "tags": [
@@ -905,11 +972,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.items.rewards.item-fog-lamp-desc"
         }
       ]
     },
-    "achv-marrow-debt": {
+    "clarion.game-quest.items.rewards.achv-marrow-debt": {
       "reference": "马洛的人情债",
       "difficulty": "hard",
       "tags": [
@@ -931,7 +999,8 @@
               "髓",
               "马罗"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.items.rewards.achv-marrow-debt"
         },
         {
           "id": "achv-marrow-debt-no-trailing",
@@ -943,11 +1012,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.items.rewards.achv-marrow-debt"
         }
       ]
     },
-    "achv-nine-nights": {
+    "clarion.game-quest.items.rewards.achv-nine-nights": {
       "reference": "九夜九灯",
       "difficulty": "easy",
       "tags": [
@@ -966,11 +1036,12 @@
               "！",
               "!"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.items.rewards.achv-nine-nights"
         }
       ]
     },
-    "system-welcome-runner": {
+    "clarion.game-quest.system.messages.system-welcome-runner": {
       "reference": "一路顺潮，{playerName}。你上一趟送信是在 3 天前。",
       "difficulty": "normal",
       "tags": [
@@ -986,28 +1057,32 @@
             "patterns": [
               "\\{playerName\\}"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.system.messages.system-welcome-runner"
         },
         {
           "id": "system-welcome-runner-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.system.messages.system-welcome-runner"
         },
         {
           "id": "system-welcome-runner-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.system.messages.system-welcome-runner"
         },
         {
           "id": "system-welcome-runner-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.system.messages.system-welcome-runner"
         }
       ]
     },
-    "system-keybind-lantern": {
+    "clarion.game-quest.system.messages.system-keybind-lantern": {
       "reference": "按住 [E] 键升起提灯，按 [Q] 键发信号。",
       "difficulty": "normal",
       "tags": [
@@ -1024,23 +1099,26 @@
               "[E]",
               "[Q]"
             ]
-          }
+          },
+          "entry": "clarion.game-quest.system.messages.system-keybind-lantern"
         },
         {
           "id": "system-keybind-lantern-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.system.messages.system-keybind-lantern"
         },
         {
           "id": "system-keybind-lantern-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.system.messages.system-keybind-lantern"
         }
       ]
     },
-    "system-signal-range": {
+    "clarion.game-quest.system.messages.system-signal-range": {
       "reference": "信号距离：雾中 120 米，晴空 400 米。",
       "difficulty": "easy",
       "tags": [
@@ -1052,23 +1130,26 @@
         {
           "id": "system-signal-range-numerals",
           "kind": "numerals",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.system.messages.system-signal-range"
         },
         {
           "id": "system-signal-range-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.system.messages.system-signal-range"
         },
         {
           "id": "system-signal-range-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.game-quest.system.messages.system-signal-range"
         }
       ]
     },
-    "system-quest-state": {
+    "clarion.game-quest.system.messages.system-quest-state": {
       "reference": "{state, select, updated {任务已更新} complete {任务完成} other {任务失败}}",
       "difficulty": "normal",
       "tags": [
@@ -1080,7 +1161,8 @@
         {
           "id": "system-quest-state-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.game-quest.system.messages.system-quest-state"
         }
       ]
     }

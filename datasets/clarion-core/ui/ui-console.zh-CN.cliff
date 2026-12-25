@@ -1,4 +1,4 @@
-CLIFF 1.1
+CLIFF 1.2
 namespace: clarion
 clan: ui-console
 source-language: en-US
@@ -96,6 +96,7 @@ type: sentence
 context: "Error toast when the encoder cannot establish the live stream."
 
 <stream-summary>
+format: mf1
 source: "{count, plural, other {# streams}} across {regions, plural, other {# regions}}"
 target: "{count, plural, other {# 路直播流}}，分布于 {regions, plural, other {# 个区域}}"
 status: final
@@ -168,6 +169,7 @@ max-width: 10
 context: "Primary button on the onboarding screen that opens the workspace creation flow."
 
 <welcome-back>
+format: mf1
 source: "Welcome back to Harborline, {name}"
 target: "欢迎回到 Harborline，{name}"
 status: final
@@ -176,6 +178,7 @@ emotion: [polite]
 context: "Greeting heading shown after sign-in, with the account holder's display name."
 
 <workspace-count>
+format: mf1
 source: "{count, plural, one {# workspace} other {# workspaces}}"
 target: "{count, plural, other {# 个工作区}}"
 status: final

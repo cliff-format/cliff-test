@@ -13,6 +13,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from ..formats.arms import Arm
+from ..formats.identity import key_map
 from ..formats.parse import parse_back
 from ..formats.read_mode import DEFAULT_READ_MODE
 from ..formats.render import render
@@ -22,30 +23,46 @@ if TYPE_CHECKING:  # pragma: no cover - typing only
     from cliff_format import CliffDocument
 
 HEADER_FIELDS = ("title", "info", "standard", "dependency", "version")
-ENTRY_FIELDS = ("source", "target", "type", "emotion", "status", "context", "max-width",
-                "reference", "reviewer")
+ENTRY_FIELDS = (
+    "source",
+    "target",
+    "type",
+    "emotion",
+    "status",
+    "context",
+    "max-width",
+    "reference",
+    "reviewer",
+)
 
 
-def _effective(document: CliffDocument) -> dict[str, dict[str, str]]:
+def _effective(
+    document: CliffDocument, modern: bool | None = None, ids: dict[int, str] | None = None
+) -> dict[str, dict[str, str]]:
     ensure_cliff_format()
-    from cliff_format import (
-        effective_context,
-        effective_emotion,
-        effective_max_width,
-        effective_type,
-    )
-
+    if modern is None:
+        # Historical single-entry probes request a short ID. Only expose it if unique.
+        short_ids = [entry.id for _, entry in document.entries()]
+        modern = len(set(short_ids)) != len(short_ids)
     table: dict[str, dict[str, str]] = {}
     for group in document.groups:
         for entry in group.entries:
-            width = effective_max_width(entry, group)
-            table[entry.id] = {
+            fields = document.resolve(group, entry)
+            width = fields["max-width"]
+            key = (
+                ids[id(entry)]
+                if ids
+                else document.canonical_id(group, entry)
+                if modern
+                else entry.id
+            )
+            table[key] = {
                 "source": (entry.source or "").strip(),
                 "target": (entry.target or "").strip(),
-                "type": effective_type(entry, group) or "",
-                "emotion": "|".join(effective_emotion(entry, group)),
+                "type": fields["type"] or "",
+                "emotion": "|".join(fields["emotion"]),
                 "status": entry.status or "",
-                "context": (effective_context(entry, group) or "").strip(),
+                "context": (fields["context"] or "").strip(),
                 "max-width": "" if width is None else str(width),
                 "reference": "|".join(entry.reference),
                 "reviewer": entry.reviewer or "",
@@ -135,8 +152,10 @@ def roundtrip_fidelity(
         return report
 
     report.ok = True
-    original_entries = _effective(document)
-    returned_entries = _effective(outcome.document)
+    original_entries = _effective(document, document.spec_version == "1.2")
+    returned_entries = _effective(
+        outcome.document, ids=key_map(document, outcome.document, format_id)
+    )
     original_header = _header(document)
     returned_header = _header(outcome.document)
 

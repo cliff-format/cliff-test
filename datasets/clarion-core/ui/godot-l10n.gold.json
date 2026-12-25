@@ -20,7 +20,7 @@
     "notes": "Fetched by CLARION recipe 'godot-l10n' (tier vendor)."
   },
   "items": {
-    "ok": {
+    "clarion.godot-l10n.core-error.ok": {
       "reference": "确定",
       "difficulty": "normal",
       "tags": [
@@ -48,7 +48,7 @@
         "reference_sha256": "fac2a67ad87807c4112af2b9201ef929d8c1c80214a6ad5198423398369371a4"
       }
     },
-    "failed": {
+    "clarion.godot-l10n.core-error.failed": {
       "reference": "失败",
       "difficulty": "normal",
       "tags": [
@@ -76,7 +76,7 @@
         "reference_sha256": "28384d7afd2e4fa66084f6803b9d3cb3b1c1ebb0a4ecc4cc97706745405e5df4"
       }
     },
-    "unavailable": {
+    "clarion.godot-l10n.core-error.unavailable": {
       "reference": "不可用",
       "difficulty": "normal",
       "tags": [
@@ -104,7 +104,7 @@
         "reference_sha256": "460b3574e4bdb8ca1d4605109904168e010d6a9b81d9bb6960b28fc14b046c83"
       }
     },
-    "unconfigured": {
+    "clarion.godot-l10n.core-error.unconfigured": {
       "reference": "未配置",
       "difficulty": "normal",
       "tags": [
@@ -132,7 +132,7 @@
         "reference_sha256": "80a57e03f0717f9106a3154ec94c249dd1019831c8d8e3a354b619e55ba49753"
       }
     },
-    "unauthorized": {
+    "clarion.godot-l10n.core-error.unauthorized": {
       "reference": "未授权",
       "difficulty": "normal",
       "tags": [
@@ -160,7 +160,7 @@
         "reference_sha256": "94bc3d40defef3e97130149915e6ad03c68aa7d56b089e55a957d9d0cc2478bc"
       }
     },
-    "parameter-out-of-range": {
+    "clarion.godot-l10n.core-error.parameter-out-of-range": {
       "reference": "参数越界",
       "difficulty": "normal",
       "tags": [
@@ -188,7 +188,7 @@
         "reference_sha256": "39c003a4c0e04d760e63c23a46bff0d5578e5015fdf8abab2cd21ad35a078688"
       }
     },
-    "out-of-memory": {
+    "clarion.godot-l10n.core-error.out-of-memory": {
       "reference": "内存不足",
       "difficulty": "normal",
       "tags": [
@@ -216,7 +216,7 @@
         "reference_sha256": "962923ed916c899db741431a27e5ecf882a483a41429f9cd13890c3fde549522"
       }
     },
-    "file-not-found": {
+    "clarion.godot-l10n.core-error.file-not-found": {
       "reference": "未找到文件",
       "difficulty": "normal",
       "tags": [
@@ -244,7 +244,7 @@
         "reference_sha256": "3624e584f831f790f5c3a1c145870a27f03a19a7fc306f3676b460c1accfc930"
       }
     },
-    "file-bad-drive": {
+    "clarion.godot-l10n.core-error.file-bad-drive": {
       "reference": "文件：驱动器错误",
       "difficulty": "normal",
       "tags": [
@@ -272,7 +272,7 @@
         "reference_sha256": "1b52c954c3703e3e056988b051075c0da09f801ed912a43914bda454c2120f40"
       }
     },
-    "file-bad-path": {
+    "clarion.godot-l10n.core-error.file-bad-path": {
       "reference": "文件：路径错误",
       "difficulty": "normal",
       "tags": [
@@ -300,7 +300,7 @@
         "reference_sha256": "efccc3feb1518c4492c15ed210a4fc4bc469c068f9b6c920762dab269841a3c0"
       }
     },
-    "file-permission-denied": {
+    "clarion.godot-l10n.core-error.file-permission-denied": {
       "reference": "文件：权限不足",
       "difficulty": "normal",
       "tags": [
@@ -328,7 +328,7 @@
         "reference_sha256": "d05ddcc647b3c2f0a0362b5aff47322e8f0fe0a63ba0d1b9edab85d3dc1c565e"
       }
     },
-    "file-already-in-use": {
+    "clarion.godot-l10n.core-error.file-already-in-use": {
       "reference": "文件被占用",
       "difficulty": "normal",
       "tags": [
@@ -356,7 +356,7 @@
         "reference_sha256": "7c7c3751c49e025c5b71871cd2b50947cf12229a8cadbf473a5980862cd047a2"
       }
     },
-    "can-t-open-file": {
+    "clarion.godot-l10n.core-error.can-t-open-file": {
       "reference": "无法打开文件",
       "difficulty": "normal",
       "tags": [
@@ -384,7 +384,7 @@
         "reference_sha256": "f29cbf1a8e10ea537b27c63b9f6745fbf41216d195460d37ee2ecb90ca4cbd0a"
       }
     },
-    "can-t-write-file": {
+    "clarion.godot-l10n.core-error.can-t-write-file": {
       "reference": "无法写入文件",
       "difficulty": "normal",
       "tags": [
@@ -412,7 +412,7 @@
         "reference_sha256": "bc86fe4ef5a1bae291c70cc03b1c503782fc86cc170104ddbdc01c3ee7519467"
       }
     },
-    "can-t-read-file": {
+    "clarion.godot-l10n.core-error.can-t-read-file": {
       "reference": "无法读取文件",
       "difficulty": "normal",
       "tags": [
@@ -440,7 +440,7 @@
         "reference_sha256": "d9851374e355fb0e426769b58c353d944757f79de3124ddd9a4c310ecda0febd"
       }
     },
-    "file-unrecognized": {
+    "clarion.godot-l10n.core-error.file-unrecognized": {
       "reference": "无法识别文件",
       "difficulty": "normal",
       "tags": [
@@ -468,7 +468,7 @@
         "reference_sha256": "1c77f530f8e76a87fd4021528fc330c85de7090f695b054ea1782d87a6af3c31"
       }
     },
-    "file-corrupt": {
+    "clarion.godot-l10n.core-error.file-corrupt": {
       "reference": "文件已损坏",
       "difficulty": "normal",
       "tags": [
@@ -496,7 +496,7 @@
         "reference_sha256": "b24ba3236f736e4bbd29ddc90de74fe8e9af297df9694fb733805ae28cdb3125"
       }
     },
-    "missing-dependencies-for-file": {
+    "clarion.godot-l10n.core-error.missing-dependencies-for-file": {
       "reference": "文件缺少依赖",
       "difficulty": "normal",
       "tags": [
@@ -524,7 +524,7 @@
         "reference_sha256": "7c8b9fde0ef3f19e2e450b26378e6ad243f77754152bb94f79b3d982c3a14907"
       }
     },
-    "end-of-file": {
+    "clarion.godot-l10n.core-error.end-of-file": {
       "reference": "文件结束",
       "difficulty": "normal",
       "tags": [
@@ -552,7 +552,7 @@
         "reference_sha256": "403f72e8b515a5a115ec8d7237b27d86355d88003451fd28d09914c08704f5c6"
       }
     },
-    "can-t-open": {
+    "clarion.godot-l10n.core-error.can-t-open": {
       "reference": "无法打开",
       "difficulty": "normal",
       "tags": [
@@ -580,7 +580,7 @@
         "reference_sha256": "98034d30501159f13f743409ce5e6fda4d92a41616b66738ebabd414e831c82d"
       }
     },
-    "can-t-create": {
+    "clarion.godot-l10n.core-error.can-t-create": {
       "reference": "无法创建",
       "difficulty": "normal",
       "tags": [
@@ -608,7 +608,7 @@
         "reference_sha256": "dfc731414359edd2b1f91a9d1cb133bcdfed8dd9018cc7fb083ae75c4e41e19a"
       }
     },
-    "query-failed": {
+    "clarion.godot-l10n.core-error.query-failed": {
       "reference": "查询失败",
       "difficulty": "normal",
       "tags": [
@@ -636,7 +636,7 @@
         "reference_sha256": "bf4cedf76a4ed11664e6e9147d16e74530ba611b7da1eddd9d5cdb6d5cce4f5c"
       }
     },
-    "already-in-use": {
+    "clarion.godot-l10n.core-error.already-in-use": {
       "reference": "已在使用中",
       "difficulty": "normal",
       "tags": [
@@ -664,7 +664,7 @@
         "reference_sha256": "7a1fb54a4c8ce96e5ccc4f6d909b847fb43096f4a1b1a5452cd59bbee2cff275"
       }
     },
-    "locked": {
+    "clarion.godot-l10n.core-error.locked": {
       "reference": "已锁定",
       "difficulty": "normal",
       "tags": [
@@ -692,7 +692,7 @@
         "reference_sha256": "56cee9095850d2fad2cf11fe8b0b3e4a3d000e5d7e215d3d9e3541dc6815d303"
       }
     },
-    "timeout": {
+    "clarion.godot-l10n.core-error.timeout": {
       "reference": "超时",
       "difficulty": "normal",
       "tags": [
@@ -720,7 +720,7 @@
         "reference_sha256": "e512cf016f9607285ce4778e4e7899497acafe63f6c7c119a38c25c4071ff407"
       }
     },
-    "can-t-connect": {
+    "clarion.godot-l10n.core-error.can-t-connect": {
       "reference": "无法连接",
       "difficulty": "normal",
       "tags": [
@@ -748,7 +748,7 @@
         "reference_sha256": "6340b951ecd304a3f301854e2985cb25a90e2731573b947adcdcee727807266b"
       }
     },
-    "can-t-resolve": {
+    "clarion.godot-l10n.core-error.can-t-resolve": {
       "reference": "无法解析",
       "difficulty": "normal",
       "tags": [
@@ -776,7 +776,7 @@
         "reference_sha256": "52279f0365a71f26b903d6077383ce494f9ee937681a0e0b16faf89b5ca8dc8b"
       }
     },
-    "connection-error": {
+    "clarion.godot-l10n.core-error.connection-error": {
       "reference": "连接错误",
       "difficulty": "normal",
       "tags": [
@@ -804,7 +804,7 @@
         "reference_sha256": "2ab5ce865a69dde20b9d2bde5a2e36185c7c83973d3bccb573ff3b43f85a428a"
       }
     },
-    "can-t-acquire-resource": {
+    "clarion.godot-l10n.core-error.can-t-acquire-resource": {
       "reference": "无法获取资源",
       "difficulty": "normal",
       "tags": [
@@ -832,7 +832,7 @@
         "reference_sha256": "3d1df74c03a8b5ad5e9d44523ab5b2fba0e1ea90dfa754cfbe077ba9de6597a9"
       }
     },
-    "can-t-fork": {
+    "clarion.godot-l10n.core-error.can-t-fork": {
       "reference": "无法分支",
       "difficulty": "normal",
       "tags": [
@@ -860,7 +860,7 @@
         "reference_sha256": "fb3d8c92d8cf46952057f3c40b0d4309fed97d1494c7f5bd652fc9de4df8dc01"
       }
     },
-    "invalid-data": {
+    "clarion.godot-l10n.core-error.invalid-data": {
       "reference": "数据无效",
       "difficulty": "normal",
       "tags": [
@@ -888,7 +888,7 @@
         "reference_sha256": "badf1b435ee434d5b412c437b3dc977b43fb3d406fab8df0b702f257afba6a87"
       }
     },
-    "invalid-parameter": {
+    "clarion.godot-l10n.core-error.invalid-parameter": {
       "reference": "参数无效",
       "difficulty": "normal",
       "tags": [
@@ -916,7 +916,7 @@
         "reference_sha256": "e5bb90a8c6097537dd69b5c23228adaab44406905e33571524feb73cc07eecaf"
       }
     },
-    "already-exists": {
+    "clarion.godot-l10n.core-error.already-exists": {
       "reference": "已存在",
       "difficulty": "normal",
       "tags": [
@@ -944,7 +944,7 @@
         "reference_sha256": "e8b1268c1e3610f2f3734a50d1f7f5a5c1a7f9b83e46540ac9cdd573c6eac842"
       }
     },
-    "does-not-exist": {
+    "clarion.godot-l10n.core-error.does-not-exist": {
       "reference": "不存在",
       "difficulty": "normal",
       "tags": [
@@ -972,7 +972,7 @@
         "reference_sha256": "4e51b67dd32c7e2d8ec22b938de1db7b5b2fb6288bc87ffbef36431d3d75c86a"
       }
     },
-    "can-t-read-database": {
+    "clarion.godot-l10n.core-error.can-t-read-database": {
       "reference": "无法读取数据库",
       "difficulty": "normal",
       "tags": [
@@ -1000,7 +1000,7 @@
         "reference_sha256": "d3b455ebf00c75a526db68e60fbc25ad727610d753eb6b3cd1dbc23c85ba7155"
       }
     },
-    "can-t-write-database": {
+    "clarion.godot-l10n.core-error.can-t-write-database": {
       "reference": "无法写入数据库",
       "difficulty": "normal",
       "tags": [
@@ -1028,7 +1028,7 @@
         "reference_sha256": "0f5aee4e780a5b496237a572ba4ed4fd2f9017e2ec5c7231c342ad1347bb0d1d"
       }
     },
-    "compilation-failed": {
+    "clarion.godot-l10n.core-error.compilation-failed": {
       "reference": "编译失败",
       "difficulty": "normal",
       "tags": [
@@ -1056,7 +1056,7 @@
         "reference_sha256": "3876b8872cb9050793616c3588ac201b10fd50eecd9a0b4fe32aa61c3b6e6cce"
       }
     },
-    "method-not-found": {
+    "clarion.godot-l10n.core-error.method-not-found": {
       "reference": "方法未找到",
       "difficulty": "normal",
       "tags": [
@@ -1084,7 +1084,7 @@
         "reference_sha256": "60ceabb9e25d3bd60509acc758e7aee7c2b9413866745cbe8a65bc3ea9fb99d3"
       }
     },
-    "link-failed": {
+    "clarion.godot-l10n.core-error.link-failed": {
       "reference": "链接失败",
       "difficulty": "normal",
       "tags": [
@@ -1112,7 +1112,7 @@
         "reference_sha256": "78fb94e6801f71e50c0a77fcf2d9657b604f27fbfb2d57ffb024e7e3cfc2bc67"
       }
     },
-    "script-failed": {
+    "clarion.godot-l10n.core-error.script-failed": {
       "reference": "脚本失败",
       "difficulty": "normal",
       "tags": [
