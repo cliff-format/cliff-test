@@ -119,6 +119,13 @@ def test_scan_tree_finds_a_planted_credential() -> None:
     assert findings[0][1] == 2, "the scan must report the line the credential is on"
 
 
+def test_parent_directory_name_never_disables_a_checkout_scan() -> None:
+    checkout = _sandbox("scan-parent") / "results" / "checkout"
+    checkout.mkdir(parents=True, exist_ok=True)
+    (checkout / "probe.txt").write_text(SK_SHAPED, encoding="utf-8")
+    assert secrets.scan_tree(checkout) == [("probe.txt", 1)]
+
+
 #: The shapes the scanner promises to catch, one per pattern in `SECRET_PATTERNS`.
 CREDENTIAL_SHAPES = (SK_SHAPED, HF_SHAPED, AWS_SHAPED)
 

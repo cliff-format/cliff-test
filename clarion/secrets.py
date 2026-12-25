@@ -27,7 +27,13 @@ SECRET_PATTERNS = (
     re.compile(r"AKIA[0-9A-Z]{16}"),
 )
 SKIP_DIRS = {
-    ".git", ".venv", "__pycache__", ".mypy_cache", ".ruff_cache", ".clarion-cache", "results"
+    ".git",
+    ".venv",
+    "__pycache__",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".clarion-cache",
+    "results",
 }
 #: Skipped only in a project-tree scan. Test scratch that is *made* of
 #: credential-shaped strings lives here on purpose - the suite that tests this
@@ -73,21 +79,22 @@ def scan_tree(root: Path | None = None) -> list[tuple[str, int]]:
     base = root or CLIFF_TEST_ROOT
     generated = GENERATED_DIR_NAMES if root is None else set()
     findings: list[tuple[str, int]] = []
-    for path in base.rglob("*"):
-        if not path.is_file():
-            continue
-        if any(
-            part in SKIP_DIRS or part in generated or part == ".secrets"
-            for part in path.parts
-        ):
-            continue
-        if path.suffix in {".png", ".jpg", ".webp", ".gif", ".db", ".pyc", ".key"}:
-            continue
-        try:
+    excluded = SKIP_DIRS | generated | {".secrets"}
+
+    def unreadable(error: OSError) -> None:
+        raise error
+
+    for directory, children, files in os.walk(base, onerror=unreadable):
+        # Ancestors of the scan root must never suppress a whole checkout.
+        children[:] = [name for name in children if name not in excluded]
+        for name in files:
+            path = Path(directory) / name
+            if path.suffix in {".png", ".jpg", ".webp", ".gif", ".db", ".pyc", ".key"}:
+                continue
+            if not path.is_file():
+                continue
             text = path.read_text(encoding="utf-8", errors="ignore")
-        except OSError:
-            continue
-        for number, line in enumerate(text.split("\n"), start=1):
-            if any(pattern.search(line) for pattern in SECRET_PATTERNS):
-                findings.append((str(path.relative_to(base)), number))
+            for number, line in enumerate(text.split("\n"), start=1):
+                if any(pattern.search(line) for pattern in SECRET_PATTERNS):
+                    findings.append((str(path.relative_to(base)), number))
     return findings
