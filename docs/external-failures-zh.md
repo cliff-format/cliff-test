@@ -69,7 +69,7 @@ Android 原导出器把原文直接写入 XML 注释。[XML 1.0 第 2.5 节](htt
 
 ## 复现与审计
 
-原始实验使用 cliff-test `6e0e9e8` 和 cliff-python `80719ec`。复测使用当前 cliff-test 和
+原始实验对应 cliff-test `ef866c2aa5e7` 和 cliff-python `80719ec`。复测使用 cliff-test `b4724ea49ab3` 和
 cliff-python `9f77111`。库的包版本仍为 0.2.1，复现时以提交号为准。
 在独立的相邻仓库目录中分别使用上述版本，按[使用说明](external-zh.md)准备同一份缓存和词表。
 运行原版本的 `accept external verify` 保存修复前目录，再运行修复后版本。下面是本次实际路径。

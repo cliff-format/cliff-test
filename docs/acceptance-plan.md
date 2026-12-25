@@ -47,8 +47,9 @@ Wall times include startup and contention. Do not compare them as model speed.
 - [ ] Obtain explicit approval before any full run.
 
 The [pilot bundle](../benchmark/luna-low-2026-12-25/report.md) is complete.
-The design and collection entry point were committed locally at `bec3585`
-before the first model request. The scorer, reporting code and some
+The design and collection entry point were committed locally before the first
+model request. Commit `043270c1d036` preserves that file tree. Commit subjects
+were edited before publication. The scorer, reporting code and some
 implementation details were completed during and after collection. This
 is an internal project record without independent public registration.
 For a confirmatory study, freeze the entire release and a new held-out
