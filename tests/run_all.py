@@ -257,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
         ok = False
 
     print("== token benchmark ==")
-    rc, out = run([sys.executable, str(ROOT / "tools/token_benchmark.py")])
+    rc, out = run([sys.executable, str(ROOT / "tools/token_benchmark.py"), "--check"])
     print(out)
     ok &= rc == 0
 

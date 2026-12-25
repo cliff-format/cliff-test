@@ -474,6 +474,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="clarion", description=f"{NAME}: {FULL_NAME}")
     parser.add_argument("--version", action="version", version=f"{NAME} {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
+    from .acceptance import add_commands
+
+    add_commands(subparsers.add_parser("accept", help="versioned CLIFF acceptance and replay"))
 
     def add_common(target: argparse.ArgumentParser) -> None:
         target.add_argument("--config", help="JSON or YAML run configuration")

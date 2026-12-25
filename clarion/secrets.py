@@ -26,7 +26,9 @@ SECRET_PATTERNS = (
     re.compile(r"hf_[A-Za-z0-9]{20,}"),
     re.compile(r"AKIA[0-9A-Z]{16}"),
 )
-SKIP_DIRS = {".git", "__pycache__", ".mypy_cache", ".ruff_cache", ".clarion-cache", "results"}
+SKIP_DIRS = {
+    ".git", ".venv", "__pycache__", ".mypy_cache", ".ruff_cache", ".clarion-cache", "results"
+}
 #: Skipped only in a project-tree scan. Test scratch that is *made* of
 #: credential-shaped strings lives here on purpose - the suite that tests this
 #: scanner writes them - so scanning the tree would otherwise always report the

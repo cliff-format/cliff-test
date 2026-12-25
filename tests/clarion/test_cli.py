@@ -27,6 +27,7 @@ from clarion.prompts import cliff_rules
 #: test below, which is the point: a command nobody tests is a command nobody
 #: notices is broken.
 COMMANDS = (
+    "accept",
     "corpus",
     "fidelity",
     "glossary",

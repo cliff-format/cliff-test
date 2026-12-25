@@ -1,0 +1,50 @@
+"""Command surface for acceptance protocol 2."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+
+def add_commands(parser: argparse.ArgumentParser) -> None:
+    commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("check", help="offline release gate")
+    for name in ("plan", "collect"):
+        command = commands.add_parser(name)
+        command.add_argument("--profile", choices=("pilot", "full"), default="pilot")
+        if name == "collect":
+            command.add_argument("--run", type=Path, required=True)
+            command.add_argument("--calls", type=int, required=True, help="exact plan size")
+            command.add_argument("--limit", type=int, help="stop after this many new slots")
+    for name in ("report", "verify"):
+        commands.add_parser(name).add_argument("--run", type=Path, required=True)
+    parser.set_defaults(func=run)
+
+
+def run(args: argparse.Namespace) -> int:
+    try:
+        if args.action == "check":
+            from .gate import check
+
+            return check()
+        if args.action == "plan":
+            from .protocol import digest, encode, plan
+
+            manifest, _, _ = plan(args.profile)
+            tasks = manifest["tasks"]
+            print(
+                f"{args.profile}: {len(tasks)} calls, "
+                f"{sum(t['prompt_tokens'] for t in tasks)} local prompt tokens "
+                f"({manifest['tokenizer']}). No calls made.\nSHA-256 {digest(encode(manifest))}"
+            )
+            return 0
+        if args.action == "collect":
+            from .transport import collect
+
+            return collect(args.run, args.profile, args.calls, args.limit)
+        from .report import report
+
+        return report(args.run, verify=args.action == "verify")
+    except (OSError, ValueError, KeyError, RuntimeError, ImportError, TypeError) as exc:
+        print(f"BLOCKED: {exc}")
+        return 2

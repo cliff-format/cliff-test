@@ -1,0 +1,40 @@
+# CLARION 2 experiment record
+
+The comparison covers ten encodings of the same files in both translation directions.
+Freeze the plan before collecting responses. Use independent ephemeral Codex CLI
+sessions with the ChatGPT login, GPT-5.6 Luna and low effort. Allow one attempt per
+cell, no tool calls, no substitute model and no retry of failed answers.
+
+The pilot crosses ui-console (24 English UI strings) and lit-classical (11 Chinese
+literary passages) with ten encodings and two arms, once each. That yields 40 calls.
+The full matrix needs separate approval. The pilot tests the pipeline only. Its
+directions are confounded with domain, and neither document has reviewed gold.
+
+## Decisions made before sampling
+
+* The bare and context arms share the identical source file. Add a common, read-only
+  brief in the context arm. Evaluate native context retention separately.
+* Keep the raw answer. Require a complete resource in the specified dialect, exact
+  keys, nonblank targets and unmodified bilingual source strings. No Markdown
+  extraction, repairs, source matching or additional deliverables.
+* The primary automatic outcome is document SacreBLEU chrF++ (word order 2),
+  zero for an unusable response. Report usability, rule results, provider usage,
+  local token counts and elapsed time separately. Keep all planned trials in the
+  denominator. Missing evidence blocks a report.
+* Average repeats within documents. Compare CLIFF to each peer within direction
+  and arm, with paired document bootstrap intervals and two-sided paired sign
+  permutations. Apply Holm correction over all 36 primary contrasts. Suppress
+  inference for pilot data and strata with fewer than ten documents. Never
+  infer human preference from an automatic metric.
+* The deterministic gate covers strict conformance, semantic round trips, exact
+  edit replay and evidence integrity. Translation scores do not determine whether
+  the implementation conforms to CLIFF.
+
+## Work log
+
+- [x] Preserve historical evidence and keep pre-existing benchmark edits out of commits.
+- [x] Check corpus counts and align model, scope and budget with the maintainer.
+- [ ] Complete the offline gate and mutation controls.
+- [ ] Collect the two-direction pilot, verify and report the observed usage.
+- [ ] Obtain independent blind bilingual review and expand the held-out data.
+- [ ] Obtain explicit approval before any full run.

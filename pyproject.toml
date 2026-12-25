@@ -14,6 +14,7 @@ keywords = ["localization", "benchmark", "cliff", "translation", "evaluation", "
 dependencies = []
 
 [project.optional-dependencies]
+acceptance = ["sacrebleu==2.5.1", "tiktoken==0.14.0", "PyYAML==6.0.5"]
 # Deterministic token accounting (dimensions 1 and 2). Without tiktoken the
 # harness falls back to a documented heuristic tokenizer and labels it as such.
 tokens = ["tiktoken>=0.7"]
@@ -25,11 +26,12 @@ providers = ["httpx>=0.27"]
 # licenses; several are CC-BY-NC. See datasets/clarion-core/DATA-LICENSES.md.
 neural = ["unbabel-comet>=2.2"]
 dev = [
+    "sacrebleu==2.5.1",
     "pytest>=7.4",
     "ruff>=0.4",
     "mypy>=1.8",
-    "PyYAML>=6.0",
-    "tiktoken>=0.7",
+    "PyYAML==6.0.5",
+    "tiktoken==0.14.0",
     "httpx>=0.27",
 ]
 
