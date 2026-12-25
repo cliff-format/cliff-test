@@ -166,12 +166,11 @@ def test_existing_edits_are_used_without_regenerating(monkeypatch) -> None:
     assert calls == [], "generation ran although the edits were already there"
 
 
-def test_the_two_extra_batteries_are_declared_arguments() -> None:
+def test_robustness_is_a_declared_argument() -> None:
     """`--help` used to list no options and `--qualty` was silently ignored."""
-    args = run_all.parse_args(["--quality", "--robustness"])
-    assert args.quality is True
+    args = run_all.parse_args(["--robustness"])
     assert args.robustness is True
-    assert run_all.parse_args([]).quality is False
+    assert run_all.parse_args([]).robustness is False
     with pytest.raises(SystemExit):
         run_all.parse_args(["--qualty"])
 

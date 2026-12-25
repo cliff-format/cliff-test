@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cliff-test"
-version = "0.1.0"
+version = "1.2.0"
 description = "CLIFF Test Suite for format conformance, editing and translation benchmarks"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -59,7 +59,7 @@ include = ["benchmark", "benchmark.*"]
 namespaces = false
 
 [tool.setuptools.package-data]
-benchmark = ["policy/*.json", "prompts/*.md"]
+benchmark = ["policy/*.json"]
 
 [tool.pytest.ini_options]
 # Include validator tests and benchmark tests in every run.

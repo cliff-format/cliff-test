@@ -15,7 +15,7 @@
     "notes": "Original text, therefore free of training-data contamination."
   },
   "items": {
-    "billing": {
+    "clarion.ui-console.nav.billing": {
       "reference": "计费",
       "difficulty": "easy",
       "tags": [
@@ -24,7 +24,7 @@
       ],
       "rules": []
     },
-    "streaming": {
+    "clarion.ui-console.nav.streaming": {
       "reference": "流媒体",
       "difficulty": "easy",
       "tags": [
@@ -33,7 +33,7 @@
       ],
       "rules": []
     },
-    "workspaces": {
+    "clarion.ui-console.nav.workspaces": {
       "reference": "工作区",
       "difficulty": "easy",
       "tags": [
@@ -51,11 +51,12 @@
               "工作区",
               "工作空间"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.nav.workspaces"
         }
       ]
     },
-    "billing-rate": {
+    "clarion.ui-console.billing.billing-rate": {
       "reference": "计费费率",
       "alternatives": [
         "计费单价"
@@ -67,7 +68,7 @@
       ],
       "rules": []
     },
-    "no-invoices": {
+    "clarion.ui-console.billing.no-invoices": {
       "reference": "暂无账单",
       "alternatives": [
         "还没有账单"
@@ -79,7 +80,7 @@
       ],
       "rules": []
     },
-    "payment-failed": {
+    "clarion.ui-console.billing.payment-failed": {
       "reference": "付款失败",
       "alternatives": [
         "支付失败"
@@ -91,7 +92,7 @@
       ],
       "rules": []
     },
-    "stream-key": {
+    "clarion.ui-console.streaming.stream-key": {
       "reference": "推流密钥",
       "difficulty": "normal",
       "tags": [
@@ -100,7 +101,7 @@
       ],
       "rules": []
     },
-    "frame-rate": {
+    "clarion.ui-console.streaming.frame-rate": {
       "reference": "帧率",
       "difficulty": "normal",
       "tags": [
@@ -109,7 +110,7 @@
       ],
       "rules": []
     },
-    "resolution": {
+    "clarion.ui-console.streaming.resolution": {
       "reference": "分辨率",
       "alternatives": [
         "输出分辨率"
@@ -132,11 +133,12 @@
             "forbidden": [
               "解析度"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.streaming.resolution"
         }
       ]
     },
-    "add-to-workspace": {
+    "clarion.ui-console.streaming.add-to-workspace": {
       "reference": "加入工作区",
       "difficulty": "easy",
       "tags": [
@@ -149,7 +151,8 @@
           "kind": "max-width",
           "params": {
             "cells": 10
-          }
+          },
+          "entry": "clarion.ui-console.streaming.add-to-workspace"
         },
         {
           "id": "add-to-workspace-no-dot",
@@ -159,11 +162,12 @@
               ".",
               "。"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.streaming.add-to-workspace"
         }
       ]
     },
-    "stream-failed": {
+    "clarion.ui-console.streaming.stream-failed": {
       "reference": "推流启动失败",
       "alternatives": [
         "直播流启动失败"
@@ -175,7 +179,7 @@
       ],
       "rules": []
     },
-    "stream-summary": {
+    "clarion.ui-console.streaming.stream-summary": {
       "reference": "{count, plural, other {# 路直播流}}，分布于 {regions, plural, other {# 个区域}}",
       "difficulty": "hard",
       "tags": [
@@ -186,11 +190,12 @@
         {
           "id": "stream-summary-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-console.streaming.stream-summary"
         }
       ]
     },
-    "restore-defaults": {
+    "clarion.ui-console.settings.restore-defaults": {
       "reference": "恢复默认",
       "difficulty": "normal",
       "tags": [
@@ -204,7 +209,8 @@
           "kind": "max-width",
           "params": {
             "cells": 8
-          }
+          },
+          "entry": "clarion.ui-console.settings.restore-defaults"
         },
         {
           "id": "restore-defaults-term",
@@ -218,7 +224,8 @@
             "forbidden": [
               "缺省"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.settings.restore-defaults"
         },
         {
           "id": "restore-defaults-no-dot",
@@ -228,11 +235,12 @@
               ".",
               "。"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.settings.restore-defaults"
         }
       ]
     },
-    "clear-cache": {
+    "clarion.ui-console.settings.clear-cache": {
       "reference": "清除缓存",
       "difficulty": "easy",
       "tags": [
@@ -251,7 +259,8 @@
             "forbidden": [
               "高速缓存"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.settings.clear-cache"
         },
         {
           "id": "clear-cache-no-dot",
@@ -261,11 +270,12 @@
               ".",
               "。"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.settings.clear-cache"
         }
       ]
     },
-    "latency": {
+    "clarion.ui-console.settings.latency": {
       "reference": "延迟",
       "difficulty": "easy",
       "tags": [
@@ -285,11 +295,12 @@
             "forbidden": [
               "时延"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.settings.latency"
         }
       ]
     },
-    "api-token": {
+    "clarion.ui-console.settings.api-token": {
       "reference": "API Token",
       "difficulty": "normal",
       "tags": [
@@ -302,25 +313,28 @@
           "kind": "keep-verbatim",
           "params": {
             "text": "API"
-          }
+          },
+          "entry": "clarion.ui-console.settings.api-token"
         },
         {
           "id": "token-verbatim",
           "kind": "keep-verbatim",
           "params": {
             "text": "Token"
-          }
+          },
+          "entry": "clarion.ui-console.settings.api-token"
         },
         {
           "id": "token-no-jargon",
           "kind": "forbid",
           "params": {
             "text": "词元"
-          }
+          },
+          "entry": "clarion.ui-console.settings.api-token"
         }
       ]
     },
-    "request-rate-limit": {
+    "clarion.ui-console.settings.request-rate-limit": {
       "reference": "请求限流",
       "difficulty": "normal",
       "tags": [
@@ -334,7 +348,8 @@
           "kind": "max-width",
           "params": {
             "cells": 8
-          }
+          },
+          "entry": "clarion.ui-console.settings.request-rate-limit"
         },
         {
           "id": "request-rate-limit-no-dot",
@@ -344,11 +359,12 @@
               ".",
               "。"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.settings.request-rate-limit"
         }
       ]
     },
-    "status-line": {
+    "clarion.ui-console.settings.status-line": {
       "reference": "区域：%s",
       "difficulty": "hard",
       "tags": [
@@ -363,18 +379,20 @@
             "patterns": [
               "%s"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.settings.status-line"
         },
         {
           "id": "status-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-console.settings.status-line"
         }
       ]
     },
-    "cache-description": {
+    "clarion.ui-console.settings.cache-description": {
       "reference": "缓存内容会保留 24 小时，到期前直接返回；清空缓存可让后续请求全部回源。",
       "difficulty": "hard",
       "tags": [
@@ -393,19 +411,22 @@
             "forbidden": [
               "高速缓存"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.settings.cache-description"
         },
         {
           "id": "cache-description-spacing",
           "kind": "cjk-latin-space",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-console.settings.cache-description"
         },
         {
           "id": "cache-description-punctuation",
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-console.settings.cache-description"
         },
         {
           "id": "cache-description-full-stop",
@@ -413,11 +434,12 @@
           "params": {
             "pattern": "。$",
             "mode": "match"
-          }
+          },
+          "entry": "clarion.ui-console.settings.cache-description"
         }
       ]
     },
-    "create-workspace": {
+    "clarion.ui-console.onboarding.create-workspace": {
       "reference": "新建工作区",
       "difficulty": "hard",
       "tags": [
@@ -431,7 +453,8 @@
           "kind": "max-width",
           "params": {
             "cells": 10
-          }
+          },
+          "entry": "clarion.ui-console.onboarding.create-workspace"
         },
         {
           "id": "create-workspace-no-dot",
@@ -441,11 +464,12 @@
               ".",
               "。"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.onboarding.create-workspace"
         }
       ]
     },
-    "welcome-back": {
+    "clarion.ui-console.onboarding.welcome-back": {
       "reference": "欢迎回到 Harborline，{name}",
       "difficulty": "hard",
       "tags": [
@@ -459,7 +483,8 @@
           "kind": "keep-verbatim",
           "params": {
             "text": "Harborline"
-          }
+          },
+          "entry": "clarion.ui-console.onboarding.welcome-back"
         },
         {
           "id": "welcome-placeholder",
@@ -468,11 +493,12 @@
             "patterns": [
               "{name}"
             ]
-          }
+          },
+          "entry": "clarion.ui-console.onboarding.welcome-back"
         }
       ]
     },
-    "workspace-count": {
+    "clarion.ui-console.onboarding.workspace-count": {
       "reference": "{count, plural, other {# 个工作区}}",
       "difficulty": "hard",
       "tags": [
@@ -484,11 +510,12 @@
         {
           "id": "workspace-count-icu",
           "kind": "icu-preserve",
-          "params": {}
+          "params": {},
+          "entry": "clarion.ui-console.onboarding.workspace-count"
         }
       ]
     },
-    "delete-confirm": {
+    "clarion.ui-console.onboarding.delete-confirm": {
       "reference": "删除此工作区？此操作无法撤销。",
       "difficulty": "hard",
       "tags": [
@@ -501,11 +528,12 @@
           "kind": "punctuation",
           "params": {
             "style": "fullwidth"
-          }
+          },
+          "entry": "clarion.ui-console.onboarding.delete-confirm"
         }
       ]
     },
-    "close-dialog": {
+    "clarion.ui-console.onboarding.close-dialog": {
       "reference": "关闭对话框",
       "difficulty": "hard",
       "tags": [

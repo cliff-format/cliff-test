@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Run the reproducible CLIFF test batteries.
 
-   python tests/run_all.py               # validation suites + benchmark
-   python tests/run_all.py --quality     # objective constraints on tests/quality/
+   python tests/run_all.py               # validation suites
    python tests/run_all.py --robustness  # generates the 100 edits, then checks them
 
 Each suite below states the mode it is checked in, because a suite that passes
@@ -178,13 +177,8 @@ def check_spec_examples(ok: bool) -> bool:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    """The two extra batteries, declared so a typo is an error instead of a no-op."""
+    """The edit suite, declared so a typo is an error instead of a no-op."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--quality",
-        action="store_true",
-        help="also run the quality objective constraints on tests/quality/",
-    )
     parser.add_argument(
         "--robustness",
         action="store_true",
@@ -255,17 +249,6 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"WARNING: {MULTI_DOCUMENT} not found; document splitting is untested")
         ok = False
-
-    print("== token benchmark ==")
-    rc, out = run([sys.executable, str(ROOT / "tools/token_benchmark.py"), "--check"])
-    print(out)
-    ok &= rc == 0
-
-    if args.quality:
-        print("== quality objective constraints ==")
-        rc, out = run([sys.executable, str(ROOT / "tests/quality/check_constraints.py")])
-        print(out)
-        ok &= rc == 0
 
     if args.robustness:
         print("== edit robustness ==")

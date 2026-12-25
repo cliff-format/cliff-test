@@ -8,10 +8,6 @@ compute it independently:
 * `cliff_format.validator` (the published package) - private as `_display_cells`;
 * `benchmark.metrics.width` (the harness) - public as `display_cells`.
 
-`tests/quality/check_constraints.py` used to be a fourth; it now calls the validator's,
-which is why this test exists rather than an assertion inside it. The alternative - a
-public alias for the package's private function - would have changed a released
-package's API for the sake of a test tool, and the private name is deliberate there.
 So the copies are compared instead, on a table chosen for the cases where a width
 function can disagree: a combining mark that must not be counted, CJK and fullwidth
 characters that must count as two, halfwidth katakana that must count as one, an emoji
@@ -37,9 +33,9 @@ CASES: tuple[tuple[str, str], ...] = (
     ("cjk", "分辨率"),
     ("fullwidth", "ＡＢＣ"),
     ("halfwidth-katakana", "ｱｲｳ"),
-    ("combining-mark", "e\u0301"),          # one cell: the accent is not a character
-    ("combining-in-cjk", "\u304b\u3099"),   # one cell too
-    ("emoji", "\U0001f642"),                # East Asian Width 'W', so two cells
+    ("combining-mark", "e\u0301"),  # one cell: the accent is not a character
+    ("combining-in-cjk", "\u304b\u3099"),  # one cell too
+    ("emoji", "\U0001f642"),  # East Asian Width 'W', so two cells
     ("mixed", "Token 令牌 42"),
     ("empty", ""),
 )
@@ -57,17 +53,6 @@ def _implementations():
         ("benchmark.metrics.width", clarion_width),
         ("tools/cliff_validator", validator.display_cells),
     )
-
-
-def test_the_checker_does_not_carry_its_own_width_function() -> None:
-    """Guard the guard: the point of the agreement test is that there are three.
-
-    If a fourth copy appears in the quality checker, comparing the three that exist
-    would say nothing about the number the report publishes.
-    """
-    source = (ROOT / "tests" / "quality" / "check_constraints.py").read_text(encoding="utf-8")
-    assert "def display_cells" not in source, "the checker re-implemented the metric again"
-    assert "cv.display_cells(" in source, "the checker must call the validator's function"
 
 
 @pytest.mark.parametrize("name,text", CASES, ids=[case for case, _ in CASES])

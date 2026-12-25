@@ -1,4 +1,4 @@
-CLIFF 1.1
+CLIFF 1.2
 namespace: clarion
 clan: legal-privacy
 source-language: en-US
@@ -78,6 +78,7 @@ status: final
 context: "Cross-reference clause. The rule it points at is the retention clause printed earlier in this file, and the citation has to lead the reader to that clause and to no other."
 
 <portal-request-count>
+format: mf1
 source: "{pending, plural, one {# request is waiting for an answer} other {# requests are waiting for an answer}}"
 target: "{pending, plural, other {有 # 项请求正在等待答复}}"
 status: final
@@ -85,6 +86,7 @@ emotion: [mechanical]
 context: "Counter on the portal dashboard; the portal engine substitutes the number of requests that are still open."
 
 <portal-answer-channel>
+format: mf1
 source: "{channel, select, email {We answer by email} letter {We answer by letter} other {We answer through the Portal}}"
 target: "{channel, select, email {我们通过电子邮件答复} letter {我们通过信函答复} other {我们通过本门户答复}}"
 status: final

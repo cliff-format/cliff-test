@@ -24,7 +24,6 @@ from pathlib import Path
 import pytest
 
 from benchmark.cli import build_parser, main
-from benchmark.prompts import cliff_rules
 
 #: The top-level commands. Adding one without adding it here fails the surface
 #: test below, which is the point: a command nobody tests is a command nobody
@@ -215,15 +214,10 @@ def test_the_final_measurement_command_runs_end_to_end(monkeypatch) -> None:
         assert {request.temperature for request in provider.requests} == {1.3}, (
             "the temperature the configuration names must be the one on the wire"
         )
-        # Marked by the specification block's own title line, read from the module: a
-        # literal heading here went stale when the block was retitled, and a stale
-        # literal in an assertion is worse than no assertion (it was "FIELD NAMES AND
-        # THEIR SCOPE" and the block now opens "KEYS AND THEIR SCOPE").
-        digest_title = cliff_rules.build_normative_rules().splitlines()[0]
-        assert all(
-            digest_title in request.messages[0].content
-            for request in provider.requests
-        ), "prompt_style=spec must put the compressed specification in every system message"
+        digest_title = "Edit the CLIFF 1.2 document"
+        assert all(digest_title in request.messages[0].content for request in provider.requests), (
+            "prompt_style=spec must put the compressed specification in every system message"
+        )
 
         run_dir = next(path for path in sandbox.iterdir() if path.is_dir())
         report = (run_dir / "report.md").read_text(encoding="utf-8")
@@ -254,29 +248,29 @@ def test_one_variable_can_be_overridden_without_editing_a_configuration() -> Non
     from benchmark.cli import _config_from_args, build_parser
 
     parser = build_parser()
-    base = parser.parse_args(["pipeline", "--config", "configs/deepseek-flash.json"])
+    base = parser.parse_args(["pipeline", "--config", "configs/mock.json"])
     baseline = _config_from_args(base)
-    assert baseline.provider.temperature == 1.3  # what the shipped config names
-    assert baseline.provider.reasoning == "low"  # the shipped decoder regime
+    assert baseline.provider.temperature == 0.0  # what the shipped config names
+    assert baseline.provider.reasoning == "off"  # the shipped decoder regime
     assert baseline.prompt_style == "spec"
 
     args = parser.parse_args(
         [
             "pipeline",
             "--config",
-            "configs/deepseek-flash.json",
+            "configs/mock.json",
             "--prompt-style",
             "examples",
             "--temperature",
-            "0.0",
+            "0.7",
             "--reasoning",
-            "off",
+            "low",
         ]
     )
     overridden = _config_from_args(args)
     assert overridden.prompt_style == "examples"
-    assert overridden.provider.temperature == 0.0
-    assert overridden.provider.reasoning == "off"
+    assert overridden.provider.temperature == 0.7
+    assert overridden.provider.reasoning == "low"
     # One variable at a time means the rest of the provider block survives.
     assert overridden.provider.model == baseline.provider.model
     assert overridden.provider.max_output_tokens == baseline.provider.max_output_tokens

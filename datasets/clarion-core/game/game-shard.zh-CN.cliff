@@ -1,4 +1,4 @@
-CLIFF 1.1
+CLIFF 1.2
 namespace: clarion
 clan: game-shard
 source-language: en-US
@@ -141,6 +141,7 @@ emotion: [mechanical]
 context: "Tutorial hint over the first lootable body. The keybind [F] must read exactly as configured by the player."
 
 <combat-log-damage>
+format: mf1
 source: "{count, plural, one {# point of damage} other {# points of damage}}"
 target: "{count, plural, other {# 点伤害}}"
 type: sentence
@@ -149,6 +150,7 @@ emotion: [mechanical]
 context: "Combat log entry shown each time a hit lands."
 
 <faction-claim>
+format: mf1
 source: "{faction, select, emberborn {The Emberborn claim your name.} frostward {The Frostward claim your name.} other {No faction claims your name.}}"
 target: "{faction, select, emberborn {焰裔承认你的名号。} frostward {霜卫承认你的名号。} other {没有阵营承认你的名号。}}"
 type: sentence
@@ -157,6 +159,7 @@ emotion: [mechanical]
 context: "Faction choice result shown after the player picks a side at the end of the prologue."
 
 <hit-taken>
+format: mf1
 source: "You take {damage} damage from the frost."
 target: "你受到了来自霜寒的 {damage} 点伤害。"
 type: sentence
@@ -165,6 +168,7 @@ emotion: [mechanical]
 context: "Floating combat text when the player is hit; {damage} is an engine value that must survive unchanged."
 
 <welcome-name>
+format: mf1
 source: "Welcome back, {playerName}."
 target: "欢迎回来，{playerName}。"
 type: sentence

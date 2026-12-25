@@ -1,4 +1,4 @@
-CLIFF 1.1
+CLIFF 1.2
 namespace: clarion
 clan: game-quest
 source-language: en-US
@@ -83,6 +83,7 @@ status: final
 context: "Final objective of the quest line. The lamp it names is the one the keeper and the dockhand talk about elsewhere in this file, and it must read the same way in all of them."
 
 <objective-count-crates>
+format: mf1
 source: "{secured, plural, one {# crate secured} other {# crates secured}}"
 target: "{secured, plural, other {已固定 # 个板条箱}}"
 type: sentence
@@ -205,6 +206,7 @@ context: "System strings shown outside the story: the loading greeting, an input
 emotion: [mechanical]
 
 <system-welcome-runner>
+format: mf1
 source: "Fair tide, {playerName}. Your last run ended 3 days ago."
 target: "一路顺潮，{playerName}。你上一趟送信是在 3 天前。"
 type: sentence
@@ -227,6 +229,7 @@ status: final
 context: "Status readout on the lamp panel; both distances are shown to the player as plain numbers."
 
 <system-quest-state>
+format: mf1
 source: "{state, select, updated {Quest updated} complete {Quest complete} other {Quest failed}}"
 target: "{state, select, updated {任务已更新} complete {任务完成} other {任务失败}}"
 type: sentence

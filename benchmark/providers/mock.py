@@ -58,7 +58,8 @@ class MockProvider:
         answer = copy.deepcopy(document)
         entries = [(group, entry) for group in answer.groups for entry in group.entries]
         for index, (_group, entry) in enumerate(entries):
-            reference = references.get(entry.id)
+            key = answer.canonical_id(_group, entry) if answer.spec_version == "1.2" else entry.id
+            reference = references.get(key)
             entry.target = reference if reference else f"[{entry.source}]"
             entry.status = "translated"
             if self.mode == "noisy":

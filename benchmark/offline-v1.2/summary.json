@@ -1,0 +1,427 @@
+{
+  "core": {
+    "android": {
+      "applicable_edits": 259,
+      "bare_bytes": 161697,
+      "bare_prompt_tokens": 44727,
+      "bare_tokens": 43479,
+      "context_bytes": 308895,
+      "context_prompt_tokens": 72630,
+      "facts_kept": 2414,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 0,
+      "native_tokens": 77980
+    },
+    "cliff": {
+      "applicable_edits": 304,
+      "bare_bytes": 88321,
+      "bare_prompt_tokens": 25526,
+      "bare_tokens": 24198,
+      "context_bytes": 186066,
+      "context_prompt_tokens": 53429,
+      "facts_kept": 2464,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 20,
+      "native_tokens": 47375
+    },
+    "csv": {
+      "applicable_edits": 304,
+      "bare_bytes": 99991,
+      "bare_prompt_tokens": 29996,
+      "bare_tokens": 28684,
+      "context_bytes": 638010,
+      "context_prompt_tokens": 57899,
+      "facts_kept": 2464,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 0,
+      "native_tokens": 140469
+    },
+    "fluent": {
+      "applicable_edits": 259,
+      "bare_bytes": 148993,
+      "bare_prompt_tokens": 40907,
+      "bare_tokens": 39659,
+      "context_bytes": 299513,
+      "context_prompt_tokens": 68810,
+      "facts_kept": 2414,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 0,
+      "native_tokens": 74556
+    },
+    "ios": {
+      "applicable_edits": 259,
+      "bare_bytes": 150603,
+      "bare_prompt_tokens": 42308,
+      "bare_tokens": 41028,
+      "context_bytes": 297801,
+      "context_prompt_tokens": 70211,
+      "facts_kept": 2414,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 0,
+      "native_tokens": 75925
+    },
+    "json-cliff": {
+      "applicable_edits": 304,
+      "bare_bytes": 101803,
+      "bare_prompt_tokens": 28124,
+      "bare_tokens": 26764,
+      "context_bytes": 312093,
+      "context_prompt_tokens": 56027,
+      "facts_kept": 2464,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 20,
+      "native_tokens": 73785
+    },
+    "json-plain": {
+      "applicable_edits": 285,
+      "bare_bytes": 74446,
+      "bare_prompt_tokens": 21671,
+      "bare_tokens": 20423,
+      "context_bytes": 252717,
+      "context_prompt_tokens": 49574,
+      "facts_kept": 2023,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 0,
+      "native_tokens": 61923
+    },
+    "po": {
+      "applicable_edits": 285,
+      "bare_bytes": 96855,
+      "bare_prompt_tokens": 28066,
+      "bare_tokens": 26738,
+      "context_bytes": 247114,
+      "context_prompt_tokens": 55969,
+      "facts_kept": 2414,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 0,
+      "native_tokens": 61484
+    },
+    "xliff-2.1": {
+      "applicable_edits": 304,
+      "bare_bytes": 112108,
+      "bare_prompt_tokens": 30968,
+      "bare_tokens": 29624,
+      "context_bytes": 403937,
+      "context_prompt_tokens": 58871,
+      "facts_kept": 2464,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 0,
+      "native_tokens": 105932
+    },
+    "yaml-cliff": {
+      "applicable_edits": 304,
+      "bare_bytes": 83839,
+      "bare_prompt_tokens": 24972,
+      "bare_tokens": 23676,
+      "context_bytes": 248725,
+      "context_prompt_tokens": 52875,
+      "facts_kept": 2464,
+      "facts_present": 2464,
+      "mf1": 20,
+      "mf1_recovered": 20,
+      "native_tokens": 63276
+    }
+  },
+  "corpus_sha256": "0addc4adcf4c22287f7777e5f0e61515dde33cbe23a3c9ed3203f557e60863c2",
+  "edits": {
+    "steps": 100,
+    "unchanged": [
+      8,
+      49,
+      94
+    ]
+  },
+  "external": {
+    "android": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 2830571,
+        "context": 3254590
+      },
+      "reference_tokens": 1755281,
+      "resource_tokens": 2474891
+    },
+    "cliff": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 1777756,
+        "context": 2201775
+      },
+      "reference_tokens": 1658389,
+      "resource_tokens": 1399276
+    },
+    "csv": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 2077633,
+        "context": 2501652
+      },
+      "reference_tokens": 1792929,
+      "resource_tokens": 1703713
+    },
+    "fluent": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 2474182,
+        "context": 2898201
+      },
+      "reference_tokens": 1513971,
+      "resource_tokens": 2118502
+    },
+    "ios": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 2573892,
+        "context": 2997911
+      },
+      "reference_tokens": 1577349,
+      "resource_tokens": 2209092
+    },
+    "json-cliff": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 2081947,
+        "context": 2505966
+      },
+      "reference_tokens": 1888221,
+      "resource_tokens": 1694347
+    },
+    "json-plain": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 1417653,
+        "context": 1841672
+      },
+      "reference_tokens": 820038,
+      "resource_tokens": 1061973
+    },
+    "po": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 1946717,
+        "context": 2370736
+      },
+      "reference_tokens": 1725675,
+      "resource_tokens": 1568237
+    },
+    "xliff-2.1": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 2380500,
+        "context": 2804519
+      },
+      "reference_tokens": 2116297,
+      "resource_tokens": 1997460
+    },
+    "yaml-cliff": {
+      "control": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 2721
+      },
+      "edit": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "failed_packets": 0,
+      "input": {
+        "failed": 0,
+        "reasons": {},
+        "tested": 4560
+      },
+      "prompt_tokens": {
+        "bare": 1732992,
+        "context": 2157011
+      },
+      "reference_tokens": 1642758,
+      "resource_tokens": 1363632
+    }
+  },
+  "external_sha256": "535ceb6ea1ed6942464e33801512cfe445bffdc20c48b0bcda3cc2bff05b5a60",
+  "fixtures": {
+    "examples": 12,
+    "invalid": 27,
+    "layout": 4,
+    "style": 2,
+    "tolerant": 12,
+    "valid": 14
+  },
+  "formats_sha256": "c7d3c19d8782079b06ec4b2489a51cdf6ad7b26b68942a48515c17a40d0cc6b9",
+  "full_plan_sha256": "41ff940eb5bdf7d4bf10943754819c11d8fb4e87bba1442bf3dc1d72d8126e1a",
+  "model_calls": 0,
+  "sdk": {
+    "checks_sha256": "7716e3b02de01820eb678e4fe41af6965dcb7fb629a26f4be5fb54ed0dc78659",
+    "differences": [],
+    "documents": {
+      "core-reference": 16,
+      "core-source": 16,
+      "external-reference": 2721,
+      "external-source": 4560
+    },
+    "entries": {
+      "core-reference": 392,
+      "core-source": 392,
+      "external-reference": 21079,
+      "external-source": 28437
+    },
+    "native_tokens": {
+      "core-reference": 63399,
+      "core-source": 47375,
+      "external-reference": 1728243,
+      "external-source": 1482768
+    },
+    "sdk": [
+      "python",
+      "js",
+      "dotnet"
+    ],
+    "spec_version": "1.2"
+  },
+  "tokenizer": "o200k_base",
+  "version": "1.2"
+}

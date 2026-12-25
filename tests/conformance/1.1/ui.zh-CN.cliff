@@ -1,0 +1,13 @@
+CLIFF 1.1
+namespace: trial
+clan: ui
+source-language: en-US
+target-language: zh-CN
+
+[files]
+type: label
+
+<items>
+source: "{n, plural, =1 {Single file} other {Multiple files} }"
+target: ".input {$n :number}\n.match $n\n1 {{单个文件}}\n* {{多个文件}}"
+status: translated

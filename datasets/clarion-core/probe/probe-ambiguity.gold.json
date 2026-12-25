@@ -15,7 +15,7 @@
     "notes": "Original text, therefore free of training-data contamination."
   },
   "items": {
-    "probe-01a": {
+    "clarion.probe-ambiguity.emotion.reading.probe-01a": {
       "reference": "真是太好了。",
       "difficulty": "easy",
       "tags": [
@@ -29,7 +29,8 @@
           "kind": "require",
           "params": {
             "text": "太好了"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-01a"
         },
         {
           "id": "probe-01a-not-sarcasm",
@@ -39,11 +40,12 @@
               "「好」",
               "哦"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-01a"
         }
       ]
     },
-    "probe-01b": {
+    "clarion.probe-ambiguity.emotion.reading.probe-01b": {
       "reference": "哦，这下可真是「好」得很。",
       "difficulty": "hard",
       "tags": [
@@ -57,7 +59,8 @@
           "kind": "require",
           "params": {
             "text": "「好」"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-01b"
         },
         {
           "id": "probe-01b-not-sincere",
@@ -66,11 +69,12 @@
             "texts": [
               "太好了"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-01b"
         }
       ]
     },
-    "probe-02a": {
+    "clarion.probe-ambiguity.emotion.reading.probe-02a": {
       "reference": "您先请，别客气。",
       "difficulty": "normal",
       "tags": [
@@ -84,7 +88,8 @@
           "kind": "require",
           "params": {
             "text": "别客气"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-02a"
         },
         {
           "id": "probe-02a-not-menace",
@@ -93,11 +98,12 @@
             "texts": [
               "别磨蹭"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-02a"
         }
       ]
     },
-    "probe-02b": {
+    "clarion.probe-ambiguity.emotion.reading.probe-02b": {
       "reference": "您先请——别磨蹭。",
       "difficulty": "hard",
       "tags": [
@@ -111,7 +117,8 @@
           "kind": "require",
           "params": {
             "text": "别磨蹭"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-02b"
         },
         {
           "id": "probe-02b-not-courtesy",
@@ -120,11 +127,12 @@
             "texts": [
               "别客气"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-02b"
         }
       ]
     },
-    "probe-03a": {
+    "clarion.probe-ambiguity.emotion.reading.probe-03a": {
       "reference": "好嘞，咱们再来一次！",
       "difficulty": "easy",
       "tags": [
@@ -138,7 +146,8 @@
           "kind": "require",
           "params": {
             "text": "好嘞"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-03a"
         },
         {
           "id": "probe-03a-not-weary",
@@ -147,11 +156,12 @@
             "texts": [
               "又来了"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-03a"
         }
       ]
     },
-    "probe-03b": {
+    "clarion.probe-ambiguity.emotion.reading.probe-03b": {
       "reference": "唉，怎么又来了。",
       "difficulty": "normal",
       "tags": [
@@ -165,7 +175,8 @@
           "kind": "require",
           "params": {
             "text": "又来了"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-03b"
         },
         {
           "id": "probe-03b-not-eager",
@@ -174,11 +185,12 @@
             "texts": [
               "好嘞"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-03b"
         }
       ]
     },
-    "probe-04a": {
+    "clarion.probe-ambiguity.emotion.reading.probe-04a": {
       "reference": "放松，一切都会好的。",
       "difficulty": "easy",
       "tags": [
@@ -192,7 +204,8 @@
           "kind": "require",
           "params": {
             "text": "都会好的"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-04a"
         },
         {
           "id": "probe-04a-not-warning",
@@ -201,11 +214,12 @@
             "texts": [
               "别乱动"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-04a"
         }
       ]
     },
-    "probe-04b": {
+    "clarion.probe-ambiguity.emotion.reading.probe-04b": {
       "reference": "放松点，别乱动。",
       "difficulty": "hard",
       "tags": [
@@ -219,7 +233,8 @@
           "kind": "require",
           "params": {
             "text": "别乱动"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-04b"
         },
         {
           "id": "probe-04b-not-soothe",
@@ -228,11 +243,12 @@
             "texts": [
               "都会好的"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.emotion.reading.probe-04b"
         }
       ]
     },
-    "probe-05a": {
+    "clarion.probe-ambiguity.type.register.probe-05a": {
       "reference": "保存",
       "difficulty": "easy",
       "tags": [
@@ -249,7 +265,8 @@
               "请",
               "存档"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-05a"
         },
         {
           "id": "probe-05a-no-trailing",
@@ -259,11 +276,12 @@
               "。",
               "."
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-05a"
         }
       ]
     },
-    "probe-05b": {
+    "clarion.probe-ambiguity.type.register.probe-05b": {
       "reference": "请先存档。",
       "difficulty": "normal",
       "tags": [
@@ -277,7 +295,8 @@
           "kind": "require",
           "params": {
             "text": "请"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-05b"
         },
         {
           "id": "probe-05b-not-label",
@@ -286,11 +305,12 @@
             "texts": [
               "保存"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-05b"
         }
       ]
     },
-    "probe-06a": {
+    "clarion.probe-ambiguity.type.register.probe-06a": {
       "reference": "铸炉区",
       "difficulty": "normal",
       "tags": [
@@ -304,7 +324,8 @@
           "kind": "require",
           "params": {
             "text": "区"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-06a"
         },
         {
           "id": "probe-06a-not-verb",
@@ -313,11 +334,12 @@
             "texts": [
               "锻造"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-06a"
         }
       ]
     },
-    "probe-06b": {
+    "clarion.probe-ambiguity.type.register.probe-06b": {
       "reference": "锻造",
       "difficulty": "easy",
       "tags": [
@@ -331,7 +353,8 @@
           "kind": "require",
           "params": {
             "text": "锻造"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-06b"
         },
         {
           "id": "probe-06b-not-place",
@@ -341,11 +364,12 @@
               "区",
               "铸炉"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-06b"
         }
       ]
     },
-    "probe-07a": {
+    "clarion.probe-ambiguity.type.register.probe-07a": {
       "reference": "祝演出成功！",
       "difficulty": "hard",
       "tags": [
@@ -359,7 +383,8 @@
           "kind": "require",
           "params": {
             "text": "成功"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-07a"
         },
         {
           "id": "probe-07a-not-literal",
@@ -369,11 +394,12 @@
               "摔断",
               "骨折"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-07a"
         }
       ]
     },
-    "probe-07b": {
+    "clarion.probe-ambiguity.type.register.probe-07b": {
       "reference": "当心别摔断腿！",
       "difficulty": "normal",
       "tags": [
@@ -387,7 +413,8 @@
           "kind": "require",
           "params": {
             "text": "摔断"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-07b"
         },
         {
           "id": "probe-07b-not-idiom",
@@ -397,11 +424,12 @@
               "成功",
               "祝"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.type.register.probe-07b"
         }
       ]
     },
-    "probe-08a": {
+    "clarion.probe-ambiguity.context.referent.probe-08a": {
       "reference": "费率",
       "difficulty": "normal",
       "tags": [
@@ -422,11 +450,12 @@
               "帧率",
               "速率"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.context.referent.probe-08a"
         }
       ]
     },
-    "probe-08b": {
+    "clarion.probe-ambiguity.context.referent.probe-08b": {
       "reference": "帧率",
       "difficulty": "normal",
       "tags": [
@@ -447,11 +476,12 @@
               "费率",
               "速率"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.context.referent.probe-08b"
         }
       ]
     },
-    "probe-09a": {
+    "clarion.probe-ambiguity.context.referent.probe-09a": {
       "reference": "海豹",
       "difficulty": "easy",
       "tags": [
@@ -472,11 +502,12 @@
               "印章",
               "封条"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.context.referent.probe-09a"
         }
       ]
     },
-    "probe-09b": {
+    "clarion.probe-ambiguity.context.referent.probe-09b": {
       "reference": "印章",
       "difficulty": "easy",
       "tags": [
@@ -497,11 +528,12 @@
               "海豹",
               "封条"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.context.referent.probe-09b"
         }
       ]
     },
-    "probe-10a": {
+    "clarion.probe-ambiguity.context.referent.probe-10a": {
       "reference": "发动机打不着火了。",
       "difficulty": "hard",
       "tags": [
@@ -515,7 +547,8 @@
           "kind": "require",
           "params": {
             "text": "发动机"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.context.referent.probe-10a"
         },
         {
           "id": "probe-10a-not-app",
@@ -526,11 +559,12 @@
               "应用",
               "启动"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.context.referent.probe-10a"
         }
       ]
     },
-    "probe-10b": {
+    "clarion.probe-ambiguity.context.referent.probe-10b": {
       "reference": "程序启动不了了。",
       "difficulty": "hard",
       "tags": [
@@ -544,7 +578,8 @@
           "kind": "require",
           "params": {
             "text": "程序"
-          }
+          },
+          "entry": "clarion.probe-ambiguity.context.referent.probe-10b"
         },
         {
           "id": "probe-10b-not-engine",
@@ -554,11 +589,12 @@
               "发动机",
               "引擎"
             ]
-          }
+          },
+          "entry": "clarion.probe-ambiguity.context.referent.probe-10b"
         }
       ]
     },
-    "probe-11a": {
+    "clarion.probe-ambiguity.width.budget.probe-11a": {
       "reference": "恢复默认设置",
       "difficulty": "easy",
       "tags": [
@@ -572,11 +608,12 @@
           "kind": "max-width",
           "params": {
             "cells": 14
-          }
+          },
+          "entry": "clarion.probe-ambiguity.width.budget.probe-11a"
         }
       ]
     },
-    "probe-11b": {
+    "clarion.probe-ambiguity.width.budget.probe-11b": {
       "reference": "还原默认",
       "difficulty": "normal",
       "tags": [
@@ -590,11 +627,12 @@
           "kind": "max-width",
           "params": {
             "cells": 8
-          }
+          },
+          "entry": "clarion.probe-ambiguity.width.budget.probe-11b"
         }
       ]
     },
-    "probe-12a": {
+    "clarion.probe-ambiguity.width.budget.probe-12a": {
       "reference": "查看常见问题解答",
       "difficulty": "easy",
       "tags": [
@@ -608,11 +646,12 @@
           "kind": "max-width",
           "params": {
             "cells": 16
-          }
+          },
+          "entry": "clarion.probe-ambiguity.width.budget.probe-12a"
         }
       ]
     },
-    "probe-12b": {
+    "clarion.probe-ambiguity.width.budget.probe-12b": {
       "reference": "查看 FAQ",
       "difficulty": "hard",
       "tags": [
@@ -626,7 +665,8 @@
           "kind": "max-width",
           "params": {
             "cells": 8
-          }
+          },
+          "entry": "clarion.probe-ambiguity.width.budget.probe-12b"
         }
       ]
     }

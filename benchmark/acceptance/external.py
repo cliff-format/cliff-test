@@ -8,6 +8,7 @@ from functools import cache
 from pathlib import Path
 
 from ..corpus.model import CorpusFile
+from ..formats.identity import key_map
 from ..formats.parse import parse_back
 from ..formats.registry import DEFAULT_FORMATS, get_format
 from ..formats.render import render, render_document
@@ -48,7 +49,12 @@ def resource(name: str, rows: list[Row], *, answers: bool = False) -> CorpusFile
             )
         )
     return CorpusFile(
-        name, domain, Path(name + ".cliff"), src, dst, cf.CliffDocument(header, [group])
+        name,
+        domain,
+        Path(name + ".cliff"),
+        src,
+        dst,
+        cf.CliffDocument(header, [group], spec_version="1.2"),
     )
 
 
@@ -113,7 +119,8 @@ def input_issue(f: CorpusFile, fmt: str, text: str, *, edited: bool = False) -> 
     entries = [e for g in data.document.groups for e in g.entries]
     if bilingual and any(e.target for e in entries):
         return "unblanked"
-    observed = [(e.id, e.source if bilingual else e.target) for e in entries]
+    ids = key_map(f.document, data.document, fmt)
+    observed = [(ids[id(e)], e.source if bilingual else e.target) for e in entries]
     expected = list(f.sources().items())
     if edited:
         key, value = expected[-1]
@@ -122,7 +129,9 @@ def input_issue(f: CorpusFile, fmt: str, text: str, *, edited: bool = False) -> 
         return "source-or-order-drift"
     if fmt in {"android", "fluent"} and [e.source for e in entries] != list(f.sources().values()):
         return "source-comment-drift"
-    return independent_issue(fmt, text, expected)
+    return independent_issue(
+        fmt, text, [(e.id, value) for e, (_, value) in zip(entries, expected, strict=True)]
+    )
 
 
 def edit_issue(f: CorpusFile, fmt: str, text: str) -> str | None:
@@ -132,8 +141,12 @@ def edit_issue(f: CorpusFile, fmt: str, text: str) -> str | None:
         return "unreadable"
     entry = [e for g in doc.groups for e in g.entries][-1]
     if get_format(fmt).bilingual:
+        if entry.source is None:
+            return "missing-source"
         entry.source += EDIT
     else:
+        if entry.target is None:
+            return "missing-value"
         entry.target += EDIT
     changed = render_document(doc, fmt, arm="bare")
     return input_issue(f, fmt, changed, edited=True)
@@ -147,7 +160,19 @@ def native_issue(f: CorpusFile) -> str | None:
     if not validity.ok:
         return "invalid-" + validity.errors[0].category
     parsed = cf.parse(rich)
-    if cf.to_dict(f.document) != cf.to_dict(parsed) or cf.serialize(parsed) != rich:
+    expected = cf.to_dict(f.document)
+    actual = cf.to_dict(parsed)
+    if f.document.spec_version == "1.2":
+        # Programmatic construction may leave ordinary assignment implicit.
+        for data in (actual, expected):
+            for obj in [
+                data["header"],
+                *data["groups"],
+                *(e for g in data["groups"] for e in g["entries"]),
+            ]:
+                if not any(op != "assign" for op in obj.get("operations", {}).values()):
+                    obj.pop("operations", None)
+    if expected != actual or cf.serialize(parsed) != rich:
         return "semantic-or-byte-drift"
     return None
 
@@ -170,6 +195,7 @@ def measure(packet: tuple[str, list[Row]]) -> dict:
         if len(payloads) != 1:
             raise ValueError(f"{name}/{fmt}: context changed the resource")
         payload = payloads.pop()
+        cell["resource_tokens"] = count(payload)
         cell["input"] = input_issue(f, fmt, payload)
         if not cell["input"]:
             cell["edit"] = edit_issue(f, fmt, payload)
@@ -187,7 +213,9 @@ def measure(packet: tuple[str, list[Row]]) -> dict:
                 ):
                     issue = "source-comment-drift"
                 else:
-                    issue = independent_issue(fmt, answer, list(control.references().items()))
+                    issue = independent_issue(
+                        fmt, answer, [(e.id, e.target) for _, e in control.document.entries()]
+                    )
             cell["control"] = issue
     return {
         "id": name,
