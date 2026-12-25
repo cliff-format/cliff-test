@@ -66,7 +66,7 @@ PARTS_ONLY = (
 )
 
 #: Prompt material that is a file rather than a module string, by repository path.
-FILE_BLOCKS = ("clarion/prompts/cliff-spec-supplement.md",)
+FILE_BLOCKS = ("benchmark/prompts/cliff-spec-supplement.md",)
 
 
 def block(source: str, name: str) -> str:
@@ -139,24 +139,33 @@ def _without_imports(source: str) -> str:
     return ast.unparse(tree)
 
 
+def _previous_source(ref: str, path: str) -> str:
+    """Look up prompt files on either side of the package move."""
+    for candidate in (path, path.replace("benchmark/", "clarion/", 1)):
+        result = subprocess.run(
+            ["git", "-C", str(ROOT), "show", f"{ref}:{candidate}"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        if result.returncode == 0:
+            return result.stdout
+    return ""
+
+
 def main(argv: list[str]) -> int:
     ref = argv[0] if argv else "HEAD"
     import importlib
 
-    from clarion.metrics.tokens import get_tokenizer
+    from benchmark.metrics.tokens import get_tokenizer
 
     tokenizer = get_tokenizer("o200k_base")
 
     def show(previous: str) -> int:
         net = 0
         for module_name, names in BLOCKS.items():
-            module = importlib.import_module(f"clarion.prompts.{module_name}")
-            source = subprocess.run(
-                ["git", "-C", str(ROOT), "show", f"{ref}:clarion/prompts/{module_name}.py"],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-            ).stdout
+            module = importlib.import_module(f"benchmark.prompts.{module_name}")
+            source = _previous_source(previous, f"benchmark/prompts/{module_name}.py")
             for name in names:
                 attribute = name[:-2] if name.endswith("()") else name
                 is_call = name.endswith("()")
@@ -170,12 +179,7 @@ def main(argv: list[str]) -> int:
                 marker = "" if before == after else "  <-- changed"
                 print(f"{name:<26}{before:>8}{after:>8}{after - before:>+8}{marker}")
         for path in FILE_BLOCKS:
-            source = subprocess.run(
-                ["git", "-C", str(ROOT), "show", f"{ref}:{path}"],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-            ).stdout
+            source = _previous_source(previous, path)
             after_text = (ROOT / path).read_text(encoding="utf-8")
             before, after = tokenizer.count(source), tokenizer.count(after_text)
             net += after - before

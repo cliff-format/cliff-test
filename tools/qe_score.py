@@ -28,7 +28,7 @@ sys.path.insert(0, str(QEDEPS2))
 import torch  # noqa: E402
 from transformers import AutoModelForSeq2SeqLM, T5Tokenizer  # noqa: E402
 
-from clarion.formats.parse import parse_back  # noqa: E402
+from benchmark.formats.parse import parse_back  # noqa: E402
 
 MODEL_DIR = QEDEPS / "metricx23qe"
 LABEL_ID = 250089     # <extra_id_10>

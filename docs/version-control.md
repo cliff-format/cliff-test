@@ -34,12 +34,12 @@ changelog.
 Format:
 
 ~~~text
-[AI] type(scope): English description
+type(scope): English description
 
 English body explaining why and what changed.
 ~~~
 
-- `[AI]` is optional. It is required for AI-generated or automated commits.
+- Start the subject directly with the commit type, including for automated commits.
 - `type` is one of: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `style`,
   `chore`, `build`, `ci`, `revert`.
 - The description is imperative English, at most 72 characters, and does not end with a period.

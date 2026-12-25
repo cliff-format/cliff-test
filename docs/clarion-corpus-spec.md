@@ -111,7 +111,7 @@ Hard requirements:
 Validate with:
 
 ```
-python -m clarion corpus validate --strata <stratum>
+python -m benchmark corpus validate --strata <stratum>
 ```
 
 ## 4. The gold manifest
@@ -200,7 +200,7 @@ the reference passes.
   answer away. Write what a project would really record.
 - Chinese references follow the house style: a space between Han text and
   Latin or digits, fullwidth punctuation inside Han sentences, no textbook
-  jargon (see `clarion/policy/dejargon.zh-CN.json`).
+  jargon (see `benchmark/policy/dejargon.zh-CN.json`).
 - **Only original text.** Do not copy sentences from books, films, websites,
   existing benchmarks or product user interfaces, even public-domain ones, in
   this version of the corpus. Write new text in the register of the stratum.

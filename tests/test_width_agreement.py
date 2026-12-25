@@ -6,7 +6,7 @@ compute it independently:
 * `tools/cliff_validator.py` (the in-repo reference validator, for its own
   `max-width` diagnostic) - public as `display_cells`;
 * `cliff_format.validator` (the published package) - private as `_display_cells`;
-* `clarion.metrics.width` (the harness) - public as `display_cells`.
+* `benchmark.metrics.width` (the harness) - public as `display_cells`.
 
 `tests/quality/check_constraints.py` used to be a fourth; it now calls the validator's,
 which is why this test exists rather than an assertion inside it. The alternative - a
@@ -49,12 +49,12 @@ def _implementations():
     """Every module that computes the metric, as (name, function) pairs."""
     from cliff_format.validator import _display_cells as package_width
 
-    from clarion.metrics.width import display_cells as clarion_width
+    from benchmark.metrics.width import display_cells as clarion_width
 
     validator = load_module(ROOT / "tools" / "cliff_validator.py", "width_agreement_validator")
     return (
         ("cliff_format.validator", package_width),
-        ("clarion.metrics.width", clarion_width),
+        ("benchmark.metrics.width", clarion_width),
         ("tools/cliff_validator", validator.display_cells),
     )
 
