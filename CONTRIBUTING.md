@@ -18,8 +18,8 @@ commit; tags are created on `main`. See [docs/version-control.md](docs/version-c
    the style guide discourages belongs in `style/`, not in `invalid/`.
 2. **Validator changes** — keep `tools/cliff_validator.py` in lockstep with
    [cliff-1.1.0.md](https://github.com/cliff-format/cliff/blob/main/spec/cliff-1.1.0.md).
-3. **Benchmark improvements** — new format emitters or corpora in
-   `tools/token_benchmark.py`, with fairness notes.
+3. **Benchmark improvements** — add a dialect, controls and fairness notes under
+   `clarion/acceptance/`. Version the protocol before changing the locked inputs.
 4. **Quality corpus growth** — difficult translation cases plus gold
    references in `tests/quality/`.
 5. **Robustness tasks** — realistic model-style edits in
@@ -28,11 +28,11 @@ commit; tags are created on `main`. See [docs/version-control.md](docs/version-c
 ## Before submitting
 
 ```bash
-python tests/run_all.py
-python tests/run_all.py --quality --robustness
+python tools/check.py
 ```
 
-`tests/run_all.py` prints the mode and the expected exit code of every suite.
+See the [acceptance criteria](docs/acceptance-criteria.md) for the ten release checks.
+The legacy sub-suite `tests/run_all.py` prints the mode and expected exit code.
 The expectations are:
 
 | Suite | Expectation |

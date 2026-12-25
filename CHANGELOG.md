@@ -2,6 +2,16 @@
 
 cliff-test is versioned with CLIFF 1.1.0. See the Git history for the complete record of changes.
 
+## Unreleased
+
+- Separate CLIFF conformance and replay from exploratory translation comparisons.
+  See [CLARION 2](docs/acceptance-criteria.md) and the
+  [GPT-5.6 Luna Low pilot](benchmark/luna-low-2026-12-25/report.md).
+- Check individual refusals, full semantic edit transitions and ten exporter dialects.
+  Correct multi-valued JSON metadata and stop counting absent bilingual targets.
+- Replay the archived DeepSeek evidence from Git. The current parser rejects
+  a repeated target language that one historical answer contained.
+
 ## 1.1.0 — 2026
 
 The suite follows CLIFF 1.1, which is a pure relaxation of 1.0: every 1.0

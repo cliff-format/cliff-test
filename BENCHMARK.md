@@ -1,6 +1,11 @@
-# CLIFF Benchmark — measured evidence (CLARION, 2026-09-21)
+# Historical CLARION 1 benchmark · 2026-09-21
 
-> **This is the benchmark of the shipped protocol.** `deepseek-flash`, reasoning
+For current results, see the [Luna pilot](benchmark/luna-low-2026-12-25/report.md)
+and [protocol 2](docs/acceptance-criteria.md). The following report describes
+the archived pipeline. Its former context reading of 44/48 is 43/48 with the
+current parser because one answer repeats `target-language`.
+
+> **Historical configuration.** `deepseek-flash`, reasoning
 > **low**, temperature 1.3, the compressed CLIFF specification as the prompt
 > (`prompt_style: spec`), answers read back **tolerantly** per CLIFF 1.1 Appendix C —
 > which is what `configs/deepseek-flash.json` selects, so the numbers here describe

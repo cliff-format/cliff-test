@@ -32,9 +32,24 @@ directions are confounded with domain, and neither document has reviewed gold.
 
 ## Work log
 
+Collection note after slot 2. The first two launches were serial. Slot 2 emitted
+an error event and then a complete message with usage. Keep its failure in the
+primary analysis. Also show file-only scores for completed messages with transport
+errors. Schedule remaining slots in batches of up to four and record concurrency.
+Wall times include startup and contention. Do not compare them as model speed.
+
 - [x] Preserve historical evidence and keep pre-existing benchmark edits out of commits.
 - [x] Check corpus counts and align model, scope and budget with the maintainer.
-- [ ] Complete the offline gate and mutation controls.
-- [ ] Collect the two-direction pilot, verify and report the observed usage.
+- [x] Complete the offline gate and mutation controls.
+- [x] Collect the two-direction pilot, verify and report the observed usage.
+- [x] Generate two randomized review packets locally. No reviews have been sent or scored.
 - [ ] Obtain independent blind bilingual review and expand the held-out data.
 - [ ] Obtain explicit approval before any full run.
+
+The [pilot bundle](../benchmark/luna-low-2026-12-25/report.md) is complete.
+The design and collection entry point were committed locally at `bec3585`
+before the first model request. The scorer, reporting code and some
+implementation details were completed during and after collection. This
+is an internal project record without independent public registration.
+For a confirmatory study, freeze the entire release and a new held-out
+corpus before collecting. Never rerun the pilot to improve a score.

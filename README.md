@@ -1,193 +1,77 @@
-# CLARION — the CLIFF test suite and benchmark project
+# CLARION · CLIFF conformance and translation benchmarks
 
-**CLARION** (*Contextual Localization Accuracy, Robustness, Instruction-following and Overhead beNchmark*) is the independent test, validation and measurement project for the CLIFF format. Repository name: `cliff-test`;
-The format specification itself lives in **[cliff](https://github.com/cliff-format/cliff)**; this project
-contains everything needed to verify CLIFF implementations and measure its
-cost/quality properties.
+Use this repository to test [CLIFF 1.1](https://github.com/cliff-format/cliff) implementations
+and compare localization files on the same translation tasks. A release check verifies
+the implementation and the evidence. Translation results are reported separately by
+language direction, format and context.
 
-## Contents
+[Acceptance criteria](docs/acceptance-criteria.md) · [Luna pilot](benchmark/luna-low-2026-12-25/report.md) · [Experiment log](docs/acceptance-plan.md) · [中文说明](docs/acceptance-zh.md)
 
-```
-cliff-test/
-├── clarion/                      ← CLARION benchmark harness (Python package)
-│   ├── formats/                  ← render, read back and validate every format
-│   ├── metrics/                  ← tokens, chrF++/BLEU/TER, structure, rules,
-│   │                                terminology, fidelity, controls, statistics
-│   ├── prompts/                  ← prompt assembly and the CLIFF spec digest
-│   ├── providers/                ← mock and OpenAI-compatible endpoints
-│   ├── experiments/              ← translation and cross-format edit robustness
-│   └── policy/                   ← editable de-jargon policy per locale
-├── datasets/
-│   ├── clarion-core/             ← the benchmark corpus (5 strata, CC0)
-│   └── recipes/                  ← licence-aware importers for external corpora
-├── configs/                      ← run configurations
-├── tools/
-│   ├── cliff_validator.py         ← reference validator
-│   └── token_benchmark.py        ← original token-cost benchmark
-├── tests/
-│   ├── clarion/                  ← harness unit and pipeline tests
-│   ├── fixtures/                 ← valid / invalid conformance fixtures
-│   ├── benchmark/                ← benchmark report
-│   ├── quality/                  ← translation-quality corpus, gold, rubric
-│   └── edit-robustness/          ← 100-edit format robustness protocol
-└── docs/
-    ├── acceptance-criteria.md    ← acceptance criteria + recorded results
-    ├── clarion-methodology.md    ← what CLARION measures and how
-    ├── clarion-corpus-spec.md    ← how to author a corpus stratum
-    ├── clarion-dataset-card.md   ← corpus provenance and limitations
-    └── clarion-prompting.md      ← LLM translation playbook for CLIFF
-```
+## Reproduce the checks
 
-## CLARION
+Use Python 3.11 or later and Node.js for the historical bundle tests. Keep the
+[cliff](https://github.com/cliff-format/cliff) and
+[cliff-python](https://github.com/cliff-format/cliff-python) checkouts beside
+this repository. Use a fresh virtual environment to avoid loading a different
+installed parser. See the [replay environment](docs/acceptance-criteria.md#replay-environment).
 
-**CLARION** (*Contextual Localization Accuracy, Robustness, Instruction-following
-and Overhead beNchmark*) measures the format, not the model: the same content
-and the same brief are delivered to the same model as CLIFF, XLIFF, PO, Fluent,
-JSON, YAML, CSV, Android and iOS resources, and seven dimensions are compared -
-token cost, quality, latency (each in a plain and a context-carrying arm) and
-format validity after model edits.
+~~~sh
+python -m pip install -e ".[dev]"
+python -c "import tiktoken as t; t.get_encoding('cl100k_base'); t.get_encoding('o200k_base')"
+python tools/check.py
+~~~
 
-```bash
-# Everything in one command: fetch corpora, write the brief, validate,
-# measure all seven dimensions, and write the report.
-python -m clarion pipeline --config configs/deepseek-flash.json
+The first two commands need network access on a new machine. The ten-stage gate
+runs locally with both token tables cached. It exits nonzero on any failed stage.
+The equivalent Make target is `make check`. Neither command launches a translation.
 
-# Offline end-to-end verification of the harness (no network, no API key)
-python -m clarion selfcheck
+| Task | Command |
+|---|---|
+| Check fixtures, round trips, controls and edits | `python -m clarion accept check` |
+| Recompute the published results without a model | `python -m clarion accept verify --run benchmark/luna-low-2026-12-25` |
+| Inspect the pilot budget | `python -m clarion accept plan` |
+| Inspect the full budget without collecting | `python -m clarion accept plan --profile full` |
+| Prepare independent bilingual review | `python -m clarion accept blind --run benchmark/luna-low-2026-12-25 --out results/reviewer-a` |
 
-# Corpus health and provenance
-python -m clarion corpus validate
-python -m clarion corpus stats
+## What the pilot established
 
-# Dimensions 1 and 2: token cost, no model calls
-python -m clarion tokens --out results/tokens.md
+We asked GPT-5.6 Luna at low effort through Codex CLI to translate an English UI
+document and a Chinese literary document. Each of ten dialects received the same
+source items once with a shared brief and once without it. **35 of 40** attempts
+met the strict delivery contract. All four CLIFF attempts passed the structural
+checks. Four CSV files had an extra column and one Fluent answer changed source
+comments. One CSV attempt also emitted a CLI error. Each direction has one
+document. This pilot cannot support a ranking or a claim of human translation
+accuracy.
 
-# Round-trip context fidelity of every format
-python -m clarion fidelity
+The [report](benchmark/luna-low-2026-12-25/report.md) includes every format,
+all failed attempts, measured token usage and the separate offline comparison
+on 16 documents with 392 entries. The [data card](docs/clarion-dataset-card.md)
+describes six domains and the limits of reference verification.
 
-# Dimension 7 without a model (deterministic replay)
-python -m clarion robustness --deterministic
+## Run a new experiment
 
-# Dimensions 1-6 against a real endpoint
-$env:DEEPSEEK_API_KEY = "..."
-python -m clarion translate --config configs/deepseek-flash.json
+The following commands start a **new 40-call pilot** and build a separate report.
+They require Codex CLI with a ChatGPT login and consume subscription usage.
+Check the plan and available quota first. Use a new directory for a new experiment.
 
-# Build a glossary for a file that has none
-python -m clarion glossary bootstrap path/to/file.cliff --propose --attach
+~~~sh
+python -m clarion accept collect --run results/my-pilot --calls 40
+python -m clarion accept report --run results/my-pilot
+python -m clarion accept verify --run results/my-pilot
+~~~
 
-# Import an external corpus: convert, enrich with context, attribute, licence-route
-python -m clarion corpus recipes
-python -m clarion corpus fetch wmt24pp --limit 200 --revision <commit>
-python -m clarion corpus license-check      # must pass before pushing
-python -m clarion corpus review             # export the human sign-off sheet
-```
+A nonzero collection exit can mean a recorded transport failure. Check the files
+before continuing. The same command fills unattempted slots only. A report requires
+all slots, including failures. See [run recovery](docs/acceptance-criteria.md#run-recovery).
+The full 960-call profile requires separate authorization.
 
-An external machine-translation corpus is a list of sentence pairs with no
-translator brief, so it cannot be used for the context arm as it stands. The
-import pipeline converts it through cliff-python, keeps any upstream translator
-comments, has a second model write the brief where the corpus is silent,
-derives document and neighbour context deterministically, and writes the
-licence header, attribution file and checksums that make the result
-publishable.
+## Historical results
 
-### Credentials
-
-No key is ever stored in this repository. The loader looks in, in order:
-
-1. the environment variable named by the run configuration
-   (`DEEPSEEK_API_KEY` in the shipped config);
-2. `<workspace>/.clarion-secrets/deepseek.key` - outside every git repository,
-   the recommended location;
-3. `cliff-test/.secrets/deepseek.key` - gitignored.
-
-Before pushing, prove the tree is clean:
-
-```bash
-python -m clarion secret-scan     # must print "0 findings"
-```
-
-The scan also runs as the first stage of `clarion pipeline`, which refuses to
-start when it finds anything that looks like a credential.
-
-Every fixture in every format is generated from the same CLIFF corpus document
-through cliff-python, so no format has a hand-tuned advantage. See
-[docs/clarion-methodology.md](docs/clarion-methodology.md).
-
-## Quick start
-
-```bash
-# Valid fixtures
-python tools/cliff_validator.py --suite tests/fixtures/valid
-
-# Invalid fixtures (must exit non-zero)
-python tools/cliff_validator.py --suite tests/fixtures/invalid
-
-# Layout fixtures: warnings by default, errors when the convention is enforced
-python tools/cliff_validator.py --suite tests/fixtures/layout
-python tools/cliff_validator.py --check-layout --suite tests/fixtures/layout
-
-# Style fixtures: warnings, never errors
-python tools/cliff_validator.py --style --suite tests/fixtures/style
-
-# Tolerant fixtures: repaired, with a report for every repair
-python tools/cliff_validator.py --tolerant tests/fixtures/tolerant/*.zh-CN.cliff
-
-# Spec examples from the sibling cliff repository (local checkouts)
-python tools/cliff_validator.py --suite ../cliff/spec/examples/cliff-1.1.0
-
-# Token benchmark
-python tools/token_benchmark.py
-
-# Everything reproducible at once
-python tests/run_all.py
-python tests/run_all.py --quality --robustness
-```
-
-## Recorded results
-
-| Criterion | Threshold | Recorded result |
-| --- | --- | --- |
-| Token savings vs XLIFF/JSON/CSV/PO/Fluent/YAML/TOML average | ≥ 30% | **36.3%** (1 138 vs 1 785.9, CLIFF figure includes its glossary file; `tiktoken cl100k_base`, 16-unit corpus; regenerated by `tools/token_benchmark.py`) |
-| AI translation reference accuracy | ≥ 90% | **99.17%** (119/120 rubric points, 48/48 objective constraints) |
-| 100 sequential AI format edits valid | = 100% | **100/100 (100.0%)** |
-| CLARION quality vs the other nine formats (`deepseek-flash`, reasoning low, 3 repeats, 392 entries) | measured | **chrF++ 46.5 plain / 49.3 context** over all runs, 50.7 / 53.8 over the runs that survive; instruction-following 78.7% / 81.2%; round-trip context retention **100%** |
-| CLARION single-pass rewrite, all ten formats | measured | CLIFF **91.7% valid / 91.7% ids kept / 91.7% coverage** in both arms; above csv's bare arm (89.6%) and xliff-2.1's context arm (79.2%); CLIFF is checked by the official validator, the strictest checker in the comparison, so the column is comparable within a row and not across formats |
-| Format validity after 12 sequential model edits | measured | CLIFF 100.0% valid / 95.2% intent bare, 86.1% / 86.1% context; mean over the 60 chains **96.3%**; xliff-2.1 is the only format below it |
-| Two CLIFF readings on the same 96 answers | measured | strict valid 87.5% / 85.4%, tolerant valid **91.7% / 91.7%**, at 0.04 / 0.27 repairs per answer |
-
-Detailed protocols and artifact locations:
-[docs/acceptance-criteria.md](docs/acceptance-criteria.md), which records the run
-id, the per-format tables and every limitation; the raw evidence and the computed
-review data are in the public bundle
-[benchmark/clarion-2026-09-21](benchmark/clarion-2026-09-21). The recorded C3 rubric
-score comes from the subagent models available when the suite was recorded. Task
-files and prompts are model-agnostic and can be replayed with any model class.
-
-### CLARION corpus-scale token cost
-
-Measured over CLARION-Core 0.3.0 (16 standard documents, 392 entries, `tiktoken
-o200k_base`, `python -m clarion tokens`), counting the document payload only:
-
-| Arm | CLIFF | cheapest competitor | most expensive competitor |
-| --- | ---: | --- | --- |
-| plain (D1) | 24 322 | json-plain 20 647 (-15%) | android 41 228 (+70%) |
-| context (D2) | 47 499 | yaml-cliff 52 753 (+11%) | csv 140 693 (+196%) |
-
-In the plain arm a bare key/value JSON file is cheaper than CLIFF, because it
-carries nothing else. As soon as the same translation brief has to travel with
-the strings, CLIFF is the cheapest format in the comparison, and the gap widens
-with the amount of context. Full tables: `python -m clarion tokens --out
-results/tokens.md`, whose output is the table above (`results/` is gitignored, so
-the file is generated rather than committed, and the command is the citation).
-
-The same command also prices the *prompt* each arm sends, component by
-component. Read that column with care: CLIFF's prompt carries the CLIFF
-specification compressed to its rules — **2 925 tokens per cell**, which no other
-format needs — so CLIFF's prompt is the most expensive in both arms while its
-document is among the cheapest. That asymmetry is measured and subtracted rather
-than hidden: `python tools/prompt_cost.py` prices every prompt style, and the
-`prompt without format instructions` column is what the same prompt costs with
-the specification block removed.
+[CLARION 1](docs/acceptance-v1.md), the [DeepSeek bundle](BENCHMARK.md) and the
+16-unit token fixture remain available for historical replay. The original
+`pipeline`, `translate`, `retry` and related commands are research tools. Their
+settings, prompts, denominators and tolerant readings differ from protocol 2.
 
 ## Relation to the specification
 

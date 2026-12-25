@@ -11,7 +11,7 @@
 | Format | CLIFF 1.1, validated by cliff-python. The documents are deliberately not cliff-python's canonical output: the authors order fields the way a translator reads them, keep long header values as adjacent-string continuation lines, and keep the licence attribution block at the top of imported files. Every file is strictly valid and needs zero tolerant repairs. |
 | Licence | per item: CC0-1.0 for authored text, public domain for the classical literature, MIT and Apache-2.0 for the imported corpora |
 | Human verified | partially: the 118 imported items carry `human_verified: true`; the authored items are marked `human_verified: false` until a reviewer signs them off |
-| Contamination control | 274 entries are original text written for this benchmark and were never published before |
+| Contamination control | 274 items were authored for this benchmark. The corpus is public. Exposure during model training cannot be ruled out. |
 
 ## Composition
 

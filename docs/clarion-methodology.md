@@ -1,4 +1,7 @@
-# CLARION methodology
+# CLARION 1 methodology (historical)
+
+Use [protocol 2](acceptance-criteria.md) for new acceptance decisions and
+the [Luna pilot](../benchmark/luna-low-2026-12-25/report.md) for current results.
 
 **CLARION** - *Contextual Localization Accuracy, Robustness, Instruction-following
 and Overhead beNchmark* - measures a **localization file format**, not a model.
