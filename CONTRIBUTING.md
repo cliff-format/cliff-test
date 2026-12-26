@@ -9,6 +9,7 @@ from the repository root.
 | Directory | Contents |
 | --- | --- |
 | [`benchmark/acceptance/`](benchmark/acceptance/) | Protocol 2, conformance checks, offline audits, and report generation |
+| [`benchmark/context/`](benchmark/context/) | Context placement, relay schedules, masked review, and offline scoring |
 | [`benchmark/formats/`](benchmark/formats/) | Format adapters and checks for each exported dialect |
 | [`benchmark/metrics/`](benchmark/metrics/) | Scoring, token counts, and control measurements |
 | [`configs/`](configs/) | Experiment plans, source manifests, and corpus checksums |
@@ -53,6 +54,11 @@ Document each format's dialect and the fields it preserves. Add controls that
 expose lost or altered text. Keep scoring changes separate from changes to
 the measured inputs. For external data, review the
 [data card](docs/external-data.md) before downloading or sharing any material.
+
+For the [context study](docs/context-study.md), preserve the versioned input
+and scoring definitions. Give changed inputs a new protocol identifier. Test
+scoring changes against archived evidence and write a separate report.
+Keep upstream files, model responses, and local reviews out of Git.
 
 Add reference translations to [the core corpus](datasets/clarion-core/) and
 deterministic edits to [the edit tasks](tests/edit-robustness/tasks.json).

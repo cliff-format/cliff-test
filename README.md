@@ -27,6 +27,7 @@ usage, and latency.
 | How does 1.2 compare on size, retention and SDK behavior? | [Full offline results](benchmark/offline-v1.2/report.md) · [JSON](benchmark/offline-v1.2/summary.json) · [Core CSV](benchmark/offline-v1.2/core.csv) |
 | Which failures block acceptance? | [Acceptance criteria](docs/acceptance-criteria.md) |
 | How well do the formats preserve real text? | [External audit](benchmark/external-v1.2/report.md) |
+| How can I test whether a model uses context? | [Context study](docs/context-study.md) · [Dataset card](datasets/context-v1/README.md) |
 
 ## CLIFF 1.2 conformance
 
@@ -107,9 +108,20 @@ new local comparison. Keep the external rows and references local.
 
 ## Optional translation experiments
 
+### Context placement and semantic retention
+
+Use `python -m benchmark context plan --profile focused` to inspect the
+multilingual UI controls. Use `--profile relay` for matched translations across
+four domains, including cross-language chains and repeated round trips.
+Both plans work offline. They share a [versioned dataset](datasets/context-v1/README.md)
+and a [scoring protocol](docs/context-study.md). Only `context collect` and
+`context judge` send prompts to a model.
+
+### Document translation
+
 Run `python -m benchmark accept plan` to inspect the 40-request pilot or
 add `--profile full` to inspect the 960-request plan. Neither plan sends
-requests. Only `accept collect` contacts a model. Use a fresh directory
+requests. Within this protocol, only `accept collect` contacts a model. Use a fresh directory
 under `results/` for each experiment. See [acceptance criteria](docs/acceptance-criteria.md).
 
 ## Version branches

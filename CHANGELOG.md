@@ -1,5 +1,11 @@
 # cliff-test Changelog
 
+## Unreleased
+
+- Add the [context study](docs/context-study.md) with versioned source
+  selectors, paired UI controls, multilingual relay schedules, masked
+  review, and offline scoring of translation quality and cost.
+
 ## 1.2.0 — 2026-12-25
 
 - Add CLIFF 1.2.0 coverage for explicit message formats, recursive metadata and document-wide identity checks. Keep historical versions separate.
