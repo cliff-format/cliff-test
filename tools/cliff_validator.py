@@ -621,7 +621,7 @@ class Document:
     def __init__(self, path: Path | None):
         self.path = path
         self.original = ""
-        self.resolved_ids = None
+        self.resolved_ids: list[dict[str, str | list[str]]] | None = None
         self.lines: list[str] = []
         self.raw_lines: list[str] = []
         self.header: dict[str, list[tuple[int, object, str]]] = {}
