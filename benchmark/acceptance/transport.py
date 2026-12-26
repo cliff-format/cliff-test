@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -71,7 +72,13 @@ def decode(events: list[dict], returncode: int) -> tuple[str, dict, str | None]:
     return "\n".join(messages), usage, error
 
 
-def invoke(executable: str, prompt: str) -> dict:
+def invoke(
+    executable: str,
+    prompt: str,
+    *,
+    command: list[str] | None = None,
+    watch_limits: bool = False,
+) -> dict:
     """Keep the CLI outside the checkout. Persist no environment, stderr or reasoning."""
     env = {
         k: v
@@ -86,7 +93,7 @@ def invoke(executable: str, prompt: str) -> dict:
         before = time.perf_counter()
         try:
             proc = subprocess.run(
-                [executable, *ARGS],
+                [executable, *(ARGS if command is None else command)],
                 input=prompt.encode("utf-8"),
                 capture_output=True,
                 cwd=cwd,
@@ -96,8 +103,20 @@ def invoke(executable: str, prompt: str) -> dict:
             code = proc.returncode
             for line in proc.stdout.decode("utf-8").splitlines():
                 if line.strip():
-                    events.append(json.loads(line))
+                    event = json.loads(line)
+                    if not isinstance(event, dict):
+                        raise ValueError("invalid CLI event")
+                    events.append(event)
             text, usage, failure = decode(events, code)
+            if watch_limits and re.search(
+                rb"\b429\b|too many requests|rate[ _-]?limit|usage[ _-]?limit|retry[ _-]?after|"
+                rb"out of credits|insufficient[ _-]?quota|at capacity|slow[ _-]?down|"
+                rb"reconnect(?:ing|ed)|retrying|waiting to retry|server_overloaded|"
+                rb"credit_balance_exhausted|try again at",
+                proc.stderr,
+                re.I,
+            ):
+                failure = failure or "limit-or-reconnect"
         except (OSError, subprocess.TimeoutExpired, KeyError, ValueError, TypeError) as exc:
             text, usage, failure = "", {}, type(exc).__name__
         elapsed = round((time.perf_counter() - before) * 1000, 3)

@@ -30,6 +30,7 @@ from benchmark.cli import build_parser, main
 #: notices is broken.
 COMMANDS = (
     "accept",
+    "context",
     "corpus",
     "fidelity",
     "glossary",
