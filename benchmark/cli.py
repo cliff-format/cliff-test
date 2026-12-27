@@ -485,7 +485,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     add_commands(subparsers.add_parser("accept", help="versioned CLIFF acceptance and replay"))
     add_context_commands(
-        subparsers.add_parser("context", help="context placement and relay studies")
+        subparsers.add_parser("context", help="UI translation ranking and supplementary studies")
     )
 
     def add_common(target: argparse.ArgumentParser) -> None:

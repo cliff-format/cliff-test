@@ -45,6 +45,14 @@ def test_offline_plans_are_bound_to_the_protocol(profile, count, tokens, monkeyp
     monkeypatch.setattr(transport, "login", lambda: pytest.fail("unexpected login"))
     assert main(["context", "plan", "--profile", profile]) == 0
     expected = describe(profile)
+    if profile == "focused":
+        expected.update(
+            scoring="context-score/2",
+            dataset="focused-ui/1",
+            native=["G0", "E0", "P0"],
+            main_positions=756,
+            review_stages=["bare", "scene"],
+        )
     assert expected == json.loads(capsys.readouterr().out)
     assert expected["direct_prompt_tokens"] == tokens
     assert expected["translations"] == sum(expected["per_wave"]) == count

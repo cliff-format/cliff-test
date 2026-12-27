@@ -1,45 +1,23 @@
-# Context placement and semantic retention
+# Translation quality and value
 
-Use the `context/1` protocol to measure whether moving a context field changes
-the translation of an ambiguous label. Use the relay profile to measure how
-much meaning survives successive translations. The two experiments use
-different input projections and produce separate reports.
+The `focused` profile is the only benchmark that ranks translation quality
+and value. It compares three native layouts for six English UI labels.
+Read the [results](../benchmark/focused-v1.2/report.md) and the
+[dataset card](../datasets/context-v1/README.md) before interpreting a rank.
 
-The [configuration](../configs/context-v1.json) fixes the models, prompts,
-source manifests, schedule digests, and scoring policy. The
-[dataset card](../datasets/context-v1/README.md) describes the sources and
-reference limitations. The existing [document translation protocol](acceptance-plan.md)
-continues to use its own corpus, prompts, and metrics.
+The [input protocol](../configs/context-v1.json) fixes the original sources,
+prompts, schedules and rates. The [scoring protocol](../configs/context-score-v2.json)
+pins those inputs and the [UI selection](../datasets/context-v1/focused.json).
+It adds masked scene review to the original two readings and local checks.
+This revision was evaluated retrospectively on the same translations.
 
-## Inspect the plan offline
+## Official comparison
 
-Run commands from the repository root after completing the
-[development setup](../README.md#reproduce-the-checks). The plan command
-doesn't read external files, authenticate, or contact a model.
-
-```sh
-python -m benchmark context plan --profile focused
-python -m benchmark context plan --profile relay
-```
-
-| Profile | English texts | Scenes | Repeats per scene and target | Translation calls |
-| --- | ---: | ---: | --- | ---: |
-| `add` | 1 | 2 | 6 | 252 |
-| `balanced` | 6 | 12 | 3 | 756 |
-| `focused` | 6 | 12 | 3, increased to 24 for each German Add scene | 1,050 |
-| `relay` | 24 | 33 | 1 per route and condition | 7,290 |
-
-All profiles start in English and use Simplified Chinese, Japanese, and German
-as first targets. The plan reports local token counts for the first hop.
-Subsequent inputs depend on the previous translations. Review counts depend
-on the number of distinct outputs.
-
-### Compare placement and scope instructions
-
-The UI profiles test Add, Start, Screen, Home, Delete, and Left, or just Add.
-A block contains seven independent requests for one source, scene, target
-language, and repeat. The scheduler shuffles blocks and balances the order of
-conditions across consecutive sets of seven blocks.
+Run `python -m benchmark context plan` after [setup](../README.md#reproduce-the-checks).
+It prints the plan offline. Each label has two scenes, three target languages
+and three repeats. The resulting 108 blocks each contain seven independent
+requests for the same scene, target and repeat. The scheduler shuffles blocks
+and balances condition order across consecutive sets of seven blocks.
 
 | Instruction | CLIFF group | CLIFF entry | PO with comments |
 | --- | --- | --- | --- |
@@ -52,43 +30,18 @@ the location of the same `context` line. The reminder and the rule each add
 27 tokens with `o200k_base`. The PO control keeps the extracted scene and
 metadata comments. Both formats include the same source locations.
 
-The primary comparison is E0 minus G0. GR minus GM measures the effect of
-explaining the group rule relative to a reminder of equal length. Subtract
-ER minus EM from that difference to estimate whether the rule helps the
-group layout more. GM minus G0 and EM minus E0 measure the reminder effect.
-Compare G0 and E0 separately with P0.
+Only G0, E0 and P0 use the original instruction. All three provide the
+scene. E0 places the field on the entry, and G0 places it on its parent
+group. P0 keeps PO comments. The primary paired contrast is E0 minus G0.
+Compare each separately with P0. This design isolates placement within
+CLIFF, including distance to the source. It cannot measure the effect of
+adding context to a bare input or infer model training exposure.
 
-Moving the field also changes its distance from the source. A benefit from
-the scope instruction cannot establish how often the model encountered
-CLIFF during training.
-
-### Compare context and format across hops
-
-The relay profile uses CLIFF 1.2, PO, and JSON-CLIFF. Within each format,
-compare these conditions on the same source and target language.
-
-| Arm | Scene supplied to the translator |
-| --- | --- |
-| B | No scene. Both senses of the same English text share one request. |
-| N | The file carries the scene in CLIFF metadata, a PO extracted comment, or a JSON-CLIFF field. |
-| S | A separate JSON object carries the same scene ahead of the file. |
-
-The first hop supplies both subsequent routes. Cross-language chains rotate
-the order of Chinese, Japanese, and German before returning to English. The
-other route goes from English to the same target and back three times.
-Each step uses only the immediate parent's plain translation as its source.
-All steps preserve the original condition. The review always uses the initial
-English text.
-
-| Route | Stages | Example |
-| --- | --- | --- |
-| Direct | `d1` | English → Chinese |
-| Cross-language | `d1 x2 x3 x4` | English → Chinese → Japanese → German → English |
-| Same target | `d1 r2 r3 r4 r5 r6` | English ↔ Chinese, three rounds |
-
-The 810 first hops each have eight descendants. Shared inputs and branch
-points are billed once. Scoring the shared no-context answers against each
-applicable scene yields 8,019 observations across six waves.
+The 756 balanced trials include four instruction controls. GR minus GM
+and ER minus EM compare a scope rule to a reminder of equal length.
+The remaining 294 trials bring both German *Add* scenes to 24 repeats.
+The German diagnostic shares 42 trials with the balanced sample. The
+`add` and `balanced` profiles are smaller diagnostics only.
 
 ## Prepare and validate sources
 
@@ -122,117 +75,179 @@ placement experiment additionally carries source locations in PO `#:` lines
 and CLIFF `reference` fields. The controlled projections do not measure
 end-to-end project migration.
 
-## Collect translations and reviews
+In the archived run, none of 36 original key and translation combinations
+survived the raw SDK round trip unchanged. All 252 distinct controlled
+inputs passed. The benchmark used only the verified mapping.
 
-Only `context collect` and `context judge` start model sessions. Both require a
-Codex CLI login through ChatGPT. Each request starts a separate session with
-tools, search, plugins, memory, and subagents disabled. Translation uses
-GPT-5.6 Luna at low reasoning effort. Review uses GPT-6.3 Astra at high
-effort with a configured context window of 258,000 tokens.
+## How a translation earns credit
 
-**These commands consume model usage.** Use a new run directory for each
-experiment. The following example limits the first invocation to one new
-request. To continue, run the same command with a new limit or omit
-`--limit` to finish that phase.
+1. **Minimal review.** Deduplicate on English text, target language and
+   trimmed translation. Each packet contains up to 16 candidates. Two
+   separate sessions see only a random-looking ID, English units, target
+   language and translation. The second reading reverses the order and
+   changes the IDs. Both readings use the same model.
+2. **Local checks.** Compare the focus unit with project usage and
+   [sense rules](../datasets/context-v1/senses.json). Check for a competing
+   sense, a major language defect or an unsupported addition. A shared
+   label can be compatible with both scenes. Keep unresolved outcomes
+   separate from failures. Freeze all determinate scores.
+3. **Scene review.** Deduplicate only unresolved trials, now including the
+   scene in the key. Give each reviewer an ID, English label, target
+   language, scene and translation. Withhold format, condition, project
+   identifiers, references, prior judgments and frequency. Each packet
+   has up to 14 candidates and two hidden controls. The same Chinese
+   *Add* label must fit creation and miss arithmetic blending. Reverse the
+   order and replace all IDs for the second reading. A failed control
+   blocks the report. Controls cannot settle an experimental score.
+4. **Decision.** Two `miss` readings fail the trial. Two `fit` readings
+   pass only if the earlier semantic and language checks passed and found
+   no unsupported additions. Other cases stay unresolved. A retained
+   English term needs conventional use for that function in the locale.
+   Recompute the decision with newly accepted English terms deferred or
+   rejected. Compare labels after Unicode normalization, case folding,
+   whitespace normalization and trimming common edge punctuation.
+
+## Ranking and cost
+
+Average repeats and languages within each scene, then scenes within a
+label. Weight the six labels equally. Failed translations stay in the
+denominator. The lower bound counts passes and the upper bound includes
+unresolved trials. In paired differences and rank calculations, identical
+unresolved candidates in the same scene share a decision. Ties share
+rank. The bounds concern unresolved judgments. A separate bootstrap
+resamples English labels 2,000 times to show sampling sensitivity.
+
+For translation usage, subtract cached input from total input. Charge
+uncached input, cached input and total output once each. Reasoning tokens
+are already in output. Frozen rates per million tokens are 5, 0.5 and 30
+credits for translation and 200, 10 and 1,000 for review. Compare measured
+translation costs per 1,000 matched trials. Report review costs, superseded
+attempts and the no-cache scenario separately.
+
+Keep failures in quality estimates. Compare costs only for blocks with
+successful, metered translations in every layout under comparison. If no
+blocks qualify, leave costs and cost ranks blank and issue no value
+recommendation. Alternate pricing requires the full balanced native sample.
+
+Remove a layout if a peer has at least its quality under every unresolved
+decision, costs no more and improves at least one of the two. Among the
+remaining layouts, keep those whose largest possible paired deficit
+against any peer is at most two percentage points. Select the cheapest
+eligible layout, preserve ties and return no recommendation if none qualify.
+Repeat at 0, 1, 3 and 5 points. The only official rows in `comparison.csv`
+have `sample=all`, `pool=native` and `stage=scene`.
+
+## Verify the published results
+
+The repository includes [receipt digests](../benchmark/focused-v1.2/evidence.json)
+and aggregate results. The original split archive and upstream PO files
+stay local. For a replay, prepare the six catalogs as above and point
+`--run` at the archive root containing `run/`, the translation phases,
+`blind/` and `scene-review-20261227/`.
 
 ```sh
-python -m benchmark context collect --profile focused --run results/placement --calls 1050 --limit 1
+python -m benchmark context replay --run results/context-focused-20261226
 ```
 
-The `--calls` value must equal the scheduled count for the entire phase of
-the selected wave, including completed slots. For `relay`, use `--wave 1`
-through `--wave 6` in order. Odd waves have 1,296 translation slots. Even
-waves have 1,134. Complete each wave's reviews before starting the next wave.
+Replay checks each receipt inventory, reconstructs prompts and replacement
+links, and compares both published data files byte for byte. Add `--out`
+with a new directory to save local details. Without the archive, inspect
+the published aggregates and run `python -m pytest tests/benchmark/test_context_scene.py`
+for offline controls. The public aggregates alone cannot reproduce individual
+judgments.
 
-Once translations are complete, count review calls offline. Omit `--out`
-if you don't need a separate set of anonymous packets.
+## Collect a new run
+
+Only `context collect` and `context judge` start model sessions. Both
+consume usage and require Codex CLI with ChatGPT login. The translator
+is GPT-5.6 Luna at low effort. The reviewer is GPT-6.3 Astra at high
+effort with a 258,000-token window. Each request starts a separate session
+with tools, search, plugins, memory and subagents disabled.
+
+Use a fresh run directory. The first command below limits collection to
+one new call. Repeat without `--limit 1` to finish. The required `--calls`
+always specifies the full phase size, including completed slots.
 
 ```sh
-python -m benchmark context blind --run results/placement --out results/placement-review
+python -m benchmark context collect --run results/ui --calls 1050 --limit 1
 ```
 
-Use the printed count in place of `N` in this **model command**.
+After translation, run each `blind` command offline to obtain the count
+for the following `judge` command. Replace `N` and `M` with those counts.
+Skip the corresponding judge command if the count is zero.
 
 ```sh
-python -m benchmark context judge --run results/placement --calls N
+python -m benchmark context blind --run results/ui
+python -m benchmark context judge --run results/ui --calls N
+python -m benchmark context blind --run results/ui --scene
+python -m benchmark context judge --run results/ui --scene --calls M
 ```
 
-Use the same `--wave` for collection, masking, and review. Within a wave the
-harness deduplicates by English text, target language, and the translation
-after trimming surrounding whitespace. Each batch contains at most 16
-candidates. A second session reviews the reversed order under new IDs.
-Each reviewer sees only the opaque ID, English slices, target language, and
-translation. The two readings measure agreement within one model.
+The focused runner shares a lock across phases. It starts one session at
+a time, at least 60 seconds after the previous start and two seconds after
+exit. A limit, reconnect, malformed answer, missing meter or failed request
+pauses collection. Inspect the receipt before resuming. For a recorded
+`limit-or-reconnect` translation, `collect --retry-interrupted` permits one
+replacement with the same prompt. Both attempts remain in the ledger.
+A poor translation never qualifies for replacement. An empty reservation
+or failed review blocks completion.
 
-The two phases share one local lock per checkout. Starts are at least 20
-seconds apart, with at least 2 seconds after exit. This pacing cannot
-guarantee service availability. A failed request, rate limit, reconnect
-signal, missing meter, or malformed reply stops the command. Check the
-record before resuming. The next explicit invocation skips recorded attempts.
-An empty reserved slot blocks replay because its delivery status is unknown.
-Keep the original run intact.
-
-## Recompute and verify offline
+Generate a local report and verify it offline.
 
 ```sh
-python -m benchmark context report --run results/placement --out results/placement-score
-python -m benchmark context verify --run results/placement --out results/placement-score
+python -m benchmark context report --run results/ui --out results/ui-score
+python -m benchmark context verify --run results/ui --out results/ui-score
 ```
 
-For relay reports, `--through N` includes all waves from 1 through N.
-Verification reads the saved wave count. It reconstructs the prompts and
-evidence, recomputes the report, and compares the files byte for byte.
+Keep `baseline.jsonl`, `scores.jsonl`, `scene-readings.json` and the detailed
+`summary.json` local. The focused report requires both review stages when
+eligible trials exist. It rejects manual `--readings` overrides.
 
-| Local file | Contents |
+## Supplementary relay study
+
+The relay profile uses CLIFF 1.2, PO, and JSON-CLIFF. Within each format,
+compare these conditions on the same source and target language.
+
+| Arm | Scene supplied to the translator |
 | --- | --- |
-| `summary.json` | Protocol identity, usage by role, group estimates, paired contrasts, and cost comparisons |
-| `scores.jsonl` | Individual scene judgments and their links to translation receipts |
-| `review-queue.json` | Unresolved translations and the two anonymous glosses and notes |
-| `readings.json` | Optional supplemental sense decisions used for this report |
+| B | No scene. Both senses of the same English text share one request. |
+| N | The file carries the scene in CLIFF metadata, a PO extracted comment, or a JSON-CLIFF field. |
+| S | A separate JSON object carries the same scene ahead of the file. |
 
-For supplemental review, give a bilingual reviewer only the queue. Record
-each decision under its candidate ID with a `label` from
-[the sense rules](../datasets/context-v1/senses.json) and a nonempty
-`reason`. Omit undecidable items. Freeze these decisions before inspecting
-comparisons. Pass the file to `report --readings PATH` with a fresh output
-directory. Keep the original report for sensitivity analysis.
+The first hop supplies both subsequent routes. Cross-language chains rotate
+the order of Chinese, Japanese, and German before returning to English. The
+other route goes from English to the same target and back three times.
+Each step uses only the immediate parent's plain translation as its source.
+All steps preserve the original condition. The review always uses the initial
+English text.
 
-## Interpret the measures
+| Route | Stages | Example |
+| --- | --- | --- |
+| Direct | `d1` | English → Chinese |
+| Cross-language | `d1 x2 x3 x4` | English → Chinese → Japanese → German → English |
+| Same target | `d1 r2 r3 r4 r5 r6` | English ↔ Chinese, three rounds |
 
-- **Raw retention** uses the two reviewers' agreement on each English unit.
-  A disagreement is unresolved. Local evidence checks the focus unit against
-  project usage, opposing senses, and explicit markers. A compatible shared
-  label can fit both scenes without distinguishing them.
-- **Quality** counts retained units only when the focus is preserved, the
-  translation has no major language defect, and no unsupported fact was added.
-  A project reference can resolve a focus disagreement. A correct term
-  cannot restore dropped clauses. A narrowly documented antecedent can
-  resolve a story reference flagged as an addition.
-- **Continuity** requires the same unit to survive every step on the route.
-  The hop tables also show the endpoint alone. Failed translations and
-  descendants blocked by a missing source remain in the denominator with
-  zero credit. An unstarted wave provides no experimental evidence.
-- **Weighting** averages units within an observation, then repeats and
-  languages within a scene, scenes within an English source, and sources
-  equally. The focused profile uses three repeats in its primary estimate.
-  The German Add stratum includes all 24 repeats. These estimates overlap.
-- **Stability** measures how often two different successful attempts on the
-  same input produce different text. The project control strata separate
-  pairs with two opposing translations, identical translations, and ambiguous
-  or one-sided evidence.
-- **Uncertainty** uses lower and upper bounds for unresolved judgments.
-  Shared uncertain candidates cancel in matched comparisons. Differences
-  are in percentage points. Source-level leave-one-out results and separate
-  bootstrap intervals for each bound describe sampling sensitivity. Repeated
-  generations do not increase the number of independent English texts.
-- **Cost** uses the frozen [standard token rates](https://learn.chatgpt.com/docs/pricing).
-  Cached input is included in total input, and reasoning is included in
-  output. Count each once. Report actual calls and unmetered failures
-  separately from the matched cost comparison. The latter uses credits per
-  1,000 routes or local prompt tokens per route. Reviewer cost is separate.
-- **Selection** compares each relay arm separately. Placement decisions use
-  G0, E0, and P0. Exclude candidates dominated on both quality and cost.
-  Among those whose largest possible paired quality deficit is at most
-  2 points, prefer the lowest measured translation cost. Preserve ties and
-  report an empty set if no candidate qualifies. The sensitivity table varies
-  the tolerance from 0 to 5 points.
+The 810 first hops each have eight descendants. Shared inputs and branch
+points are billed once. Scoring the shared no-context answers against each
+applicable scene yields 8,019 observations across six waves.
+
+Inspect the schedule with `python -m benchmark context plan --profile relay`.
+Prepare the full cache and use `collect --profile relay` in a separate
+directory. Use the same `--wave` for collection, masking and review.
+Complete the six waves in order. Odd waves have 1,296 translation slots
+and even waves have 1,134. Finish each wave's minimal reviews before
+starting the next. The relay protocol uses its own scoring rules and
+does not use `--scene`.
+
+Use `report --through N` to include complete waves 1 through N. Verification
+reads the saved wave count. For optional bilingual review, give the reviewer
+only `review-queue.json`. Record each candidate's `label` from the sense
+rules and a nonempty `reason`. Omit undecidable items. Freeze the readings
+before inspecting comparisons. Save a separate report with `--readings PATH`.
+
+Report endpoint retention and continuous retention separately. Continuity
+requires a unit to survive every step. Failed translations and descendants
+blocked by missing translations receive zero credit. Compare formats within
+each context condition and route. Relay results never enter the official
+ranking. The [document experiment](acceptance-plan.md) remains available
+only for historical replay.

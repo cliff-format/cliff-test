@@ -1,0 +1,30 @@
+{
+  "version": "focused-ui/1",
+  "targets": [
+    "zh-CN",
+    "ja-JP",
+    "de-DE"
+  ],
+  "sources": {
+    "U1": "Add",
+    "U2": "Start",
+    "U3": "Screen",
+    "U4": "Home",
+    "U5": "Delete",
+    "U6": "Left"
+  },
+  "cases": [
+    "U1a",
+    "U1b",
+    "U2a",
+    "U2b",
+    "U3a",
+    "U3b",
+    "U4a",
+    "U4b",
+    "U5a",
+    "U5b",
+    "U6a",
+    "U6b"
+  ]
+}

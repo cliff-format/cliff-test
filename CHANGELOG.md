@@ -2,9 +2,11 @@
 
 ## Unreleased
 
-- Add the [context study](docs/context-study.md) with versioned source
-  selectors, paired UI controls, multilingual relay schedules, masked
-  review, and offline scoring of translation quality and cost.
+- Rank translation quality and value with the [six-label UI benchmark](docs/context-study.md).
+  Add masked scene review for unresolved translations and publish the
+  [results and sensitivity analysis](benchmark/focused-v1.2/report.md).
+- Keep multilingual relay and repeated round trips separate. Retire live
+  document collection and preserve offline replay of historical runs.
 
 ## 1.2.0 — 2026-12-25
 

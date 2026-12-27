@@ -17,6 +17,8 @@ DATA = DATASETS_ROOT / "context-v1"
 CACHE = CACHE_ROOT / "context-v1"
 CONFIG = CONFIG_ROOT / "context-v1.json"
 LOCK = "5d69ac36db4e91f07b70eca5d629b2b538a2a92d36c51c9c6f8173e1ef7310d8"
+SCORE_CONFIG = CONFIG_ROOT / "context-score-v2.json"
+SCORE_LOCK = "82a07993021491d353ab82fefd8b8845283ffb80e7f2239d84aac3ba347ca9b9"
 LANGUAGES = ("zh-CN", "ja-JP", "de-DE")
 EN = "en-US"
 
@@ -36,8 +38,32 @@ def manifest(name: str) -> dict:
     return data
 
 
+def score_settings() -> dict:
+    """Version the scoring stage separately so existing input receipts still replay."""
+    policy = read(SCORE_CONFIG)
+    if digest(encode(policy)) != SCORE_LOCK or policy["input_sha256"] != LOCK:
+        raise ValueError("context-score/2 configuration changed")
+    return policy
+
+
 def selections(position: bool) -> dict:
-    return {k: v for k, v in manifest("cases").items() if not position or k.startswith("U")}
+    cases = manifest("cases")
+    if not position:
+        return cases
+    selection = read(DATA / "focused.json")
+    policy = score_settings()
+    if (
+        digest(encode(selection)) != policy["dataset_sha256"]
+        or selection["version"] != policy["dataset"]
+        or tuple(selection["targets"]) != LANGUAGES
+    ):
+        raise ValueError("focused UI selection changed")
+    result = {cid: cases[cid] for cid in selection["cases"]}
+    for cid, row in result.items():
+        source = selection["sources"][cid[:2]]
+        if row["domain"] != "ui" or row["source_sha256"] != digest(source):
+            raise ValueError(f"unexpected focused source for {cid}")
+    return result
 
 
 def inventory(position: bool) -> dict:

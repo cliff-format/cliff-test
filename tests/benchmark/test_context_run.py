@@ -160,7 +160,9 @@ def test_empty_reservation_and_unknown_files_stop_before_dispatch(example, tmp_p
             run.translations(example, 1, session.Session(f, "stub", settings(), None))
 
 
-@pytest.mark.parametrize("warning", [b"HTTP 429", b"Reconnecting 1/5", b"rate_limit_exceeded"])
+@pytest.mark.parametrize(
+    "warning", [b"HTTP 429", b"Reconnecting 1/5", b"rate_limit_exceeded", b"socket: reconnect"]
+)
 def test_stderr_stop_signal_survives_completed_turn(warning, monkeypatch):
     output = [
         dict(type="item.completed", item=dict(type="agent_message", text="OK")),
@@ -250,3 +252,146 @@ def test_offline_end_to_end_with_synthetic_delivery(tmp_path, clock, monkeypatch
     (tmp_path / "run" / "preflight.json").write_text('{"changed":true}', encoding="utf8")
     assert cli("blind") == 2
     assert len(sent) == 254
+
+
+def test_interrupted_focused_attempt_needs_explicit_replacement(example, tmp_path, monkeypatch):
+    example.setup["plan"] = {"profile": "focused"}
+    example.tasks = example.tasks[:1]
+    replies = iter([response("interrupted", "limit-or-reconnect"), response("completed")])
+    prompts = []
+
+    def invoke(exe, text, **kw):
+        prompts.append(text)
+        return next(replies)
+
+    monkeypatch.setattr(transport, "invoke", invoke)
+    with session.exclusive(tmp_path / "test-lock") as stream:
+        with pytest.raises(RuntimeError, match="paused"):
+            run.translations(example, 1, session.Session(stream, "stub", settings(), 1))
+    with pytest.raises(ValueError, match="retry-interrupted"):
+        run.translations(example, 1)
+    original = example.root / "wave-1/translations/p001-G0.json"
+    saved = original.read_bytes()
+    with session.exclusive(tmp_path / "test-lock") as stream:
+        client = session.Session(stream, "stub", settings(), 1)
+        batch = run.translations(example, 1, client, retry_interrupted=True)
+        assert client.remaining == 0
+    assert run.translations(example, 1).replaced == batch.replaced
+    assert batch.replaced["p001-G0"]["answer"] == "interrupted"
+    assert batch.translations["p001-G0"]["answer"] == "completed"
+    assert prompts == ["translate", "translate"] and original.read_bytes() == saved
+    with session.exclusive(tmp_path / "test-lock") as stream:
+        client = session.Session(stream, "stub", settings(), 1)
+        run.translations(example, 1, client, retry_interrupted=True)
+        assert client.remaining == 1
+
+
+def test_responded_cli_error_with_limit_signal_is_still_an_interruption(monkeypatch):
+    event = {"type": "error", "message": "HTTP 429"}
+    monkeypatch.setattr(
+        transport.subprocess,
+        "run",
+        lambda *a, **kw: subprocess.CompletedProcess([], 1, encode(event).encode(), b""),
+    )
+    result = transport.invoke("stub", "sample", watch_limits=True)
+    assert result["error"] == "limit-or-reconnect"
+    assert transport.invoke("stub", "sample")["error"] == "cli-error"
+
+
+def test_focused_pipeline_cannot_skip_scene_review(tmp_path, clock, monkeypatch):
+    """Drive the full schedule with a synthetic PO win and no network access."""
+    from benchmark.context.dataset import LANGUAGES, selections
+    from benchmark.context.schedule import describe
+
+    cases = {}
+    direct = {}
+    for cid, case in selections(True).items():
+        source = "Example" + cid[:2]
+        cases[cid] = Case(
+            cid,
+            source,
+            case["scene"],
+            "label",
+            "ui",
+            "ui",
+            (source,),
+            0,
+            {tag: f"local-{cid}-{tag}" for tag in LANGUAGES},
+        )
+    for task in run.schedule("focused"):
+        cid = task.cases[0]
+        direct[f"{cid}/{task.first}/{task.layout}"] = f"{cid} {task.first} {task.layout}"
+    inputs = Inputs(settings(), cases, SimpleNamespace(count=len), direct, {})
+    monkeypatch.setattr(run, "prepare", lambda *a, **kw: inputs)
+    monkeypatch.setattr(run, "exclusive", lambda: session.exclusive(tmp_path / "slot"))
+    monkeypatch.setattr(transport, "login", lambda: ("stub", "v1"))
+    starts = []
+    stages = []
+
+    def invoke(exe, text, **kw):
+        starts.append(clock[0])
+        assert kw["watch_limits"]
+        if kw["command"][2] == "gpt-5.6-luna":
+            cid, lang, arm = text.split()
+            stages.append("translate")
+            if cid == "U4a" and arm in ("G0", "E0"):
+                return response("other reading")
+            return response(cases[cid].references[lang])
+        payload = json.loads(text.splitlines()[-1])
+        if "scene" in payload[0]:
+            stages.append("scene")
+            return response(
+                encode(
+                    [
+                        dict(
+                            id=x["id"],
+                            verdict="fit" if x["scene"] == cases["U1a"].scene else "miss",
+                            reason="Scene decision.",
+                        )
+                        for x in payload
+                    ]
+                )
+            )
+        stages.append("bare")
+        return response(
+            encode(
+                [
+                    dict(id=x["id"], kept="1", form="ok", extra=0, note="", gloss="Plausible")
+                    for x in payload
+                ]
+            )
+        )
+
+    monkeypatch.setattr(transport, "invoke", invoke)
+    run_dir = tmp_path / "focused"
+    out = tmp_path / "output"
+
+    def cli(action, *options):
+        return main(["context", action, "--run", str(run_dir), *options])
+
+    n = describe("focused")["translations"]
+    assert cli("collect", "--calls", str(n)) == 0
+    assert cli("blind", "--scene") == 2
+    assert cli("judge", "--calls", "6") == 0
+    assert cli("blind", "--scene", "--out", str(tmp_path / "masked")) == 0
+    assert cli("report", "--out", str(out)) == 2 and not out.exists()
+    assert cli("judge", "--scene", "--calls", "4") == 2
+    assert cli("judge", "--scene", "--calls", "2", "--limit", "1") == 0
+    assert cli("report", "--out", str(out)) == 2 and not out.exists()
+    assert cli("judge", "--scene", "--calls", "2") == 0
+    assert stages == ["translate"] * 1050 + ["bare"] * 6 + ["scene"] * 2
+    assert all(b - a >= 60 for a, b in zip(starts, starts[1:], strict=False))
+    monkeypatch.setattr(transport, "login", lambda: pytest.fail("unexpected login"))
+    assert cli("report", "--out", str(out), "--readings", "manual.json") == 2
+    assert cli("report", "--out", str(out)) == 0
+    assert cli("verify", "--out", str(out)) == 0
+    public = json.loads((out / "aggregate.json").read_text(encoding="utf8"))
+    assert public["review"]["distinct_scene"] == 3
+    assert public["review"]["newly_failed"] == 18
+    assert public["review"]["remaining"] == 0
+    assert public["after"]["recommended"] == ["P0"]
+    assert public["usage"]["translation"]["calls"] == 1050
+    assert public["usage"]["scene"]["calls"] == 2
+    assert "other reading" not in encode(public)
+    (run_dir / "wave-1/scenes/reading-1.json").write_text("{}", encoding="utf8")
+    assert cli("verify", "--out", str(out)) == 2

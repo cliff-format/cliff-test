@@ -9,7 +9,8 @@ from the repository root.
 | Directory | Contents |
 | --- | --- |
 | [`benchmark/acceptance/`](benchmark/acceptance/) | Protocol 2, conformance checks, offline audits, and report generation |
-| [`benchmark/context/`](benchmark/context/) | Context placement, relay schedules, masked review, and offline scoring |
+| [`benchmark/context/`](benchmark/context/) | Focused UI ranking, masked review, offline scoring and supplementary relay schedules |
+| [`benchmark/focused-v1.2/`](benchmark/focused-v1.2/) | UI results, aggregate comparisons and receipt digests |
 | [`benchmark/formats/`](benchmark/formats/) | Format adapters and checks for each exported dialect |
 | [`benchmark/metrics/`](benchmark/metrics/) | Scoring, token counts, and control measurements |
 | [`configs/`](configs/) | Experiment plans, source manifests, and corpus checksums |
@@ -55,10 +56,12 @@ expose lost or altered text. Keep scoring changes separate from changes to
 the measured inputs. For external data, review the
 [data card](docs/external-data.md) before downloading or sharing any material.
 
-For the [context study](docs/context-study.md), preserve the versioned input
-and scoring definitions. Give changed inputs a new protocol identifier. Test
-scoring changes against archived evidence and write a separate report.
-Keep upstream files, model responses, and local reviews out of Git.
+For the [UI benchmark](docs/context-study.md), version changes to the
+input protocol, sample and scoring policy separately. Check scoring changes
+against archived evidence. Publish only aggregate data, receipt digests
+and the interpretation. Keep source files, responses and reviews local.
+Only the balanced native comparison after scene review determines rank.
+Report prompt controls, relay routes and historical document scores separately.
 
 Add reference translations to [the core corpus](datasets/clarion-core/) and
 deterministic edits to [the edit tasks](tests/edit-robustness/tasks.json).

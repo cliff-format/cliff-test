@@ -7,7 +7,7 @@ from itertools import combinations
 
 from .schedule import ARMS, FORMATS, ROUTES
 from .scoring import conjunction
-from .statistics import average, choose, contrast, macro, rates, summarize, terms
+from .statistics import average, choose, contrast, macro, rank_ranges, rates, summarize, terms
 
 POSITION = {
     "placement": (("E0",), ("G0",)),
@@ -156,10 +156,9 @@ def _stability(rows: list[dict]) -> dict:
     return result
 
 
-def analyze(rows: list[dict], profile: str, config: dict) -> dict:
+def strata_for(rows: list[dict], profile: str, config: dict) -> dict[str, list]:
     """Separate the common repeat count from targeted German Add oversampling."""
     position = profile != "relay"
-    policy = config["scoring"]
     strata: dict[str, list] = defaultdict(list)
     for row in rows:
         if profile == "focused" and row["case"].startswith("U1") and row["first"] == "de-DE":
@@ -174,8 +173,14 @@ def analyze(rows: list[dict], profile: str, config: dict) -> dict:
             strata["domain/" + row["domain"]].append(row)
             if row["domain"] == "paper":
                 strata["paper/" + row["genre"]].append(row)
+    return dict(strata)
+
+
+def analyze(rows: list[dict], profile: str, config: dict) -> dict:
+    position = profile != "relay"
+    policy = config["scoring"]
     result: dict = {}
-    for group, data in strata.items():
+    for group, data in strata_for(rows, profile, config).items():
         study = {}
         for name, route in ROUTES.items():
             if position and name != "direct":
@@ -196,3 +201,27 @@ def analyze(rows: list[dict], profile: str, config: dict) -> dict:
             study["stability"] = _stability(data)
         result[group] = study
     return result
+
+
+def comparison(rows: list[dict], arms: tuple[str, ...], policy: dict) -> dict:
+    """Summarize one direct comparison without counting review calls as translation cost."""
+    paths = _paths(rows, ROUTES["direct"])
+    quality = _measure(paths, "quality")
+    cells = paths[arms[0]].keys()
+    if not cells or any(paths[a].keys() != cells for a in arms):
+        raise ValueError("incomplete focused comparison")
+    prices = _compare_costs(paths, quality, arms, policy)
+    scores = {}
+    for arm in arms:
+        counts = Counter(path[0]["quality"] for path in paths[arm].values())
+        scores[arm] = dict(
+            passed=counts["1"], failed=counts["0"], pending=counts["?"], rate=rates(quality[arm])
+        )
+    balanced = len(set(Counter(cid for cid, _, _ in cells).values())) == 1
+    return {
+        "arms": scores,
+        "quality_rank": rank_ranges(rows, arms) if balanced else None,
+        "prices": prices["prices"],
+        "matched": prices["matched"],
+        "positions_per_arm": len(cells),
+    }
