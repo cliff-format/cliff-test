@@ -24,17 +24,8 @@ def add_commands(parser: argparse.ArgumentParser) -> None:
     external.add_argument("--out", type=Path, help="new local directory for run or verify")
     external.add_argument("--jobs", type=int, choices=range(1, 9), default=4)
     external.add_argument("--require-clean", action="store_true", help="fail on any loss")
-    for name, help_text in (
-        ("plan", "estimate calls and prompt tokens offline"),
-        ("collect", "send translation requests to the model"),
-    ):
-        command = commands.add_parser(name, help=help_text)
-        command.add_argument("--profile", choices=("pilot", "full"), default="pilot")
-        if name == "collect":
-            command.add_argument("--run", type=Path, required=True)
-            command.add_argument("--calls", type=int, required=True, help="exact plan size")
-            command.add_argument("--limit", type=int, help="stop after this many new slots")
-            command.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
+    plan = commands.add_parser("plan", help="inspect a historical document plan offline")
+    plan.add_argument("--profile", choices=("pilot", "full"), default="pilot")
     for name, help_text in (
         ("report", "score recorded answers and write missing report files"),
         ("verify", "recompute a report offline and compare it with the saved files"),
@@ -82,10 +73,6 @@ def run(args: argparse.Namespace) -> int:
                 f"({manifest['tokenizer']}). No calls made.\nSHA-256 {digest(encode(manifest))}"
             )
             return 0
-        if args.action == "collect":
-            from .transport import collect
-
-            return collect(args.run, args.profile, args.calls, args.limit, args.jobs)
         if args.action == "blind":
             from .review import export
 

@@ -1,7 +1,9 @@
 # CLIFF Test Suite acceptance criteria
 
 The [offline results](../benchmark/offline-v1.2/report.md) measure text preservation,
-token counts and editing. Use separate translation experiments for quality.
+token counts and editing. The [focused UI benchmark](context-study.md)
+is the sole translation quality and value ranking. Its results do not
+determine conformance.
 
 ## Release decision
 
@@ -44,7 +46,13 @@ must preserve semantics. Steps 8, 49 and 94 already meet their stated objective.
 The 100 steps therefore include 97 text changes. These are **deterministic editor
 tests**. No translation call is counted as a sequential editing trial.
 
-## Comparison contract
+## Historical document comparison
+
+The rest of the document translation protocol describes replay of prior
+runs. The CLI no longer collects new document translations. Keep these
+scores separate from the [UI results](../benchmark/focused-v1.2/report.md).
+
+### Comparison contract
 
 [Configuration](../configs/acceptance-v2.json) fixes ten exporter dialects,
 two arms, two directions, a shuffle seed and the model request. File-by-repeat
@@ -90,7 +98,7 @@ successful retry. The pilot has 40 slots. The full profile has 960.
   unknown. Token counts alone cannot establish a price.
   Elapsed time includes startup, transport and recovery.
 
-## Translation measurement
+### Translation measurement
 
 One observation is a document in a specified direction and arm. Compute
 [SacreBLEU](https://github.com/mjpost/sacrebleu) chrF++ per document with one primary
@@ -120,7 +128,7 @@ calculation. Even the full run has only 13 English and 3 Chinese source document
 Document independence is an approximation, particularly for related projects.
 All contrasts are exploratory. There is no automatic winner or minimum saving.
 
-## Human review
+### Human review
 
 The 118 upstream verification flags in the corpus describe the recorded provenance.
 Neither pilot document has independent sign-off. Use `accept blind` twice with
@@ -138,19 +146,11 @@ and the adjudication. Report language-specific distributions and missing reviews
 The packet covers usable deliveries only. Keep delivery failures in the original
 experiment denominator. No human evaluation has been completed for this pilot.
 
-## Run recovery
+### Replay a document run
 
-Only `accept collect` within this protocol contacts GPT-5.6 Luna Low.
-The collector starts ephemeral, read-only sessions outside the
-checkout, disables shell tools, memory reads, web search, plugins and subagents,
-and rejects unexpected tool items.
-
-A slot is reserved before dispatch. Rerunning with the same plan, collector version and
-directory skips recorded slots, including failures. `--limit N` bounds new
-dispatches. `--jobs N` permits 1–4 concurrent sessions. The required `--calls`
-value is the exact plan size. A batch without usage pauses collection. An
-interrupted or corrupt reservation is evidence of an incomplete experiment.
-Preserve it and start a separate authorized run if a replacement is necessary.
+Use `accept plan` to inspect the historical pilot or full schedule offline.
+Keep all recorded slots, including failures. An interrupted or corrupt
+reservation indicates an incomplete experiment.
 
 `accept report` creates missing derived files after checking existing ones.
 `accept verify` recomputes all derived files and compares them without writing.

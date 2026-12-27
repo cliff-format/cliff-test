@@ -1,0 +1,342 @@
+{
+  "blender-de.po": {
+    "url": "https://raw.githubusercontent.com/blender/blender/322b32c6356a3eb85a78b3a3d7151f6478610f55/locale/po/de.po",
+    "bytes": 976150,
+    "sha256": "488d2409b32be2ea6052e3c0d9a2010fd4dbd14dc4ab9931486d86a4a8a2e472"
+  },
+  "blender-ja.po": {
+    "url": "https://raw.githubusercontent.com/blender/blender/322b32c6356a3eb85a78b3a3d7151f6478610f55/locale/po/ja.po",
+    "bytes": 4199090,
+    "sha256": "8b610e46bfce6971217c96fd841460189ccc8bed01f5cb4b03efbefc48a2eff5"
+  },
+  "blender-zh_HANS.po": {
+    "url": "https://raw.githubusercontent.com/blender/blender/322b32c6356a3eb85a78b3a3d7151f6478610f55/locale/po/zh_HANS.po",
+    "bytes": 3459008,
+    "sha256": "beed75ee44ede2c3defda02660de0532b56fecbe331540c6f13015f17c177087"
+  },
+  "consort-de.pdf": {
+    "url": "https://www.consort-spirit.org/_files/ugd/b5740e_d05413f9fd6f4296a1e4685359a8cf06.pdf",
+    "bytes": 166626,
+    "sha256": "b21d5499bdc9f9f1c1aab8a80a1bf684dd604f903010559acfd28f6f63874b60"
+  },
+  "consort-en.xml": {
+    "url": "https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.1000251&type=manuscript",
+    "bytes": 79500,
+    "sha256": "b62d5a36a7ea810efa9c9ab6342d16c4ecc0b8712f7cac51c0a0060fe69718a3"
+  },
+  "consort-ja.pdf": {
+    "url": "https://www.consort-spirit.org/_files/ugd/b5740e_876447817d7248489d77b1869c9e0b8f.pdf",
+    "bytes": 747118,
+    "sha256": "0f89983b79f16e4b35352eac648dbfbd1bb4297b6da2f47f58f0dfc21c0e26dd"
+  },
+  "consort-zh.pdf": {
+    "url": "https://www.consort-spirit.org/_files/ugd/b5740e_c01c148968934ce39bc3ff4c5787b006.pdf",
+    "bytes": 1709176,
+    "sha256": "a0fc7ce41a50d4e8d34ab16a6c449aa979dfad6b2f384905eb21dd5f4916e3c7"
+  },
+  "ei-02.cfg": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/data/campaigns/Eastern_Invasion/scenarios/02_The_Escape_Tunnel.cfg",
+    "bytes": 19030,
+    "sha256": "af570bef42e934b20ef653fdfbf87aba99581062107419a68309c94a43097ec3"
+  },
+  "ei-de.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-ei/de.po",
+    "bytes": 653499,
+    "sha256": "d3bc1b972f967c39c403e4aa3f2a5a0f4007cda0d1be5a0b88997d43512bbe75"
+  },
+  "ei-ja.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-ei/ja.po",
+    "bytes": 626397,
+    "sha256": "5965cda134d4a933bb67008a8a161256d3e3a1a57b6f725bece831af00d4273f"
+  },
+  "ei-zh_CN.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-ei/zh_CN.po",
+    "bytes": 587499,
+    "sha256": "91ad27c096e4824271e08dae00b868ddf84751387db9fd74888b2ef421dfffe2"
+  },
+  "godot-de.po": {
+    "url": "https://raw.githubusercontent.com/godotengine/godot-editor-l10n/3a8f95561cf7ff0e4842a2ec5d19604e7c26494e/editor/de.po",
+    "bytes": 1034288,
+    "sha256": "0e800be2ad377aae9b377856bacaa83e39bc1a28f9172f8bdff4f47cb7c5e398"
+  },
+  "godot-ja.po": {
+    "url": "https://raw.githubusercontent.com/godotengine/godot-editor-l10n/3a8f95561cf7ff0e4842a2ec5d19604e7c26494e/editor/ja.po",
+    "bytes": 1092435,
+    "sha256": "258b825f0539c43f712fe517d9f13b3624934054bedecb7befe6258831f75370"
+  },
+  "godot-zh_Hans.po": {
+    "url": "https://raw.githubusercontent.com/godotengine/godot-editor-l10n/3a8f95561cf7ff0e4842a2ec5d19604e7c26494e/editor/zh_Hans.po",
+    "bytes": 961395,
+    "sha256": "29e1b42d920b2c676a5ca3289ef3990aab9d994a8a11c413b10963d1e18699ab"
+  },
+  "httt-11.cfg": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/data/campaigns/Heir_To_The_Throne_Classic/scenarios/11_The_Ford_of_Abez.cfg",
+    "bytes": 15359,
+    "sha256": "fc830aaaece64831449f56fbe71daf7f2163490fc35f69b9078374f77ba23a49"
+  },
+  "httt-17.cfg": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/data/campaigns/Heir_To_The_Throne_Classic/scenarios/17_Scepter_of_Fire.cfg",
+    "bytes": 23874,
+    "sha256": "1745e8be9cb82eae8c26dce83fb1594e4e3728b7b7d3e0bfc3a170f6cea844c3"
+  },
+  "httt-de.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-httt/de.po",
+    "bytes": 443854,
+    "sha256": "3cf2839bd3b382f7739b0bdedf41eed90da4de5c88d087787e80bd43bf093ca5"
+  },
+  "httt-ja.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-httt/ja.po",
+    "bytes": 467812,
+    "sha256": "d1c5ba1deed36a7dcfd49ccd21a9876e2f1d76b657cae3b39269e31685f08441"
+  },
+  "httt-zh_CN.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-httt/zh_CN.po",
+    "bytes": 422529,
+    "sha256": "33bbb0ffdbb00e65fdcc29e9f8b6f38710178b0aca74e830742a61e6f23cf9c3"
+  },
+  "leiden-de.pdf": {
+    "url": "https://www.leidenmanifesto.org/uploads/4/1/6/0/41603901/leiden_manifesto_german__leidener_manifest.pdf",
+    "bytes": 472655,
+    "sha256": "15a140f307a9eab7ab4a8a0057c2b8dc712e7cfd7f2e87da0a8e1a915dd154dd"
+  },
+  "leiden-en.pdf": {
+    "url": "https://iris.unimore.it/retrieve/e31e124b-9fac-987f-e053-3705fe0a095a/Bibliometrics_%20The%20Leiden%20Manifesto.pdf",
+    "bytes": 129262,
+    "sha256": "322fb2b20ba450106d9a0d5c5586315b48701e4a6f3033b0f8772e5d876a81b3"
+  },
+  "leiden-ja.pdf": {
+    "url": "https://www.leidenmanifesto.org/uploads/4/1/6/0/41603901/leiden_manifesto_japanese_161129.pdf",
+    "bytes": 294591,
+    "sha256": "2cac50ddc1a2f42bbe516ab86b8e875e9f1e140666b1e56baecc4d2a5a0891de"
+  },
+  "leiden-zh.pdf": {
+    "url": "https://www.leidenmanifesto.org/uploads/4/1/6/0/41603901/leiden_manifesto_chinese_150423.pdf",
+    "bytes": 264609,
+    "sha256": "e3c0a2ece955a45ed358c46f1201f52600753506aee603384e9233f0c4939c8f"
+  },
+  "stk-de.po": {
+    "url": "https://raw.githubusercontent.com/supertuxkart/stk-code/1fb491f507216c5d181ccd85f29ff08eca003827/data/po/de.po",
+    "bytes": 244436,
+    "sha256": "587407e8add5fa5fdb5ae8ea683945cb6be215d382e0826a675326a26bf2e453"
+  },
+  "stk-ja.po": {
+    "url": "https://raw.githubusercontent.com/supertuxkart/stk-code/1fb491f507216c5d181ccd85f29ff08eca003827/data/po/ja.po",
+    "bytes": 249749,
+    "sha256": "1fa50b3543af379071b0e94a6c86c2e515001b539d4f18160efbe0f4c4584619"
+  },
+  "stk-zh_CN.po": {
+    "url": "https://raw.githubusercontent.com/supertuxkart/stk-code/1fb491f507216c5d181ccd85f29ff08eca003827/data/po/zh_CN.po",
+    "bytes": 233329,
+    "sha256": "c05cce3b742ad03398015574bfd716d10e8e865079c3c6ba22e25ce6063ec9a9"
+  },
+  "story-0066-de.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/de/0066_nozibele-und-die-drei-haare.md",
+    "bytes": 2520,
+    "sha256": "34e4364f60b8ddcd5b93b4d5ab74c7517eef2dd80a1cabffb79642aec3151376"
+  },
+  "story-0066-en.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/asp-source/b5c3d5b2266ad936e5f20fa878e839b32b02b4ba/en/0066_nozibele-and-the-three-hairs.md",
+    "bytes": 2169,
+    "sha256": "11b7199f8c469d4f164be575a6e96dca40d1a4c464538fe85eca5d51d6c1c2f2"
+  },
+  "story-0066-ja.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/ja/0066_%E3%83%8E%E3%82%B8%E3%83%99%E3%83%AC%E3%81%A8%E4%B8%89%E6%9C%AC%E3%81%AE%E9%AB%AA%E3%81%AE%E6%AF%9B.md",
+    "bytes": 3205,
+    "sha256": "8ba7b3558397b47c184acfc5a4a8899779e2c7ca3ee9b3c991c61618245a9fc9"
+  },
+  "story-0066-zh.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/zh/0066_%E8%AF%BA%E5%AD%9C%E8%B4%9D%E5%84%BF%E5%92%8C%E4%B8%89%E6%A0%B9%E5%A4%B4%E5%8F%91.md",
+    "bytes": 2361,
+    "sha256": "8d37458dec9080092809d7baa480f4c8ca7bcaa49b5febc8e55c7114a2d52644"
+  },
+  "story-0111-de.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/de/0111_warum-flu%C3%9Fpferde-keine-haare-haben.md",
+    "bytes": 1480,
+    "sha256": "b473722208e6c7eca151039165baa1a4406471a4ca5e9e0ec03f808b84fe5343"
+  },
+  "story-0111-en.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/asp-source/b5c3d5b2266ad936e5f20fa878e839b32b02b4ba/en/0111_why-hippos-have-no-hair.md",
+    "bytes": 1288,
+    "sha256": "9b45e8e999d4e441b3362e14059cc77eae9cc7e59b86542565b2d9585a5bc618"
+  },
+  "story-0111-ja.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/ja/0111_%E3%82%AB%E3%83%90%E3%81%AB%E6%AF%9B%E3%81%8C%E3%81%AA%E3%81%84%E8%A8%B3.md",
+    "bytes": 1933,
+    "sha256": "6762f7ffbad5df2f98838b026803ac13d567802b68bf6e808cf33523d911c654"
+  },
+  "story-0111-zh.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/zh/0111_%E4%B8%BA%E4%BB%80%E4%B9%88%E6%B2%B3%E9%A9%AC%E6%B2%A1%E6%9C%89%E6%AF%9B%E5%8F%91.md",
+    "bytes": 1367,
+    "sha256": "4270f53ce9b61fbcd02e967f714ba7a5063593515cbd67e443c9198cc9a5511e"
+  },
+  "story-0141-de.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/de/0141_das-huhn-und-der-tausendf%C3%BC%C3%9Fler.md",
+    "bytes": 2181,
+    "sha256": "afbe447c5a78d310fcf8a6db85ef26612793d474ac1fdf189181afff7691d97d"
+  },
+  "story-0141-en.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/asp-source/b5c3d5b2266ad936e5f20fa878e839b32b02b4ba/en/0141_chicken-and-millipede.md",
+    "bytes": 1792,
+    "sha256": "d0cff1f6dded6dae3e2ef6c7c73a4aeb9f1a15a825293b033b4d7cb7f796e738"
+  },
+  "story-0141-ja.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/ja/0141_%E9%B6%8F%E3%81%A8%E3%83%A4%E3%82%B9%E3%83%87.md",
+    "bytes": 2307,
+    "sha256": "c23bc99fe955b202fc8fc30c6f5b3d3e3c0ac52c96f3031072d6e80058d96e98"
+  },
+  "story-0141-zh.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/zh/0141_%E9%B8%A1%E5%92%8C%E5%8D%83%E8%B6%B3%E8%99%AB.md",
+    "bytes": 1712,
+    "sha256": "d8c8ce82e8f478cab06617e7c9ec4b10032dede45cf423e46178dbc20d20b386"
+  },
+  "story-0201-de.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/de/0201_eselskind.md",
+    "bytes": 2982,
+    "sha256": "27d95a21495e40899e54c6d5f1e4de0805908e1d9cb989b6616693413e3c5911"
+  },
+  "story-0201-en.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/asp-source/b5c3d5b2266ad936e5f20fa878e839b32b02b4ba/en/0201_donkey-child.md",
+    "bytes": 2825,
+    "sha256": "62b21da246dfa854c324b2656fd362b1cbc922b05149de0b9cce95460d189dfe"
+  },
+  "story-0201-ja.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/ja/0201_%E3%83%AD%E3%83%90%E3%81%AE%E5%AD%90.md",
+    "bytes": 4565,
+    "sha256": "07a40fb4d55732a5d71dcfed49027fcbaf1848346c6ec354e55580bb49a523c7"
+  },
+  "story-0201-zh.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/zh/0201_%E9%A9%B4%E5%AD%A9%E5%AD%90.md",
+    "bytes": 2796,
+    "sha256": "2b420be2431dc9407ff59584df5ef6354e1410292df23de8bcba06ab740e4127"
+  },
+  "story-0262-de.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/de/0262_magozwe.md",
+    "bytes": 5065,
+    "sha256": "0a0f08cac23e37bf8f42e75ea65d2a47b0fc4cd846504673151c4a12cbd8843c"
+  },
+  "story-0262-en.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/asp-source/b5c3d5b2266ad936e5f20fa878e839b32b02b4ba/en/0262_magozwe.md",
+    "bytes": 4610,
+    "sha256": "17cca581cb243f9aee884c7405434c7c0474c4b1a5f3fc435c9652d3e38fd1f6"
+  },
+  "story-0262-ja.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/ja/0262_%E3%83%9E%E3%82%B4%E3%82%BA%E3%82%A6%E3%82%A7.md",
+    "bytes": 6883,
+    "sha256": "f6ad3764ab7d5425bd4fb4a5abb551117ecd1d9c50b0a3a76675c028d54c5638"
+  },
+  "story-0262-zh.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/zh/0262_%E7%8E%9B%E6%A0%BC%E5%A8%81.md",
+    "bytes": 4638,
+    "sha256": "f23440bac0389a95721f1ad398b4bb7ac7c8f64a4b3e7c6e2d8086cfe8f4988f"
+  },
+  "story-0315-de.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/de/0315_sakimas-lied.md",
+    "bytes": 2988,
+    "sha256": "64758b4b90f813db1b3713e57165a199b47f7497fe9d8f493db58e2edab8a1a3"
+  },
+  "story-0315-en.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/asp-source/b5c3d5b2266ad936e5f20fa878e839b32b02b4ba/en/0315_sakimas-song.md",
+    "bytes": 2667,
+    "sha256": "19f8c60e2f3ff4399cce4fb617ee0f9ad5c61b13a7c0331a0f9d011ddbca82c7"
+  },
+  "story-0315-ja.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/ja/0315_%E3%82%B5%E3%82%AD%E3%83%9E%E3%81%AE%E6%AD%8C.md",
+    "bytes": 4063,
+    "sha256": "3c8d774897c1f072f70ee6825efb21a2e66b4ab3badc629c1188ec296fae41b0"
+  },
+  "story-0315-zh.md": {
+    "url": "https://raw.githubusercontent.com/global-asp/global-asp/37aa41c3bf929b09adaebbefb763d8c6770ff2bf/zh/0315_%E8%90%A8%E5%8F%AF%E6%BB%A1%E7%9A%84%E6%AD%8C%E5%A3%B0.md",
+    "bytes": 2611,
+    "sha256": "0c0dbbfb64901e59bf928a35ce2631016184a21b9e48dda9eceaf6eab767ed65"
+  },
+  "strobe-de.pdf": {
+    "url": "https://www.strobe-statement.org/download/german-translation-of-strobe-statement",
+    "bytes": 217104,
+    "sha256": "1ef796caf27ee0964e177f94dca9a3e3620bdc3da7f7c02fd7a805d11a351d52"
+  },
+  "strobe-en.xml": {
+    "url": "https://journals.plos.org/plosmedicine/article/file?id=10.1371/journal.pmed.0040296&type=manuscript",
+    "bytes": 71492,
+    "sha256": "54dd071df57550a529387212d98e817e9eab5d0fffa2e4f55231ad170f919ed5"
+  },
+  "strobe-ja.pdf": {
+    "url": "https://www.strobe-statement.org/download/japanese-translation-of-strobe-statement",
+    "bytes": 851661,
+    "sha256": "48c5c1053e19137bf5945c17048bcfd7407026bb70a305916fa50a9aee326166"
+  },
+  "strobe-zh.pdf": {
+    "url": "https://www.strobe-statement.org/download/chinese-translation-of-strobe-statement",
+    "bytes": 912315,
+    "sha256": "e9069398e7456978ce9188ec2b2a81584cffd4310a3b9dfc27dfec36161258af"
+  },
+  "thot-10.cfg": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/data/campaigns/The_Hammer_of_Thursagan/scenarios/10_The_Underlevels.cfg",
+    "bytes": 38535,
+    "sha256": "918575ca05c0e16c59fe851b7d23e8afaa5897eea63af3c467aceb9b42420d53"
+  },
+  "thot-de.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-thot/de.po",
+    "bytes": 155067,
+    "sha256": "1fd8c42dab6444fac96bdae200f655c03a91af392d69a72aa10b775f5baad939"
+  },
+  "thot-ja.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-thot/ja.po",
+    "bytes": 99658,
+    "sha256": "465e92fdf91ac24537027511e599a436ddc0eab06951ac06909ab59677c6e47c"
+  },
+  "thot-zh_CN.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-thot/zh_CN.po",
+    "bytes": 116208,
+    "sha256": "d5f3d14995bf567ad5bb5c74e2cb27fd241cbb2e2033380ef82e3c9066be8164"
+  },
+  "trow-03.cfg": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/data/campaigns/The_Rise_Of_Wesnoth/scenarios/03_A_Harrowing_Escape.cfg",
+    "bytes": 12376,
+    "sha256": "3ba3f698756d984b4fba37b41eee56374e184776aaa6cdf28a99db09a624b1b9"
+  },
+  "trow-07.cfg": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/data/campaigns/The_Rise_Of_Wesnoth/scenarios/07_Return_to_Oldwood.cfg",
+    "bytes": 12776,
+    "sha256": "a609925231fe00e1727dabc243e19732deb62279578840acab0cea2f806b7f20"
+  },
+  "trow-08.cfg": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/data/campaigns/The_Rise_Of_Wesnoth/scenarios/08_Clearwater_Port.cfg",
+    "bytes": 33247,
+    "sha256": "260ac0843791f875966c099f33b8f961acd4b3790e85f257a4c4ae5e093acb2f"
+  },
+  "trow-de.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-trow/de.po",
+    "bytes": 329712,
+    "sha256": "a85f51295b808efd92646d099131ff8b8da979d447112c7ea28cbe460e2eaf15"
+  },
+  "trow-ja.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-trow/ja.po",
+    "bytes": 349052,
+    "sha256": "b244e3ad7d79fd1f198073238e3ba91955a2f164e92243649bfad0e9c016c10c"
+  },
+  "trow-zh_CN.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-trow/zh_CN.po",
+    "bytes": 315640,
+    "sha256": "8f89c5092c677d6e276d27279e5b9b8ef69793208faeb3310bb17f933a36b073"
+  },
+  "utbs-08.cfg": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/data/campaigns/Under_the_Burning_Suns/scenarios/08_Out_of_the_Frying_Pan.cfg",
+    "bytes": 151293,
+    "sha256": "c21af0ece15a71a5857c5044760db760d25a722ab6f5cad909ec84082c9caf3a"
+  },
+  "utbs-de.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-utbs/de.po",
+    "bytes": 1000237,
+    "sha256": "b2f18c010b936662c64ae7031864bc20557ceafe4bb60ca967bd72730ad9e874"
+  },
+  "utbs-ja.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-utbs/ja.po",
+    "bytes": 969821,
+    "sha256": "6e7cb31ddd6cc57ad14ec0dc273bb946d6f702b294d19adbe5744f2b60a186c5"
+  },
+  "utbs-zh_CN.po": {
+    "url": "https://raw.githubusercontent.com/wesnoth/wesnoth/a57a92f81c018871f16e26c1ab1528a42e99abb0/po/wesnoth-utbs/zh_CN.po",
+    "bytes": 847614,
+    "sha256": "d9ffefd66f1033094f3174d37417ee4391170c5c812b419cb93cc8a04d5072b3"
+  }
+}
