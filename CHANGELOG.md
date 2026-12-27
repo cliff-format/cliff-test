@@ -1,5 +1,13 @@
 # cliff-test Changelog
 
+## Unreleased
+
+- Rank translation quality and value with the [six-label UI benchmark](docs/context-study.md).
+  Add masked scene review for unresolved translations and publish the
+  [results and sensitivity analysis](benchmark/focused-v1.2/report.md).
+- Keep multilingual relay and repeated round trips separate. Retire live
+  document collection and preserve offline replay of historical runs.
+
 ## 1.2.0 — 2026-12-25
 
 - Add CLIFF 1.2.0 coverage for explicit message formats, recursive metadata and document-wide identity checks. Keep historical versions separate.

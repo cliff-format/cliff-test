@@ -1,0 +1,1080 @@
+{
+  "G1a": {
+    "project": "Wesnoth / trow",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "A commander replies to a prince who has just ordered him to acknowledge their allies.",
+    "source_sha256": "7e69d6282965e4f8cf766b54239c0d385aad77a170af795632485a93f4ef30fd",
+    "words": 2,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "script": {
+      "file": "trow-08.cfg",
+      "line": 512
+    },
+    "message": "[message]: speaker=Commander Aethyr",
+    "translations": {
+      "zh-CN": {
+        "file": "trow-zh_CN.po",
+        "sha256": "9512e6d4b71cfe52792b4f2918b104b3840e60567370f434287c8a4f74a36cf0",
+        "line": 2455
+      },
+      "ja-JP": {
+        "file": "trow-ja.po",
+        "sha256": "4a857c2a112daab3b3e82c8ae33048243e0144bbea33df8d266247395440a263",
+        "line": 2567
+      },
+      "de-DE": {
+        "file": "trow-de.po",
+        "sha256": "92a3db0dc14edfce92168a5136c2a93be1035511c5497f7ffd255ed702dba529",
+        "line": 2646
+      }
+    },
+    "credit": "Wesnoth / trow localization contributors"
+  },
+  "G1b": {
+    "project": "Wesnoth / thot",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "A subordinate replies to the order to force open the locked gates.",
+    "source_sha256": "7e69d6282965e4f8cf766b54239c0d385aad77a170af795632485a93f4ef30fd",
+    "words": 2,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "script": {
+      "file": "thot-10.cfg",
+      "line": 450
+    },
+    "message": "[message]: speaker=unit",
+    "translations": {
+      "zh-CN": {
+        "file": "thot-zh_CN.po",
+        "sha256": "6a6d7be64036bdf9a0463517cc1cbed2db1c05334663e05f8feaf27e5b2c7ebb",
+        "line": 1823
+      },
+      "ja-JP": {
+        "file": "thot-ja.po",
+        "sha256": "02caa1439374b8183c95ce4b187b7eb54a91705e05710c0b1d26628b4411e1f5",
+        "line": 1721
+      },
+      "de-DE": {
+        "file": "thot-de.po",
+        "sha256": "73357c8470a084a769852d13320e671426a63a19a0cff45c32059b6440ee5f90",
+        "line": 2047
+      }
+    },
+    "credit": "Wesnoth / thot localization contributors"
+  },
+  "G2a": {
+    "project": "SuperTuxKart 1.5",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "A boastful kart racer offers his opponents a bargain about a captive elder.",
+    "source_sha256": "739c4ed33ab84847bf1ada853abac2f7304f8ec5b1cedad4b9d688198eaed501",
+    "words": 13,
+    "split_before": [
+      7,
+      10
+    ],
+    "focus": 0,
+    "msgctxt": null,
+    "message": "introcutscene2/scene.xml",
+    "translations": {
+      "zh-CN": {
+        "file": "stk-zh_CN.po",
+        "sha256": "acbd7ba2b43f75fe200b40834f6f1597b88e7414a20b56a3b20e18d5fd57dfb1",
+        "line": 2867
+      },
+      "ja-JP": {
+        "file": "stk-ja.po",
+        "sha256": "777e32c6d315f822622ec531480b382e464a8981bffc009842355027e4ba4f23",
+        "line": 2884
+      },
+      "de-DE": {
+        "file": "stk-de.po",
+        "sha256": "0d0c0209cc9dba40b000a857ea63da424f0241bc3a040b2119d5838386fbae8a",
+        "line": 2888
+      }
+    },
+    "credit": "SuperTuxKart 1.5 localization contributors"
+  },
+  "G3a": {
+    "project": "Wesnoth / utbs",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "A companion has just asked Nym if she felt a tremor. Nym replies.",
+    "source_sha256": "a4949e2c96de26681c9519749e57bfb362bbac2a8f40c89b24c35d1de111336d",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "script": {
+      "file": "utbs-08.cfg",
+      "line": 536
+    },
+    "message": "[message]: speaker=Nym",
+    "translations": {
+      "zh-CN": {
+        "file": "utbs-zh_CN.po",
+        "sha256": "12a3d75820fc4414b98f3d27daf9918f1ed7624f3f238be344ff606794b30ba3",
+        "line": 6452
+      },
+      "ja-JP": {
+        "file": "utbs-ja.po",
+        "sha256": "58b0e970a7154805b730c7b8b8c1de11e8ba344e7e958f428d8b770162b6c66a",
+        "line": 6930
+      },
+      "de-DE": {
+        "file": "utbs-de.po",
+        "sha256": "fd980590fd430348a48005c05b883b80dfd549d2821b04a3859534aa9d964a32",
+        "line": 7289
+      }
+    },
+    "credit": "Wesnoth / utbs localization contributors"
+  },
+  "G3b": {
+    "project": "Wesnoth / trow",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "A prince has just told Lady Outlaw that he has a question. She replies.",
+    "source_sha256": "a4949e2c96de26681c9519749e57bfb362bbac2a8f40c89b24c35d1de111336d",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "script": {
+      "file": "trow-07.cfg",
+      "line": 185
+    },
+    "message": "[message]: speaker=Lady Outlaw",
+    "translations": {
+      "zh-CN": {
+        "file": "trow-zh_CN.po",
+        "sha256": "75eb9fc54301f708301c6fb0edda09ec9152aa55d20a307cc4dccbaa6f05dd47",
+        "line": 2095
+      },
+      "ja-JP": {
+        "file": "trow-ja.po",
+        "sha256": "1133d732b7e5e575e91bd0b3a15b74a1548e70e4a7e3b88e820e0531c38b7c93",
+        "line": 2189
+      },
+      "de-DE": {
+        "file": "trow-de.po",
+        "sha256": "fd980590fd430348a48005c05b883b80dfd549d2821b04a3859534aa9d964a32",
+        "line": 2253
+      }
+    },
+    "credit": "Wesnoth / trow localization contributors"
+  },
+  "G4a": {
+    "project": "Wesnoth / httt",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "Konrad and his companions are looking for a magical sceptre in a cavern.",
+    "source_sha256": "530aae9d0feaefbfa3b345e00be96d4bf8cab42f10a1be134d9b81e6dfa3c6e9",
+    "words": 4,
+    "split_before": [
+      1
+    ],
+    "focus": 1,
+    "msgctxt": null,
+    "script": {
+      "file": "httt-17.cfg",
+      "line": 521
+    },
+    "message": "[message]: speaker=Konrad",
+    "translations": {
+      "zh-CN": {
+        "file": "httt-zh_CN.po",
+        "sha256": "2b525048c0b537a083ac09493a62d1aa9d8bb22c46c6a535d85454c3e3c0818e",
+        "line": 4757
+      },
+      "ja-JP": {
+        "file": "httt-ja.po",
+        "sha256": "af22a9cd79bb5f3c928879e58b6fccac77fb12a28e0ade6648faa996788f5bad",
+        "line": 5035
+      },
+      "de-DE": {
+        "file": "httt-de.po",
+        "sha256": "dee5a3a1da9c9b46b4ea9cfcc55aac2a875cc9cb0eb93d57414edff6f1752c81",
+        "line": 5156
+      }
+    },
+    "credit": "Wesnoth / httt localization contributors"
+  },
+  "G5a": {
+    "project": "Wesnoth / trow",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "A travelling party encounters a stranger who will introduce himself as Burin.",
+    "source_sha256": "8e17db91e633ee68d2f475e4c9b32a00149720067f4a595d271b84633b84952f",
+    "words": 3,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "script": {
+      "file": "trow-03.cfg",
+      "line": 161
+    },
+    "message": "[message]: speaker=unit",
+    "translations": {
+      "zh-CN": {
+        "file": "trow-zh_CN.po",
+        "sha256": "6a19b7a72a301cc9042fdf0f62d6dc5be4878cebb7ac2ac3e0c0834ecf9fdba1",
+        "line": 873
+      },
+      "ja-JP": {
+        "file": "trow-ja.po",
+        "sha256": "6f290a135cd15027ce81ccff783df3ba93a8bac551dd410f6ebf4b803ab6eb48",
+        "line": 897
+      },
+      "de-DE": {
+        "file": "trow-de.po",
+        "sha256": "f6aefa85690cb7c20c382b408e4d8b9f8bd2599f89c0ec9d6c873dbc5266629f",
+        "line": 926
+      }
+    },
+    "credit": "Wesnoth / trow localization contributors"
+  },
+  "G5b": {
+    "project": "Wesnoth / ei",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "A dwarf in a tunnel challenges approaching soldiers.",
+    "source_sha256": "8e17db91e633ee68d2f475e4c9b32a00149720067f4a595d271b84633b84952f",
+    "words": 3,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "script": {
+      "file": "ei-02.cfg",
+      "line": 335
+    },
+    "message": "[message]: speaker=unit",
+    "translations": {
+      "zh-CN": {
+        "file": "ei-zh_CN.po",
+        "sha256": "7c2310e0a92273228d5c7ef66bb91578c9600af75daec9fe98931efe0469db7b",
+        "line": 908
+      },
+      "ja-JP": {
+        "file": "ei-ja.po",
+        "sha256": "6f290a135cd15027ce81ccff783df3ba93a8bac551dd410f6ebf4b803ab6eb48",
+        "line": 918
+      },
+      "de-DE": {
+        "file": "ei-de.po",
+        "sha256": "76b95f966f29488c728142e2f19b995abce19bba49fb96c6e55632b31c6a370f",
+        "line": 977
+      }
+    },
+    "credit": "Wesnoth / ei localization contributors"
+  },
+  "G6a": {
+    "project": "Wesnoth / httt",
+    "domain": "game",
+    "genre": "game",
+    "type": "dialogue",
+    "scene": "A royal guard blocks the travellers at the ford.",
+    "source_sha256": "69215cb0d384287c696cc064f72dd0eac8ef637fdbcd19b8812c75a17e37b4c1",
+    "words": 5,
+    "split_before": [
+      1
+    ],
+    "focus": 1,
+    "msgctxt": null,
+    "script": {
+      "file": "httt-11.cfg",
+      "line": 315
+    },
+    "message": "[message]: type=Royal Guard",
+    "translations": {
+      "zh-CN": {
+        "file": "httt-zh_CN.po",
+        "sha256": "a5b92d9c86b15e00fe2a8f2de60cf6d42e18b90980257c92747db7d9dc45c6fd",
+        "line": 3149
+      },
+      "ja-JP": {
+        "file": "httt-ja.po",
+        "sha256": "d47d24e5262168b5fff2802b775a9e288ef414b8d7d430ee96d6051fa3780dd6",
+        "line": 3311
+      },
+      "de-DE": {
+        "file": "httt-de.po",
+        "sha256": "c28082e213d5e36f94f1dbf7b6fdb51c9ce772dd59b124101aa8d710ea91a7e8",
+        "line": 3391
+      }
+    },
+    "credit": "Wesnoth / httt localization contributors"
+  },
+  "L1a": {
+    "project": "Global ASP / Sakima's song",
+    "domain": "literature",
+    "genre": "literature",
+    "type": "narration",
+    "scene": "A boy is answering his mother, who asked where he learns his songs.",
+    "source_sha256": "fde1045c049b7440721b6c7c2db734943e9ab507b3cc751277fca258c0fda70c",
+    "words": 16,
+    "split_before": [
+      2,
+      5,
+      6,
+      12
+    ],
+    "focus": 1,
+    "page": 6,
+    "original": "story-0315-en.md",
+    "translations": {
+      "zh-CN": {
+        "file": "story-0315-zh.md",
+        "sha256": "74556ba68be3d25152dd4a790237525c8d4858bc8318dbeeab5bfa62b7eab3e4"
+      },
+      "ja-JP": {
+        "file": "story-0315-ja.md",
+        "sha256": "87676ab49c9e8bf7a5c8131b022934ee194164325f793ad8a8591efc37618092"
+      },
+      "de-DE": {
+        "file": "story-0315-de.md",
+        "sha256": "977808a04877584d1c769ff088c139ba67ef4f5ac55a33ed3262b0b61462c01c"
+      }
+    },
+    "credit": "CC BY · en: Ursula Nafula / zh: Vicky Liu / ja: Miho Irie / de: Anna Westpfahl"
+  },
+  "L2a": {
+    "project": "Global ASP / Nozibele and the three hairs",
+    "domain": "literature",
+    "genre": "literature",
+    "type": "narration",
+    "scene": "A girl called Nozibele is lost in the dark on her way home.",
+    "source_sha256": "d2bfb79d5204ae4645fdfc6190c579920ad9c8b68984e855dfd598b4690ef5f5",
+    "words": 19,
+    "split_before": [
+      3,
+      6,
+      10,
+      14
+    ],
+    "focus": 3,
+    "page": 6,
+    "original": "story-0066-en.md",
+    "translations": {
+      "zh-CN": {
+        "file": "story-0066-zh.md",
+        "sha256": "0299c9c3e06d015de1d43c547ef43b61e5b6839bf5bc3a4832d4083d0c7e0c8f"
+      },
+      "ja-JP": {
+        "file": "story-0066-ja.md",
+        "sha256": "e54b71d2eec69ef1581e2a0bdad33c1aeb9f206cc32c92f66738a680509a1ba8"
+      },
+      "de-DE": {
+        "file": "story-0066-de.md",
+        "sha256": "11e61aeb35f130032e6d604d7c36c252f00b0865c13af6451eba9c16785cfcae"
+      }
+    },
+    "credit": "CC BY · en: Tessa Welch / zh: Vicky Liu / ja: Masato Tanaka / de: Anna Westpfahl"
+  },
+  "L3a": {
+    "project": "Global ASP / Donkey Child",
+    "domain": "literature",
+    "genre": "literature",
+    "type": "narration",
+    "scene": "A woman has given birth to a donkey and is struggling with her feelings about the child.",
+    "source_sha256": "4229d401cc360e12f51edf03b0d0858cca5d15b13d4aa727dc90d255b63697f9",
+    "words": 16,
+    "split_before": [
+      2,
+      6,
+      11
+    ],
+    "focus": 2,
+    "page": 8,
+    "original": "story-0201-en.md",
+    "translations": {
+      "zh-CN": {
+        "file": "story-0201-zh.md",
+        "sha256": "b0e8e1469119c51de14317bd198eabf718408554dadbe6395fa19ab4a89457b5"
+      },
+      "ja-JP": {
+        "file": "story-0201-ja.md",
+        "sha256": "d0373463671aff03c332720723902514f066dcbeccdebdc77f85468cadd30d8f"
+      },
+      "de-DE": {
+        "file": "story-0201-de.md",
+        "sha256": "32b554f43fbdf8150111410f7ea1d7f4048a8a141b1271a46d3e1077a0afd32c"
+      }
+    },
+    "credit": "CC BY · en: Lindiwe Matshikiza / zh: Vicky Liu / ja: Yuka Makari / de: Anna Westpfahl"
+  },
+  "L4a": {
+    "project": "Global ASP / Chicken and Millipede",
+    "domain": "literature",
+    "genre": "literature",
+    "type": "narration",
+    "scene": "In this fable one friend has lost a football match and the other is laughing.",
+    "source_sha256": "e3fc31800ca4e6a1f75909d725f1fdd2ba3da3ff6dd9d689c2210620f3f3f0f6",
+    "words": 14,
+    "split_before": [
+      4,
+      10,
+      12
+    ],
+    "focus": 3,
+    "page": 6,
+    "original": "story-0141-en.md",
+    "translations": {
+      "zh-CN": {
+        "file": "story-0141-zh.md",
+        "sha256": "f64af0cb54036b952a7a5c7d3a59b11aaf84dccef15262329bf7cd3193b64e27"
+      },
+      "ja-JP": {
+        "file": "story-0141-ja.md",
+        "sha256": "2a8539040f051451d0156174881ca08308c014666bac6e33f768afd35a8b7b99"
+      },
+      "de-DE": {
+        "file": "story-0141-de.md",
+        "sha256": "e1945671e40b53ae74f27417290a6e166c0c0449a0fc31ac764f032574dfc0cc"
+      }
+    },
+    "credit": "CC BY · en: Winny Asara / zh: Vicky Liu / ja: Rion Nakamichi / de: Lisa Birkner"
+  },
+  "L5a": {
+    "project": "Global ASP / Magozwe",
+    "domain": "literature",
+    "genre": "literature",
+    "type": "narration",
+    "scene": "Magozwe, a boy, is afraid of moving to a new place and going to school. Thomas is an adult.",
+    "source_sha256": "ec2b8926bf5e9b507f0094c1fe6bbbcad8d9124eee80d0dbaa74e5e2bebceed4",
+    "words": 22,
+    "split_before": [
+      4,
+      6,
+      8,
+      13,
+      18
+    ],
+    "focus": 3,
+    "page": 13,
+    "original": "story-0262-en.md",
+    "translations": {
+      "zh-CN": {
+        "file": "story-0262-zh.md",
+        "sha256": "26bb6e691612d34d62e2cb743364664f421947149bedd3e99cd03ccc02a8fea9"
+      },
+      "ja-JP": {
+        "file": "story-0262-ja.md",
+        "sha256": "e959962747ce27bf890d888377d6415ab84add603edf79993fc8f6af9bd23e01"
+      },
+      "de-DE": {
+        "file": "story-0262-de.md",
+        "sha256": "54d52e52235260ab1c07de9a60a9bf68c1da93bc3aea112c2b748d0cdc7eab0d"
+      }
+    },
+    "credit": "CC BY · en: Lesley Koyi / zh: Vicky Liu / ja: Rie TAKANUMA / de: Anna Westpfahl"
+  },
+  "L6a": {
+    "project": "Global ASP / Why hippos have no hair",
+    "domain": "literature",
+    "genre": "literature",
+    "type": "narration",
+    "scene": "In this fable Rabbit was already walking by the riverside.",
+    "source_sha256": "d1ee6e4bd7bc790a0313582b9c04b055ed3243be931c402480f37dc85beb0a39",
+    "words": 14,
+    "split_before": [
+      1,
+      4,
+      8
+    ],
+    "focus": 1,
+    "page": 2,
+    "original": "story-0111-en.md",
+    "translations": {
+      "zh-CN": {
+        "file": "story-0111-zh.md",
+        "sha256": "8025cdcabb37544c69c2ff97a5cf8680d1e0e7878ea3e1aa1008ff85c9ae44bd"
+      },
+      "ja-JP": {
+        "file": "story-0111-ja.md",
+        "sha256": "07877ad16560ddd9a268c843b61c312b22bbd1d9b148747dd87f4510bbfc097b"
+      },
+      "de-DE": {
+        "file": "story-0111-de.md",
+        "sha256": "62ee0f49776282010b08a268c5fc241ec6b44c54f0dcc1e732b04540e8569f62"
+      }
+    },
+    "credit": "CC BY · en: Basilio Gimo, David Ker / zh: Vicky Liu / ja: Sayuri Hayashi / de: Anna Westpfahl"
+  },
+  "P1a": {
+    "project": "STROBE 2007",
+    "domain": "paper",
+    "genre": "guideline",
+    "type": "sentence",
+    "scene": "An academic article on how to describe observational studies for independent appraisal.",
+    "source_sha256": "501812b0f21f435a6429af2de25ffd804df613a03884964e74b3940f47dbb309",
+    "words": 22,
+    "split_before": [
+      4,
+      6,
+      11,
+      16,
+      19,
+      20
+    ],
+    "focus": 5,
+    "original": "strobe-en.xml",
+    "paragraph": 2,
+    "sentence": 2,
+    "translations": {
+      "zh-CN": {
+        "file": "strobe-zh.pdf",
+        "location": "PDF p.1"
+      },
+      "ja-JP": {
+        "file": "strobe-ja.pdf",
+        "location": "PDF p.1"
+      },
+      "de-DE": {
+        "file": "strobe-de.pdf",
+        "location": "PDF p.1"
+      }
+    },
+    "credit": "von Elm et al., PLOS Medicine, 10.1371/journal.pmed.0040296 · English CC BY"
+  },
+  "P2a": {
+    "project": "CONSORT 2010",
+    "domain": "paper",
+    "genre": "guideline",
+    "type": "sentence",
+    "scene": "The previous sentence introduces a guideline for trial reports and distinguishes it from advice on how to design a trial.",
+    "source_sha256": "e5f12ccf45a1759c65d9ab70ee98267ac7b425c8822143c41d28d6b46efd858c",
+    "words": 13,
+    "split_before": [
+      1,
+      2,
+      5,
+      9
+    ],
+    "focus": 2,
+    "original": "consort-en.xml",
+    "paragraph": 6,
+    "sentence": 4,
+    "translations": {
+      "zh-CN": {
+        "file": "consort-zh.pdf",
+        "location": "PDF p.2"
+      },
+      "ja-JP": {
+        "file": "consort-ja.pdf",
+        "location": "PDF p.3"
+      },
+      "de-DE": {
+        "file": "consort-de.pdf",
+        "location": "PDF p.4"
+      }
+    },
+    "credit": "Schulz et al., PLOS Medicine, 10.1371/journal.pmed.1000251 · English CC BY"
+  },
+  "P3a": {
+    "project": "Leiden Manifesto 2015 · Nature Comment",
+    "domain": "paper",
+    "genre": "comment",
+    "type": "sentence",
+    "scene": "The previous sentence describes the time and money needed to collate and process high-quality research data.",
+    "source_sha256": "aa4de3d965e9fa5f3518d1df14001ab3d163f22289326fb784d8d7330a83f676",
+    "words": 3,
+    "split_before": [
+      1
+    ],
+    "focus": 0,
+    "original": "leiden-en.pdf",
+    "page": 3,
+    "section": 5,
+    "translations": {
+      "zh-CN": {
+        "file": "leiden-zh.pdf",
+        "location": "PDF p.3, §5"
+      },
+      "ja-JP": {
+        "file": "leiden-ja.pdf",
+        "location": "PDF p.3, §5"
+      },
+      "de-DE": {
+        "file": "leiden-de.pdf",
+        "location": "PDF p.5, §5"
+      }
+    },
+    "credit": "Hicks et al., 10.1038/520429a · zh Jian Wang / ja Natsuo Onodera & Masatsura Igami / de Gerald Langhanke"
+  },
+  "P4a": {
+    "project": "STROBE 2007",
+    "domain": "paper",
+    "genre": "guideline",
+    "type": "sentence",
+    "scene": "The authors are delimiting the purpose of a reporting guideline used by epidemiologists.",
+    "source_sha256": "5152b0a618d168101ac96df44369e702b6042d70fa941c0af09a04e9861b7a84",
+    "words": 23,
+    "split_before": [
+      5,
+      10,
+      12,
+      16
+    ],
+    "focus": 3,
+    "original": "strobe-en.xml",
+    "paragraph": 4,
+    "sentence": 3,
+    "translations": {
+      "zh-CN": {
+        "file": "strobe-zh.pdf",
+        "location": "PDF pp.1–2"
+      },
+      "ja-JP": {
+        "file": "strobe-ja.pdf",
+        "location": "PDF p.2"
+      },
+      "de-DE": {
+        "file": "strobe-de.pdf",
+        "location": "PDF p.2"
+      }
+    },
+    "credit": "von Elm et al., PLOS Medicine, 10.1371/journal.pmed.0040296 · English CC BY"
+  },
+  "P5a": {
+    "project": "CONSORT 2010",
+    "domain": "paper",
+    "genre": "guideline",
+    "type": "sentence",
+    "scene": "A discussion of how publication requirements can indirectly affect the way trials are conducted.",
+    "source_sha256": "80ce5416b93a641e46ee4996208656044f24f1dd7fe7c4c7984a5a8e4b881929",
+    "words": 9,
+    "split_before": [
+      2,
+      3,
+      6
+    ],
+    "focus": 3,
+    "original": "consort-en.xml",
+    "paragraph": 7,
+    "sentence": 2,
+    "translations": {
+      "zh-CN": {
+        "file": "consort-zh.pdf",
+        "location": "PDF p.2"
+      },
+      "ja-JP": {
+        "file": "consort-ja.pdf",
+        "location": "PDF p.3"
+      },
+      "de-DE": {
+        "file": "consort-de.pdf",
+        "location": "PDF p.4"
+      }
+    },
+    "credit": "Schulz et al., PLOS Medicine, 10.1371/journal.pmed.1000251 · English CC BY"
+  },
+  "P6a": {
+    "project": "Leiden Manifesto 2015 · Nature Comment",
+    "domain": "paper",
+    "genre": "comment",
+    "type": "sentence",
+    "scene": "A commentary on how numerical measures should be used in expert peer review of research.",
+    "source_sha256": "78c91099531b1a45829a1135933bfebd1a73b82ec5806c01350702c94aad5939",
+    "words": 7,
+    "split_before": [
+      1,
+      5
+    ],
+    "focus": 1,
+    "original": "leiden-en.pdf",
+    "page": 3,
+    "section": 1,
+    "translations": {
+      "zh-CN": {
+        "file": "leiden-zh.pdf",
+        "location": "PDF p.2, §1"
+      },
+      "ja-JP": {
+        "file": "leiden-ja.pdf",
+        "location": "PDF p.2, §1"
+      },
+      "de-DE": {
+        "file": "leiden-de.pdf",
+        "location": "PDF p.3, §1"
+      }
+    },
+    "credit": "Hicks et al., 10.1038/520429a · zh Jian Wang / ja Natsuo Onodera & Masatsura Igami / de Gerald Langhanke"
+  },
+  "U1a": {
+    "project": "Blender",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "An editing command in a menu for creating a new item.",
+    "source_sha256": "9fd728c66c9a256b121472dabf32a34317aed01d8427d70ec830289cf23a7cc8",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": "Operator",
+    "translations": {
+      "zh-CN": {
+        "file": "blender-zh_HANS.po",
+        "sha256": "7a8a11ead50742a2a0a7258309a42663a29f9354a6cc313c407fb0be8ee35001",
+        "line": 5844
+      },
+      "ja-JP": {
+        "file": "blender-ja.po",
+        "sha256": "d91017c932b5fc756522e43c732b39b893d8061e3045e7f942ae7ebbf5bfb043",
+        "line": 5893
+      },
+      "de-DE": {
+        "file": "blender-de.po",
+        "sha256": "cbb95cf02b7d0216731add80f69d9fc11edac11bd2d07b5b47be70faa4b74ff5",
+        "line": 4321
+      }
+    },
+    "credit": "Blender localization contributors"
+  },
+  "U1b": {
+    "project": "Blender",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "A video sequence mixing mode. It combines color channels from two clips arithmetically.",
+    "source_sha256": "9fd728c66c9a256b121472dabf32a34317aed01d8427d70ec830289cf23a7cc8",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": "Sequence",
+    "translations": {
+      "zh-CN": {
+        "file": "blender-zh_HANS.po",
+        "sha256": "421f9d207d03f7cca0fbb47d49811ad930adbdd53dd2c00ae649b509a1738151",
+        "line": 87249
+      },
+      "ja-JP": {
+        "file": "blender-ja.po",
+        "sha256": "5d3de4d0c8be8e5da7386ef3287620844e66544bf4e8e2fe4b8d6c6eaaa76784",
+        "line": 88035
+      },
+      "de-DE": {
+        "file": "blender-de.po",
+        "sha256": "fb89116547d64f6705375473f73c1cd3ce735a7894c50e8a75d20cf7d0c707c9",
+        "line": 36309
+      }
+    },
+    "credit": "Blender localization contributors"
+  },
+  "U2a": {
+    "project": "Godot",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "A button in the profiler toolbar that begins recording performance data.",
+    "source_sha256": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "path": "editor/debugger/editor_profiler.cpp",
+    "translations": {
+      "zh-CN": {
+        "file": "godot-zh_Hans.po",
+        "sha256": "d2bb025a2e51c410b704733316c843087aae60f3b4a336c9040f28d637a47b3a",
+        "line": 4409
+      },
+      "ja-JP": {
+        "file": "godot-ja.po",
+        "sha256": "cc147e162c82bbc775c9739d2d5e4b9874e0f65cdba7adf92470808753ccba2d",
+        "line": 4536
+      },
+      "de-DE": {
+        "file": "godot-de.po",
+        "sha256": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+        "line": 4519
+      }
+    },
+    "credit": "Godot localization contributors"
+  },
+  "U2b": {
+    "project": "Godot",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "Interactive music transition settings. The option names a time position in the destination clip.",
+    "source_sha256": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": "Transition Time Position",
+    "path": "modules/interactive_music/editor/audio_stream_interactive_editor_plugin.cpp",
+    "translations": {
+      "zh-CN": {
+        "file": "godot-zh_Hans.po",
+        "sha256": "7371cd297c8d37e9d5a3eddcd9006bb293d632f05a23161151583e81eb3cd602",
+        "line": 22607
+      },
+      "ja-JP": {
+        "file": "godot-ja.po",
+        "sha256": "cc147e162c82bbc775c9739d2d5e4b9874e0f65cdba7adf92470808753ccba2d",
+        "line": 23654
+      },
+      "de-DE": {
+        "file": "godot-de.po",
+        "sha256": "e4bb9f1ece9af9264a3b9e3913bbdb2cf497457167b14ced5f85688bfde74644",
+        "line": 23592
+      }
+    },
+    "credit": "Godot localization contributors"
+  },
+  "U3a": {
+    "project": "Blender",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "A color blending mode in the list with Lighten and Color Dodge.",
+    "source_sha256": "6e56137e21d3222a2e3135fc3458286fc3fb6b2e2c679e9ae28db268fe982af7",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "translations": {
+      "zh-CN": {
+        "file": "blender-zh_HANS.po",
+        "sha256": "e9fec455f1e4c832ae9c671c26e910cfe5666a366ea3c8e96f588c51c4ef128e",
+        "line": 35524
+      },
+      "ja-JP": {
+        "file": "blender-ja.po",
+        "sha256": "8fcc9a261aeea278687322f2b1f60b861d86ad571e706f817217417ae5448375",
+        "line": 35953
+      },
+      "de-DE": {
+        "file": "blender-de.po",
+        "sha256": "051d853fdb38de080081ba05a0a7376ca5ae1cbf6115c6e76de261216193fb0e",
+        "line": 18782
+      }
+    },
+    "credit": "Blender localization contributors"
+  },
+  "U3b": {
+    "project": "Blender",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "Window manager category for editing the current workspace layout.",
+    "source_sha256": "6e56137e21d3222a2e3135fc3458286fc3fb6b2e2c679e9ae28db268fe982af7",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": "WindowManager",
+    "translations": {
+      "zh-CN": {
+        "file": "blender-zh_HANS.po",
+        "sha256": "04d4aba0ab5fccc84b8c956486424be437f46251e38bf44017ac48f199d0acf6",
+        "line": 122653
+      },
+      "ja-JP": {
+        "file": "blender-ja.po",
+        "sha256": "8fcc9a261aeea278687322f2b1f60b861d86ad571e706f817217417ae5448375",
+        "line": 123756
+      },
+      "de-DE": {
+        "file": "blender-de.po",
+        "sha256": "13cae19164935e0c192979c5511e086a260c2b1a611b080882fc3b62a0380506",
+        "line": 48221
+      }
+    },
+    "credit": "Blender localization contributors"
+  },
+  "U4a": {
+    "project": "Blender",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "A file browser shortcut in a list of folders alongside Desktop.",
+    "source_sha256": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "translations": {
+      "zh-CN": {
+        "file": "blender-zh_HANS.po",
+        "sha256": "6bff6a717a8c4fe82366863869d4259c533398482130d1c54e1ee6418086e61a",
+        "line": 147872
+      },
+      "ja-JP": {
+        "file": "blender-ja.po",
+        "sha256": "49339890223b53e958890c087644540866c0a4d1b9aa30ea54b712e0322549d8",
+        "line": 148709
+      },
+      "de-DE": {
+        "file": "blender-de.po",
+        "sha256": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+        "line": 56032
+      }
+    },
+    "credit": "Blender localization contributors"
+  },
+  "U4b": {
+    "project": "Blender",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "A keyboard key name in the key binding editor, near End and Page Down.",
+    "source_sha256": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": "UI_Events_KeyMaps",
+    "translations": {
+      "zh-CN": {
+        "file": "blender-zh_HANS.po",
+        "sha256": "3a78695388b38b5cceefaf6796b0137877514593543b91af2752d5a17e3d736c",
+        "line": 33814
+      },
+      "ja-JP": {
+        "file": "blender-ja.po",
+        "sha256": "721f5137d0c93b357424b3a7cdaa84a7b565233702816d69cb829b35d54a26f0",
+        "line": 34235
+      },
+      "de-DE": {
+        "file": "blender-de.po",
+        "sha256": "e4800a7d9e2f7cda074e3763ca476194a2a68b3f517f06d943f68ef1c2bfbca4",
+        "line": 17978
+      }
+    },
+    "credit": "Blender localization contributors"
+  },
+  "U5a": {
+    "project": "Blender",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "A text editing operation at the cursor position.",
+    "source_sha256": "e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": "Operator",
+    "translations": {
+      "zh-CN": {
+        "file": "blender-zh_HANS.po",
+        "sha256": "2f9daa828907b93ff8a00d41a16828e0c6388bf3a95dadf816c8ee9c3bdac37d",
+        "line": 63203
+      },
+      "ja-JP": {
+        "file": "blender-ja.po",
+        "sha256": "e9653dc3edcbc072d033d200b3aa56539fde84e9b7cc80287fedc9f91cbe03ad",
+        "line": 63838
+      },
+      "de-DE": {
+        "file": "blender-de.po",
+        "sha256": "6c2d352161df580922a184a99f8f0900612154aaa4c8f7fd03df2fbec0e24f06",
+        "line": 27980
+      }
+    },
+    "credit": "Blender localization contributors"
+  },
+  "U5b": {
+    "project": "Blender",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "The name of a keyboard key listed alongside Backspace in the keymap.",
+    "source_sha256": "e2d0a54968ead24efc0dffa6ac78fc606dceec34a0f586177a74a54cc2272cf8",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": "UI_Events_KeyMaps",
+    "translations": {
+      "zh-CN": {
+        "file": "blender-zh_HANS.po",
+        "sha256": "1649bcc40e464514955a66c0011fed2f97f294880d75045e812ebeb82595613c",
+        "line": 33456
+      },
+      "ja-JP": {
+        "file": "blender-ja.po",
+        "sha256": "c8e46d9e37c5c57ba85a39742cf5b3b1f87bf69c9785adb5fbdf1a341765d9d4",
+        "line": 33877
+      },
+      "de-DE": {
+        "file": "blender-de.po",
+        "sha256": "3828375a2d45384bdec08982937014b61da700bb3503ecb859b8f97398f8c198",
+        "line": 17620
+      }
+    },
+    "credit": "Blender localization contributors"
+  },
+  "U6a": {
+    "project": "Godot",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "An input map action for movement in one of four directions.",
+    "source_sha256": "58eb9032e3bb83f0e39d644ebc87ca254117b95bf458483bec7379bea0b419d0",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": null,
+    "path": "core/input/input_map.cpp",
+    "translations": {
+      "zh-CN": {
+        "file": "godot-zh_Hans.po",
+        "sha256": "e2e0c454e5d5318643907d75393de605324c1f69a554ae3d9efa2b6f2a6663b4",
+        "line": 614
+      },
+      "ja-JP": {
+        "file": "godot-ja.po",
+        "sha256": "e2e0c454e5d5318643907d75393de605324c1f69a554ae3d9efa2b6f2a6663b4",
+        "line": 593
+      },
+      "de-DE": {
+        "file": "godot-de.po",
+        "sha256": "9024c197d84940e47ff6aa631b7711c4cbff4e7fb2fe1a574a3592b662983a0d",
+        "line": 635
+      }
+    },
+    "credit": "Godot localization contributors"
+  },
+  "U6b": {
+    "project": "Godot",
+    "domain": "ui",
+    "genre": "ui",
+    "type": "label",
+    "scene": "An input event setting for which side of the keyboard a key is on.",
+    "source_sha256": "58eb9032e3bb83f0e39d644ebc87ca254117b95bf458483bec7379bea0b419d0",
+    "words": 1,
+    "split_before": [],
+    "focus": 0,
+    "msgctxt": "Key Location",
+    "path": "editor/settings/input_event_configuration_dialog.cpp",
+    "translations": {
+      "zh-CN": {
+        "file": "godot-zh_Hans.po",
+        "sha256": "6a24b14f33c72be4faf4fe51902e59a4981b2086a9cb36c60e9a47f5a0d14524",
+        "line": 21434
+      },
+      "ja-JP": {
+        "file": "godot-ja.po",
+        "sha256": "e2e0c454e5d5318643907d75393de605324c1f69a554ae3d9efa2b6f2a6663b4",
+        "line": 22425
+      },
+      "de-DE": {
+        "file": "godot-de.po",
+        "sha256": "9024c197d84940e47ff6aa631b7711c4cbff4e7fb2fe1a574a3592b662983a0d",
+        "line": 22375
+      }
+    },
+    "credit": "Godot localization contributors"
+  }
+}

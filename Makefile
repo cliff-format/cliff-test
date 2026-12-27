@@ -8,7 +8,7 @@ test:
 	python -m pytest
 
 plan:
-	python -m benchmark accept plan
+	python -m benchmark context plan
 
 verify:
 	python -m benchmark accept external verify --require-clean

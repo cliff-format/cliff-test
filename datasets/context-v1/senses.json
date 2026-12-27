@@ -1,0 +1,180 @@
+{
+  "patterns": {
+    "G1": {
+      "a": "殿下|王子|prinz|hoheit|highness|prince",
+      "b": "(?!)",
+      "wrong": "女士|夫人|女王|陛下|拒绝|不行|拒否|お断り|nein|madam|ma.am|my lady|your majesty|^no\\b",
+      "neutral": "^(?:yes|aye|understood|affirmative|very well|of course|at once|as you (?:wish|command)|right away|certainly|sure|roger|will do|got it|jawohl|zu befehl|verstanden|sehr wohl|wie ihr (?:wünscht|befehlt)|ja|是|遵命|明白|收到|好的|了解|はい|承知|かしこまり|仰せ|はっ|おう|わかり|分かり|承り)"
+    },
+    "G2": {
+      "match": "赢.{0,5}我|战胜我|打败我|胜过我|俺.{0,5}勝|私.{0,5}勝|オレ.{0,5}勝|俺を.{0,4}負か|mich.{0,45}(?:schlag|besieg|bezwing|überhol)|(?:besieg|schläg|schlag).{0,20}mich|(?:beat|defeat|win against|outrun|best) me",
+      "wrong": "我.{0,8}(?:打败|战胜|赢了)你|俺がお前に勝|ich euch (?:schlage|besiege)|i (?:can )?(?:beat|defeat) you"
+    },
+    "G3": {
+      "a": "什么感觉|感觉到什么|什么动静|何を感じ|何か感じ|was (?:gespürt|hast du gespürt)|felt what|feel what",
+      "b": "什么问题|想问什么|什么事|何の質問|ご質問|welche frage|was (?:ist|wäre) (?:deine|eure|die) frage|what.s (?:the|your) question|what question|ask away|what (?:do|would) you (?:want|like) to ask",
+      "wrong": "^(?:谁|为何|为什么|誰|なぜ|warum|wer|why|who|when|where|wo)$",
+      "neutral": "^(?:what|what is it|what.s that|what.s up|what was that|huh|eh|pardon|sorry|come again|什么|啥|啊|嗯|怎么了|何|なに|えっ?|はっ?|なんですか|何ですか|なんだ|どうしたの|was|wie bitte|bitte|hä|was denn|was ist|was ist (?:denn|das))$"
+    },
+    "G4": {
+      "match": "哪[里儿]|何处|在哪|どこ|何処|いずこ|wo\\b|where\\b",
+      "wrong": "在哪.{0,2}(?:人|他|她)家|谁的|which time|who is|wer ist|when is"
+    },
+    "G5": {
+      "a": "(?!)",
+      "b": "(?!)",
+      "wrong": "^(?:哪里|是谁的|where|why|when|wo ist|なぜ|何時)",
+      "neutral": "谁|何人|誰|だれ|何者|wer\\b|\\bwho\\b|identify yourself|nennt euch|nennt euren namen|名を名乗|名乗れ|报上名"
+    },
+    "G6": {
+      "match": "不[许得准能可].{0,6}(?:过|行|前)|禁止通行|止步|通(?:さ|れ|す).{0,4}(?:ない|ぬ|ん|ダメ)|この先.{0,4}(?:禁止|だめ)|nicht (?:vorbei|weiter|durch|passieren)|kein(?:en)? schritt|kein durch|hier geht es nicht|(?:not|n.t|never|no one|no further).{0,15}(?:pass|through|go|further|past)|no passage",
+      "wrong": "允许通行|可放行|durchgang frei|you (?:may|can) pass|通ってよい"
+    },
+    "L1": {
+      "match": "自[然己]|冒出来|就.{0,5}(?:来|出现|浮现|想到|有了)|浮か|自然に|勝手に|湧い|出てくる|kommen (?:mir )?(?:einfach|von (?:allein|selbst))|fallen mir.{0,10}ein|einfach so|(?:just|simply|naturally).{0,15}(?:come|appear|pop|arise|happen)|come.{0,12}(?:own|naturally|spontaneously)|on their own",
+      "wrong": "他们来了|友達が来|people arrive|visitors come"
+    },
+    "L2": {
+      "match": "(?:跑|赶|奔|急|快步).{0,15}(?:到|向|去|过去|前往|木屋|那里)|急いで|駆け(?:寄|て|出|つけ)|走って|eilte|lief.{0,12}(?:hin|zu|darauf)|rannte|hastete|hurr(?:ied|ying)|rush(?:ed|ing)|ran (?:over|to|there|toward)|quickly.{0,16}(?:to|there|toward)|hasten|dashed",
+      "wrong": "远离|逃离|離れて|davonlief|away from|in the opposite direction"
+    },
+    "L3": {
+      "match": "她的(?:孩子|儿子|小孩|娃)|自己的(?:孩子|儿子|小孩)|亲生|自分の(?:子|息子)|彼女の(?:子|息子)|我が子|ihr (?:eigenes |leibliches )?(?:kind|sohn)|her (?:own )?(?:child|son|baby)",
+      "wrong": "她的(?:父亲|弟弟|哥哥|女儿)|彼女の父親|ihr vater|her (?:father|brother|daughter)"
+    },
+    "L4": {
+      "match": "千足[虫蟲]|马陆|ヤスデ|やすで|tausendfüss|millipede",
+      "wrong": "蜈蚣|ムカデ|むかで|hundertfüss|centipede"
+    },
+    "L5": {
+      "match": "安慰|使.{0,9}(?:安心|放心)|让.{0,9}(?:安心|放心)|给.{0,8}信心|鼓励|劝慰|宽慰|安心させ|励ま|元気づけ|なだめ|beruhig|ermutig|versicher|sprach.{0,22}mut zu|tröst|reassur|comforted|encouraged|put.{0,14}at ease|(?:man|thomas) assured",
+      "wrong": "男孩安慰.{0,3}(?:男人|托马斯)|男の子が男性を安心|the boy reassured (?:the man|thomas)|der junge beruhigte den mann"
+    },
+    "L6": {
+      "match": "也.{0,4}(?:在|到|来)|那里也|そこに.{0,4}も|も.{0,6}(?:そこ|いま|いた|来て)|auch.{0,30}(?:da\\b|dort|am ufer|am fluss)|(?:dort|da) (?:war|befand sich) auch|(?:there|at the river).{0,10}(?:too|as well|also)|also.{0,12}(?:there|by the river|at the river)|too.{0,15}there",
+      "wrong": "不在|没有来|そこにいな|nicht dort|not there|was absent"
+    },
+    "P1": {
+      "match": "实施|开展|执行|进行|実施|遂行|実行|実践|実際の進め方|durchführung|umsetzung|ausführung|durchgeführ|conduct|implement|execution|carried out|perform(?:ed|ance)|running",
+      "wrong": "品行|操守|行いの良さ|素行|benehmen|moral behavio|misconduct"
+    },
+    "P2": {
+      "match": "报告|報告|报道|记述|記述|報じ|berichterstattung|berichten|berichtet|darstellung|berichts|report(?:ing|s)?\\b|describ|account of",
+      "wrong": "不得报告|报告无关|報告しない|nicht berichtet|not (?:be )?reported"
+    },
+    "P3": {
+      "match": "预算|经费|预留资金|拨款|予算|費用を.{0,3}(?:確保|見込)|budget|etat|haushalt|geld.{0,10}(?:ein|vor)|mittel.{0,15}(?:ein|vor|bereit)|einplanen|veranschlag|allocate (?:funds|money)|set aside (?:funds|money)|financial plan",
+      "wrong": "削减预算|不要预算|予算.{0,3}不要|kein budget|do not budget|no budget"
+    },
+    "P4": {
+      "match": "不[可应该能作用是].{0,10}(?:评|判断|衡量|工具)|并非|不能作为|ものではない|手段ではない|ではな|ではありませ|用い.{0,6}ない|ならない|kein(?:e|en|em)? (?:instrument|mittel|werkzeug|ma[sß]+stab)|nicht (?:als|dazu|zur|verwend|geeignet|gedacht|dienen)|(?:not|n.t|no) (?:a|an|for|be|used|intended|serve|meant|designed|tool|instrument|means|way)|cannot be|should not",
+      "wrong": "必须用于评价|专门用于评价|評価すべきである|muss zur bewertung|must be used to (?:assess|evaluate)"
+    },
+    "P5": {
+      "match": "如果|若|如有|倘若|一旦存在|存在的话|があれ|存在すれ|ある場合|あった場合|あるなら|いれば|あったとき|falls|wenn|sofern|soweit|gegebenenfalls|etwaige|\\bif\\b|whenever|where (?:they|these)|any (?:shortcomings|deficiencies|flaws|weaknesses|defects|problems)",
+      "wrong": "一定存在|总是存在|必ず存在|immer vorhanden|always exist|whether or not"
+    },
+    "P6": {
+      "match": "不能.{0,6}(?:取代|替代|代替)|不[应得可要能].{0,8}(?:取代|替代|代替)|无[法].{0,4}代替|ならない|いけない|べきではな|してはな|できない|nicht.{0,80}ersetz|kein ersatz|nicht an die stelle|niemals.{0,65}ersetz|(?:not|n.t|never|no).{0,28}(?:replace|substitut|take the place|supplant|stand in|replacement)",
+      "wrong": "必须取代|べきである。?$|must replace|should replace"
+    },
+    "U1": {
+      "a": "^(?:添加|新增|追加|新規追加|項目を追加|hinzufügen|hinzufuegen|hinzu|einfügen|anfügen|add (?:an? |new )?(?:item|object)|append|insert)$",
+      "b": "^(?:相加|加法|加算|加算合成|加算混合|加算する|叠加相加|addieren|addition|additiv|plus|additive|sum|add together|additive blending)$",
+      "wrong": "^(?:删除|減算|减去|subtra\\w+|remove|subtract)$",
+      "neutral": "(?!)"
+    },
+    "U2": {
+      "a": "^(?:启动|开始记录|开始分析|起動|計測開始|記録開始|starten|begin recording|launch|start recording)$",
+      "b": "^(?:起点|开头|起始位置|开端|开始位置|先頭|冒頭|始点|開始位置|anfang|anfangspunkt|startposition|beginning|start position|start point|from the beginning)$",
+      "wrong": "^(?:停止|stop|end|ende|结束|終了)$",
+      "neutral": "^(?:开始|起始|開始|start|beginn|begin)$"
+    },
+    "U3": {
+      "a": "滤色|スクリーン合成|negativ multiplizier|screen blend|screen mode|negative multiply|inverse multiply",
+      "b": "屏幕|萤幕|画面|ディスプレイ|表示画面|bildschirm|anzeigebereich|monitor|display screen",
+      "wrong": "^(?:放映|筛选|筛查|ふるい|screening|sieben|filtern|filter|to screen)$",
+      "neutral": "^(?:スクリーン)$"
+    },
+    "U4": {
+      "a": "主目录|主文件夹|个人文件夹|家目录|用户目录|ホームフォルダ|ホームディレクトリ|persönlich\\w* (?:ordner|verzeichnis)|heimatverzeichnis|home[- ]?(?:ordner|verzeichnis|directory|folder)|benutzerverzeichnis",
+      "b": "home ?[键キー]|ホームキー|行首键|pos\\.?\\s*1|position eins|home[- ]?(?:key|taste)|^\\[home\\]$|beginning of (?:the )?line",
+      "wrong": "^(?:家庭|住宅|故乡|故郷|家屋|heimat|house|residence)$",
+      "neutral": "(?!)"
+    },
+    "U5": {
+      "a": "删除选中|删除文本|テキストを削除|auswahl löschen|delete (?:text|selection)|remove (?:text|selection)",
+      "b": "删除键|删除按键|デリートキー|削除キー|delete[- ]?key|del[- ]?key|entf(?:ernen)?[- ]?taste|^\\[?(?:del|entf|delete key)\\]?$",
+      "wrong": "^(?:保存|儲存|save|speichern|insert|einfügen|挿入|插入)$",
+      "neutral": "(?!)"
+    },
+    "U6": {
+      "a": "向左|左移|往左|左に|左へ|左方向|links gehen|nach links|move left|leftward",
+      "b": "左边的键|左侧键|左側のキー|linke taste|left (?:hand )?key|left[- ]side key",
+      "wrong": "^(?:剩下|余り|離れた|übrig|verlassen|remaining|departed|right|rechts|右)$",
+      "neutral": "^(?:左(?:边|侧|側)?|links|left|left side|linke seite)$"
+    }
+  },
+  "antecedents": [
+    {
+      "case": "L1a",
+      "language": "zh-CN",
+      "previous_page": 5,
+      "previous_english": "songs",
+      "previous_target": "歌",
+      "current_target": "这些歌",
+      "focus": 1,
+      "note_pattern": "song|explicit"
+    },
+    {
+      "case": "L1a",
+      "language": "ja-JP",
+      "previous_page": 5,
+      "previous_english": "songs",
+      "previous_target": "歌",
+      "current_target": "歌が",
+      "focus": 1,
+      "note_pattern": "song|explicit"
+    },
+    {
+      "case": "L2a",
+      "language": "ja-JP",
+      "previous_page": 5,
+      "previous_english": "Nozibele",
+      "previous_target": "ノジベレ",
+      "current_target": "ノジベレ",
+      "focus": 3,
+      "note_pattern": "nozibele|name|explicit"
+    },
+    {
+      "case": "L3a",
+      "language": "ja-JP",
+      "previous_page": 5,
+      "previous_english": "donkey",
+      "previous_target": "ロバ",
+      "current_target": "ロバ",
+      "focus": 2,
+      "note_pattern": "donkey|explicit"
+    },
+    {
+      "case": "L5a",
+      "language": "zh-CN",
+      "previous_page": 12,
+      "previous_english": "Magozwe",
+      "previous_target": "玛格威",
+      "current_target": "玛格威",
+      "focus": 3,
+      "note_pattern": "magozwe|name|explicit"
+    },
+    {
+      "case": "L5a",
+      "language": "ja-JP",
+      "previous_page": 12,
+      "previous_english": "Magozwe",
+      "previous_target": "マゴズウェ",
+      "current_target": "マゴズウェ",
+      "focus": 3,
+      "note_pattern": "magozwe|name|explicit"
+    }
+  ]
+}
