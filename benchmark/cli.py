@@ -481,8 +481,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"{NAME} {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
     from .acceptance import add_commands
+    from .context import add_commands as add_context_commands
 
     add_commands(subparsers.add_parser("accept", help="versioned CLIFF acceptance and replay"))
+    add_context_commands(
+        subparsers.add_parser("context", help="UI translation ranking and supplementary studies")
+    )
 
     def add_common(target: argparse.ArgumentParser) -> None:
         target.add_argument("--config", help="JSON or YAML run configuration")

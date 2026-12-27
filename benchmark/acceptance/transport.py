@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -71,7 +72,13 @@ def decode(events: list[dict], returncode: int) -> tuple[str, dict, str | None]:
     return "\n".join(messages), usage, error
 
 
-def invoke(executable: str, prompt: str) -> dict:
+def invoke(
+    executable: str,
+    prompt: str,
+    *,
+    command: list[str] | None = None,
+    watch_limits: bool = False,
+) -> dict:
     """Keep the CLI outside the checkout. Persist no environment, stderr or reasoning."""
     env = {
         k: v
@@ -86,7 +93,7 @@ def invoke(executable: str, prompt: str) -> dict:
         before = time.perf_counter()
         try:
             proc = subprocess.run(
-                [executable, *ARGS],
+                [executable, *(ARGS if command is None else command)],
                 input=prompt.encode("utf-8"),
                 capture_output=True,
                 cwd=cwd,
@@ -96,8 +103,27 @@ def invoke(executable: str, prompt: str) -> dict:
             code = proc.returncode
             for line in proc.stdout.decode("utf-8").splitlines():
                 if line.strip():
-                    events.append(json.loads(line))
+                    event = json.loads(line)
+                    if not isinstance(event, dict):
+                        raise ValueError("invalid CLI event")
+                    events.append(event)
             text, usage, failure = decode(events, code)
+            diagnostics = proc.stderr
+            if watch_limits:
+                diagnostics += b"\n".join(
+                    encode(e).encode("utf-8")
+                    for e in events
+                    if e["type"] in {"error", "turn.failed"}
+                )
+            if watch_limits and re.search(
+                rb"\b429\b|too many requests|rate[ _-]?limit|usage[ _-]?limit|retry[ _-]?after|"
+                rb"out of credits|insufficient[ _-]?quota|at capacity|slow[ _-]?down|"
+                rb"reconnect(?:ing|ed|\b)|retrying|waiting to retry|server_overloaded|"
+                rb"credit_balance_exhausted|try again at",
+                diagnostics,
+                re.I,
+            ):
+                failure = "limit-or-reconnect"
         except (OSError, subprocess.TimeoutExpired, KeyError, ValueError, TypeError) as exc:
             text, usage, failure = "", {}, type(exc).__name__
         elapsed = round((time.perf_counter() - before) * 1000, 3)
@@ -189,7 +215,11 @@ def collect(root: Path, profile: str, calls: int, limit: int | None = None, jobs
 
 
 def checked(path: Path, binding: str, key: str, prompt: str) -> dict:
-    row = read(path)
+    return validate_receipt(read(path), binding, key, prompt)
+
+
+def validate_receipt(row: dict, binding: str, key: str, prompt: str, *, max_jobs: int = 4) -> dict:
+    """Check an in-memory receipt against its expected evidence and scheduling limits."""
     record = row["record"]
     if (
         record["key"] != key
@@ -203,7 +233,7 @@ def checked(path: Path, binding: str, key: str, prompt: str) -> dict:
         type(elapsed) not in (float, int)
         or not math.isfinite(elapsed)
         or elapsed < 0
-        or record.get("jobs", 1) not in range(1, 5)
+        or record.get("jobs", 1) not in range(1, max_jobs + 1)
         or not isinstance(record["answer"], str)
         or not isinstance(record["usage"], dict)
         or not isinstance(record["events"], list)
