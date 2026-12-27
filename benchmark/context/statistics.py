@@ -193,3 +193,34 @@ def choose(
         by_tolerance=selections,
         recommended=selections[str(policy["tolerance_points"])],
     )
+
+
+def rank_ranges(rows: list[dict], arms: tuple[str, ...]) -> dict | None:
+    """Rank equally weighted balanced cells, sharing each scene's unresolved judgment."""
+    base: Counter[str] = Counter()
+    uncertain: dict[tuple, Counter] = defaultdict(Counter)
+    for r in rows:
+        arm = r["condition"]
+        if arm not in arms:
+            continue
+        if r["quality"] == "1":
+            base[arm] += 1
+        elif r["quality"] == "?":
+            uncertain[r["case"], r["candidate"]][arm] += 1
+
+    # Equal offsets do not change rank. Collapse assignments with the same score gaps.
+    def gaps(counts: Counter) -> tuple[int, ...]:
+        return tuple(counts[a] - counts[arms[0]] for a in arms)
+
+    states = {gaps(base)}
+    for counts in uncertain.values():
+        delta = gaps(counts)
+        states |= {tuple(x + y for x, y in zip(s, delta, strict=True)) for s in states}
+        if len(states) > 65536:
+            # Unbounded enumeration is unnecessary for paired bounds or cost decisions.
+            return None
+    result = {}
+    for i, a in enumerate(arms):
+        possible = {1 + sum(v > s[i] for v in s) for s in states}
+        result[a] = [min(possible), max(possible)]
+    return result

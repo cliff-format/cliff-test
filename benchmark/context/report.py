@@ -166,12 +166,28 @@ def artifacts(run: Run, through: int, supplemental: dict) -> dict[str, str]:
 
 def report(run: Run, out: Path, through: int, readings: Path | None, *, verify: bool) -> None:
     check_output_path(out)
+    if not verify and out.exists():
+        raise ValueError("choose a new report directory")
+    if run.setup["plan"]["profile"] == "focused":
+        from .focused import artifacts as focused_artifacts
+        from .run import scene_plan, scene_receipts
+
+        if through != 1 or readings is not None:
+            raise ValueError("focused reports require the masked scene stage, without overrides")
+        batch = completed(run, 1)
+        review = scene_plan(run, batch)
+        files = focused_artifacts(run, batch, review, scene_receipts(run, batch, review))
+        save(files, out, verify=verify)
+        return
     if verify:
         readings = out / "readings.json"
         through = read(out / "summary.json")["through"]
-    elif out.exists():
-        raise ValueError("choose a new report directory")
     files = artifacts(run, through, read(readings) if readings else {})
+    save(files, out, verify=verify)
+
+
+def save(files: dict[str, str], out: Path, *, verify: bool) -> None:
+    check_output_path(out)
     if verify:
         if {p.name for p in out.iterdir()} != files.keys() or any(
             (out / name).read_bytes() != text.encode("utf-8") for name, text in files.items()

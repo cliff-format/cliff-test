@@ -1,8 +1,12 @@
-# CLIFF Test Suite 1.2 experiment plan
+# Historical document translation pilot
 
-The optional pilot compares ten formats in both translation directions. Each task uses
-an independent GPT-5.6 Luna Low session. The protocol allows one attempt per
-task, with no tools, model substitutions, or retries.
+This plan documents the 1.2 pilot for [offline replay](acceptance-criteria.md#replay-a-document-run)
+only. The [focused UI study](context-study.md) now supplies the sole
+translation quality and value ranking.
+
+The pilot compared ten formats in two translation directions. Each task
+used one independent GPT-5.6 Luna Low session without tools, model
+substitutions or retries.
 
 | Document | Direction | Entries | Formats | Context conditions | Attempts |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -11,7 +15,7 @@ task, with no tools, model substitutions, or retries.
 
 This design tests the collection and scoring workflow. With one document per
 direction, language and subject matter vary together. Neither document has
-independently reviewed references. The full study requires a separate decision.
+independently reviewed references. The full schedule remains available for inspection.
 
 ## Decisions made before sampling
 
@@ -42,4 +46,4 @@ response. The remaining requests ran in batches of up to four. Elapsed times
 include startup and contention.
 
 See the [offline audit](../benchmark/external-v1.2/report.md) for current
-file measurements. No new model answers are included in this release.
+file measurements. Raw model responses stay in the local run directory.

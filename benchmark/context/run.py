@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from importlib.metadata import version
 from pathlib import Path
 
 from ..acceptance import transport
 from ..acceptance.protocol import digest, encode, read, write
 from ..paths import check_output_path, pycliff_version
-from .dataset import LOCK
+from . import scene
+from .dataset import LOCK, SCORE_LOCK, score_settings
 from .inputs import Inputs, prepare
 from .review import Packet, packets, parse, plain
 from .schedule import Task, describe, schedule
@@ -24,6 +25,7 @@ class Wave:
     panels: list[Packet]
     candidates: dict[str, str]
     judges: dict = field(default_factory=dict)
+    replaced: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -45,7 +47,7 @@ class Run:
 
 
 def _setup(profile: str, inputs: Inputs, cli: str, audit: dict) -> dict:
-    return {
+    setup = {
         "plan": describe(profile),
         "lock": LOCK,
         "preflight_sha256": digest(encode(audit)),
@@ -55,6 +57,9 @@ def _setup(profile: str, inputs: Inputs, cli: str, audit: dict) -> dict:
         "polib": version("polib"),
         "tiktoken": version("tiktoken"),
     }
+    if profile == "focused":
+        setup["score_sha256"] = SCORE_LOCK
+    return setup
 
 
 def reopen(root: Path, cache: Path) -> Run:
@@ -62,12 +67,16 @@ def reopen(root: Path, cache: Path) -> Run:
     profile = setup["plan"]["profile"]
     inputs = prepare(cache, profile)
     audit = read(root / "preflight.json")
-    if setup != _setup(profile, inputs, setup["cli"], audit):
+    expected = _setup(profile, inputs, setup["cli"], audit)
+    if "score_sha256" not in setup:
+        # Input-only archives predate the separate scoring manifest.
+        expected.pop("score_sha256", None)
+    if setup != expected:
         raise ValueError("run configuration, schedule or dependencies changed")
     return Run(root, inputs, schedule(profile), setup)
 
 
-def _issue(inputs: Inputs, result: dict, panel: Packet | None) -> str | None:
+def _issue(inputs: Inputs, result: dict, panel: Packet | scene.ScenePacket | None) -> str | None:
     if result["error"]:
         return result["error"]
     if not valid_meter(result["usage"]):
@@ -75,7 +84,10 @@ def _issue(inputs: Inputs, result: dict, panel: Packet | None) -> str | None:
     if panel is None:
         return None if plain(result["answer"], inputs.cases) else "invalid-translation"
     try:
-        parse(panel, result["answer"])
+        if isinstance(panel, scene.ScenePacket):
+            scene.parse(panel, result["answer"])
+        else:
+            parse(panel, result["answer"])
     except ValueError:
         return "invalid-review"
     return None
@@ -87,7 +99,7 @@ def _slot(
     key: str,
     text: str,
     session: Session | None,
-    panel: Packet | None = None,
+    panel: Packet | scene.ScenePacket | None = None,
 ) -> dict:
     path = folder / (key + ".json")
     role = "judge" if panel else "translation"
@@ -126,11 +138,19 @@ def _prefix(folder: Path, keys: list[str]) -> set[str]:
     return names
 
 
-def translations(run: Run, wave: int, session: Session | None = None) -> Wave:
+def translations(
+    run: Run, wave: int, session: Session | None = None, *, retry_interrupted: bool = False
+) -> Wave:
     tasks = run.batch(wave)
     folder = run.root / f"wave-{wave}" / "translations"
     # A blocked descendant has no physical receipt. Skip it when checking the prefix.
     remaining = {p.name for p in folder.iterdir()} if folder.exists() else set()
+    focused = run.setup.get("plan", {}).get("profile") == "focused"
+    retries = folder.parent / "replacements"
+    pending = {p.name for p in retries.iterdir()} if retries.exists() else set()
+    if pending - remaining or (not focused and (pending or retry_interrupted)):
+        raise ValueError("unexpected replacement or unsupported profile")
+    replaced = {}
     records: dict[str, dict] = {}
     for task in tasks:
         parent = records[task.parent] if task.parent else None
@@ -142,14 +162,26 @@ def translations(run: Run, wave: int, session: Session | None = None) -> Wave:
         if session and session.remaining == 0:
             break
         text = run.inputs.request(task, parent["answer"] if parent else None)
-        records[task.key] = _slot(run, folder, task.key, text, session)
+        record = _slot(run, folder, task.key, text, session)
+        if focused and record["error"] == "limit-or-reconnect":
+            if task.key + ".json" not in pending and not retry_interrupted:
+                raise ValueError(f"interrupted {task.key}: inspect before --retry-interrupted")
+            replaced[task.key] = record
+            setup = dict(run.setup, supersedes=digest(encode(record)))
+            record = _slot(replace(run, setup=setup), retries, task.key, text, session)
+            if record["error"]:
+                raise ValueError(f"unsuccessful replacement of {task.key}")
+            pending.discard(task.key + ".json")
+        elif task.key + ".json" in pending:
+            raise ValueError("cannot replace a completed or unqualified translation")
+        records[task.key] = record
         remaining.discard(task.key + ".json")
     if remaining:
         raise ValueError("unexpected translation receipts")
     if len(records) != len(tasks):
         return Wave(tasks, records, [], {})
     panels, candidates = packets(tasks, records, run.inputs.cases, run.inputs.config)
-    return Wave(tasks, records, panels, candidates)
+    return Wave(tasks, records, panels, candidates, replaced=replaced)
 
 
 def reviews(run: Run, wave: int, batch: Wave, session: Session | None = None) -> None:
@@ -159,6 +191,8 @@ def reviews(run: Run, wave: int, batch: Wave, session: Session | None = None) ->
         if session and session.remaining == 0:
             break
         batch.judges[packet.key] = _slot(run, folder, packet.key, packet.prompt, session, packet)
+        if batch.judges[packet.key]["error"] and run.setup["plan"]["profile"] == "focused":
+            raise ValueError(f"failed masked reading {packet.key}")
 
 
 def completed(run: Run, wave: int) -> Wave:
@@ -167,13 +201,55 @@ def completed(run: Run, wave: int) -> Wave:
     return batch
 
 
+def scene_plan(run: Run, batch: Wave) -> scene.Review:
+    from .report import score
+    from .scoring import Evidence
+
+    if run.setup["plan"]["profile"] != "focused":
+        raise ValueError("scene adjudication requires the focused profile")
+    if any(record["error"] for record in batch.judges.values()):
+        raise ValueError("failed initial review")
+    fees = run.inputs.config["scoring"]["standard_credits_per_million"]
+    rows = score(batch, Evidence(run.inputs.cases), fees["translation"], {}, {})
+    return scene.prepare(rows, batch.translations, run.inputs.cases)
+
+
+def scene_receipts(
+    run: Run, batch: Wave, review: scene.Review, session: Session | None = None
+) -> dict:
+    """Bind scene readings to the original calls, both bare readings and scoring version."""
+    folder = run.root / "wave-1" / "scenes"
+    _prefix(folder, [p.key for p in review.packets])
+    evidence = digest(encode([batch.translations, batch.replaced, batch.judges]))
+    bound = replace(run, setup=dict(parent=run.binding, scoring=SCORE_LOCK, evidence=evidence))
+    receipts = {}
+    for p in review.packets:
+        if session and session.remaining == 0:
+            break
+        receipts[p.key] = _slot(bound, folder, p.key, p.prompt, session, p)
+        if receipts[p.key]["error"]:
+            raise ValueError(f"failed scene reading {p.key}")
+    return receipts
+
+
 def collect(
-    root: Path, cache: Path, profile: str | None, wave: int, calls: int, limit: int | None
+    root: Path,
+    cache: Path,
+    profile: str | None,
+    wave: int,
+    calls: int,
+    limit: int | None,
+    *,
+    with_scene: bool = False,
+    retry_interrupted: bool = False,
 ) -> int:
     """Only this function can authenticate. Judge budgets depend on the recorded answers."""
     check_output_path(root)
     if calls < 1 or (limit is not None and limit < 1):
         raise ValueError("expected a positive call count and limit")
+    if (with_scene and profile is not None) or (retry_interrupted and profile != "focused"):
+        raise ValueError("invalid collection phase")
+    review = None
     with exclusive() as stream:
         if profile is not None:
             tasks = schedule(profile)
@@ -194,8 +270,12 @@ def collect(
         else:
             run = reopen(root, cache)
             batch = translations(run, wave)
-            if calls != len(batch.panels):
-                raise ValueError(f"expected {len(batch.panels)} review calls in wave {wave}")
+            if with_scene:
+                reviews(run, wave, batch)
+                review = scene_plan(run, batch)
+            expected = len(review.packets) if review else len(batch.panels)
+            if calls != expected:
+                raise ValueError(f"expected {expected} review calls in wave {wave}")
         executable, cli = transport.login()
         if not run.setup:
             run.setup = _setup(profile or "", run.inputs, cli, run.inputs.audit)
@@ -205,11 +285,16 @@ def collect(
         if run.setup["cli"] != cli:
             raise ValueError("Codex CLI changed since collection began")
         session = Session(stream, executable, run.inputs.config, limit)
+        if run.setup["plan"]["profile"] == "focused":
+            session.spacing = score_settings()["spacing"]
         if profile is not None:
-            result = translations(run, wave, session)
+            result = translations(run, wave, session, retry_interrupted=retry_interrupted)
             print(f"{len(result.translations)}/{len(result.tasks)} translation slots accounted for")
             if len(result.translations) == len(result.tasks):
                 print(f"Review calls required: {len(result.panels)}")
+        elif review is not None:
+            records = scene_receipts(run, batch, review, session)
+            print(f"{len(records)}/{len(review.packets)} scene readings accounted for")
         else:
             reviews(run, wave, batch, session)
             print(f"{len(batch.judges)}/{len(batch.panels)} review slots accounted for")

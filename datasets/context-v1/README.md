@@ -1,10 +1,33 @@
 # Context study dataset
 
-Use this dataset to compare translations of the same English text under
-different context conditions. Each scene has source evidence for Simplified
-Chinese (`zh-CN`), Japanese (`ja-JP`), and German (`de-DE`). The 24 English
-texts define the sampling units. The 33 scenes, three languages, and repeated
-generations provide matched observations.
+## Official UI sample
+
+[focused.json](focused.json) defines `focused-ui/1`, the only dataset for the
+translation quality and value ranking. Each English label occurs in two
+documented scenes in the same project. Six pinned PO catalogs supply
+evidence in Simplified Chinese (`zh-CN`), Japanese (`ja-JP`) and German
+(`de-DE`).
+
+| ID | Label | Project | Scene a | Scene b |
+| --- | --- | --- | --- | --- |
+| U1 | Add | Blender | Create an item | Add color channels |
+| U2 | Start | Godot | Start profiling | Start position in a music clip |
+| U3 | Screen | Blender | Blend mode | Workspace layout |
+| U4 | Home | Blender | Home folder | Home key |
+| U5 | Delete | Blender | Delete text | Delete key |
+| U6 | Left | Godot | Movement direction | Side of the keyboard |
+
+The six labels are the independent sampling units. The balanced sample
+has 756 translations across seven conditions. Each of the three native
+layouts contributes 108 trials to the ranking. An additional 294 German
+*Add* translations support a separate diagnostic. The
+[scoring configuration](../../configs/context-score-v2.json) pins both
+the UI selection and the original input protocol.
+
+## Supplementary relay sample
+
+The relay study uses all 24 English sources and 33 scenes, including the
+six UI labels. It reports each route independently of the UI ranking.
 
 | Domain | English texts | Scenes | Sources |
 | --- | ---: | ---: | --- |
